@@ -42,6 +42,14 @@ INVEST_SUBS = {
     "outlook": ("전망·보고서", "옥스퍼드·국책연구원 보고서와 2027년 전망.", ["oxford-2027", "korea-outlook-2027", "us-outlook-2027", "taiwan-kiep"]),
 }
 
+# 여행 지역 나무. 경로 → (이름, 설명, 이 지역 글 주소 앞부분). 아래 단계 글은 위 단계에 다 모여요.
+REGIONS = {
+    "asia": ("아시아", "가까운 아시아 여행.", []),
+    "asia/japan": ("일본", "렌터카로 다닌 일본 소도시.", []),
+    "asia/japan/kumamoto": ("구마모토", "아소 칼데라, 다카치호, 구마모토성까지 닷새.", ["/travel/kumamoto"]),
+    "asia/japan/kyoto": ("교토", "교토 여행기는 준비 중이에요.", []),
+}
+
 # 크레마노트 밖의 글·페이지. 홈 카드와 목록에 쓰여요.
 EXTRA = [
     {"sec": "travel", "url": "/travel/kumamoto/", "title": "불의 산, 물의 정원 구마모토",
@@ -156,7 +164,7 @@ nav{gap:2px}
 nav a.t{white-space:nowrap;flex:none}
 
 .chart{position:relative}.chart::after{content:'Plus Ultra';position:absolute;right:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d2b4f;opacity:.35;pointer-events:none}
-.chips.subc{margin-top:-6px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
+.chips.subc{margin-top:10px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
 nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -362,6 +370,35 @@ def build():
               f'<div class="pagehead"><h1>{name}</h1><p>{e(line)}</p></div>{subchips(k)}'
               f'<div class="secT"><h2>{len(lst)}편</h2><span></span></div>{grid}</main>' + footer())
         pages.append((f"/invest/{k}/", TODAY))
+    # 여행 지역 페이지
+    def region_items(path):
+        pre = [q for r, v in REGIONS.items() if r == path or r.startswith(path + "/") for q in v[2]]
+        return [x for x in items if x["sec"] == "travel" and any(x["url"].startswith(q) for q in pre)]
+
+    def regionbar(cur=""):
+        out = ['<div class="chips subc"><a href="/travel/"' + (" aria-current=page" if not cur else "") + '>전체</a>']
+        for r, v in REGIONS.items():
+            n = len(region_items(r))
+            ind = ""
+            out.append(f'<a href="/travel/{r}/"{" aria-current=page" if r == cur else ""}>{ind}{v[0]}<span>{n or "준비 중"}</span></a>')
+        return "".join(out) + "</div>"
+
+    for r, (name, line, _) in REGIONS.items():
+        lst = sorted(region_items(r), key=lambda x: (x["url"] != "/travel/kumamoto/", x["url"]))
+        parts = r.split("/")
+        crumb = ' / '.join(f'<a href="/travel/{"/".join(parts[:i + 1])}/">{REGIONS["/".join(parts[:i + 1])][0]}</a>' for i in range(len(parts) - 1))
+        grid = ('<div class="grid">' + "".join(card(x) for x in lst) + "</div>") if lst else \
+            f'<div class="empty"><b>{name} 여행기를 준비하고 있어요</b>{e(line)}</div>'
+        write(f"/travel/{r}/", head(f"/travel/{r}/", f"{name} 여행 · {SITE['name']}", line) + header("travel") +
+              f'<main class="wrap"><p class="crumb"><a href="/">홈</a> / <a href="/travel/">여행</a>{" / " + crumb if crumb else ""} / {name}</p>'
+              f'<div class="pagehead"><h1>{name}</h1><p>{e(line)}</p></div>{regionbar(r)}'
+              f'<div class="secT"><h2>{len(lst)}편</h2><span></span></div>{grid}</main>' + footer())
+        pages.append((f"/travel/{r}/", TODAY))
+    tp = ROOT / "travel" / "index.html"
+    t = tp.read_text()
+    t = t.replace('<div class="secT">', regionbar() + '<div class="secT">', 1)
+    tp.write_text(t)
+
     # 투자 첫 화면에 하위 칸 줄 끼우기
     ip = ROOT / "invest" / "index.html"
     t = ip.read_text()

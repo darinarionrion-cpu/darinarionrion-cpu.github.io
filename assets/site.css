@@ -151,7 +151,7 @@ nav{gap:2px}
 nav a.t{white-space:nowrap;flex:none}
 
 .chart{position:relative}.chart::after{content:'Plus Ultra';position:absolute;right:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d2b4f;opacity:.35;pointer-events:none}
-.chips.subc{margin-top:-6px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
+.chips.subc{margin-top:10px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
 nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
