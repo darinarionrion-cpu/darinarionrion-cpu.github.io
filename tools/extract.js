@@ -1,0 +1,10 @@
+const fs=require('fs');
+const s=fs.readFileSync(process.argv[2],'utf8');
+const a=s.lastIndexOf('<script>');const b=s.lastIndexOf('</script>');
+let js=s.slice(a+8,b);
+const cut=js.indexOf('const art=');
+const end=js.indexOf('\n',js.indexOf('const art='));
+js=js.slice(0,end+1)+'\nmodule.exports={CATS,NOTES,ART:Object.fromEntries(Object.keys(ART).map(k=>[k,art(k)]))};';
+js=js.replace(/^\s*\{/,'');
+const m={exports:{}};new Function('module',js)(m);
+fs.writeFileSync(process.argv[3],JSON.stringify(m.exports));

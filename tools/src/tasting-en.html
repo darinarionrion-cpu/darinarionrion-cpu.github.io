@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasting Notes from Seoul</title>
+<meta name="claude:search" content="An English-language blog and portfolio for an economics column series that starts with coffee and ends with the economy. Readers browse notes by topic, open a single note, and read about the series. Warm espresso-brown and coffee-leaf-green editorial design, like a café menu crossed with a newspaper column.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--crema:light-dark(#f6efe4,#1c1612);--paper:light-dark(#ede2d2,#28201a);--line:light-dark(#d9cbb8,#3a2f27);
+--ink:light-dark(#2b1d14,#f3e9dc);--muted:light-dark(#6b5646,#bfae9c);--esp:light-dark(#3b2417,#2a1a11);
+--roast:light-dark(#7a4a2e,#d09a6c);--leaf:light-dark(#3f5e45,#93b796);--sage:light-dark(#c9d3be,#33402f);
+--latte:light-dark(#d8c3a5,#5c4838);--gold:light-dark(#b5783f,#dda868);--on:#f6efe4;--onm:#d8c3a5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crema);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--esp);color:var(--on)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;color:var(--onm)}
+.links a[aria-current]{background:#ffffff1a;color:var(--on)}
+.links a:focus-visible,.card:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.hero p{color:var(--onm);font-size:19px;max-width:30em;margin:18px 0 26px}
+.btn{display:inline-block;background:var(--gold);color:#2b1d14;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--on);border:1px solid #ffffff40;margin-left:8px}
+.hero svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--muted);margin:0}
+header .note{color:var(--onm)}
+main{padding:48px 0 64px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.sec h2{font-size:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--crema)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border-radius:14px;padding:22px;text-decoration:none;min-height:170px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card h3{font-size:22px}
+.cat{font-size:14px;font-weight:600;color:var(--leaf)}
+.card .st{margin-top:auto;font-size:14px;color:var(--muted)}
+.card.live .st{color:var(--roast);font-weight:600}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--sage);border-radius:14px;overflow:hidden;margin:0 0 48px;text-decoration:none}
+.feature>div{padding:30px}
+.feature h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px}
+.feature .pic{background:var(--leaf);display:grid;place-items:center;padding:24px}
+.feature .pic span{font-family:Fraunces,serif;font-size:clamp(64px,10vw,120px);color:var(--sage);line-height:1}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:48px 0 0}
+.topic{border-top:2px solid var(--roast);padding-top:12px}
+.topic h3{font-size:21px;margin-bottom:6px}
+.topic p{margin:0;color:var(--muted);font-size:16px}
+.topic b{font-family:Fraunces,serif;font-size:34px;color:var(--roast);display:block}
+article{max-width:680px;margin:0 auto}
+article h1{font-size:clamp(34px,5vw,50px);margin:10px 0 14px}
+article .dek{font-size:20px;color:var(--muted);margin:0 0 24px}
+article h2{font-size:24px;margin:36px 0 10px}
+.slot{background:var(--paper);border:1px dashed var(--roast);border-radius:4px;padding:1px 6px;font-size:15px;color:var(--roast);white-space:nowrap}
+.flag{background:var(--sage);border-radius:14px;padding:14px 18px;font-size:15px;margin:0 0 28px}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);border-radius:14px;padding:20px;margin:24px 0}
+.stat b{font-family:Fraunces,serif;font-size:48px;color:var(--gold);line-height:1}
+.sign{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:15px;color:var(--muted)}
+.sign strong{color:var(--ink);font-family:Fraunces,serif}
+.back{font-size:15px;color:var(--roast);text-decoration:none;font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about h1{font-size:clamp(34px,5vw,50px);margin-bottom:18px}
+.flow{list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow b{font-family:Fraunces,serif;color:var(--roast)}
+footer{background:var(--esp);color:var(--onm);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer strong{color:var(--on);font-family:Fraunces,serif}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero,.feature,.about{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:360px;margin:0 auto}.btn.ghost{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.steam{animation:none!important}}
+.steam{animation:rise 4s ease-in-out infinite}
+@keyframes rise{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav>
+   <a class="brand" href="#home">Tasting Notes from Seoul</a>
+   <div class="links"><a href="#home" data-r="home">Home</a><a href="#archive" data-r="archive">All notes</a><a href="#about" data-r="about">About</a></div>
+  </nav>
+  <div class="hero" id="hero">
+   <div>
+    <h1>Every cup in Seoul has an economy in it.</h1>
+    <p>Short notes that start at the coffee counter and end in the numbers: AI, markets, prices, and the stories on screen that explain them.</p>
+    <a class="btn" href="#note-sample">Read the sample note</a><a class="btn ghost" href="#archive">Browse all notes</a>
+   </div>
+   <svg viewBox="0 0 420 340" role="img" aria-label="A coffee cup whose steam rises as a line chart">
+    <path class="steam" d="M70 150 C120 140 140 110 180 112 S250 70 290 60 S340 30 370 22" fill="none" stroke="#dda868" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#dda868"><circle cx="180" cy="112" r="7"/><circle cx="290" cy="60" r="7"/><circle cx="370" cy="22" r="9"/></g>
+    <text x="300" y="98" fill="#d8c3a5" font-family="Source Sans 3,sans-serif" font-size="15">start with coffee,</text>
+    <text x="300" y="118" fill="#d8c3a5" font-family="Source Sans 3,sans-serif" font-size="15">end with the economy</text>
+    <ellipse cx="190" cy="300" rx="170" ry="22" fill="#2a1a11"/>
+    <path d="M60 180 H320 V230 C320 280 270 300 190 300 C110 300 60 280 60 230 Z" fill="#f6efe4"/>
+    <path d="M320 196 C370 196 372 256 318 256" fill="none" stroke="#f6efe4" stroke-width="14"/>
+    <ellipse cx="190" cy="180" rx="130" ry="18" fill="#7a4a2e"/>
+    <ellipse cx="190" cy="178" rx="104" ry="11" fill="#b5783f"/>
+    <path d="M150 178 C170 170 210 186 230 176" stroke="#f6efe4" stroke-width="3" fill="none" opacity=".7"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="v-home">
+  <a class="feature" href="#note-sample">
+   <div>
+    <span class="cat">Featured · Sample layout</span>
+    <h2>Why does a robot barista charge ₩3,500?</h2>
+    <p>A demo of how a full note reads on this site: a scene at the counter, a twist, the number, and what it means for the rest of us.</p>
+    <p class="note">Sample text. The real English edition replaces it.</p>
+   </div>
+   <div class="pic" aria-hidden="true"><span>₩3,500</span></div>
+  </a>
+  <div class="sec"><h2>Latest notes</h2><a class="back" href="#archive">See all notes</a></div>
+  <div class="grid" id="latest"></div>
+  <div class="topics" id="topics"></div>
+ </section>
+
+ <section id="v-archive" hidden>
+  <div class="sec"><h2>All notes</h2><p class="note" id="count"></p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="all"></div>
+ </section>
+
+ <section id="v-note" hidden></section>
+
+ <section id="v-about" hidden>
+  <div class="about">
+   <div>
+    <h1>About the series</h1>
+    <p><strong>Tasting Notes from Seoul</strong> is a column written under a pen name. Each note opens with something small from a Seoul café and follows it to the economy behind it.</p>
+    <p>The start is light and friendly. The ending is heavier, with numbers and their sources. Figures carry a source and a date, and anything that can't be checked stays out.</p>
+    <p>Nothing here is investment advice. No note recommends buying or selling a stock or gives a price target.</p>
+    <p class="note">In Korean the series runs as 크레마노트.</p>
+   </div>
+   <div>
+    <h2 style="font-size:24px;margin-bottom:12px">How a note is built</h2>
+    <ol class="flow" id="flow"></ol>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><strong>Tasting Notes from Seoul</strong> · An economics notebook from Seoul that starts with coffee and ends with the economy.</div>
+  <div>Researched and drafted with AI, checked and edited by the editor.</div>
+ </div>
+</footer>
+
+<script>
+{
+const CATS={essay:'Essays',ai:'AI & the economy',mkt:'Markets',screen:'Economics on screen',pro:'Prologue'};
+const BLURB={ai:'What AI changes in work, prices and who gets paid.',mkt:'Valuations, rates and the stories behind the charts.',screen:'Dramas and games read as economics.',essay:'Personal essays that drift toward the numbers.'};
+/* status: 'soon' = English edition not written yet, 'live' = has a body */
+const NOTES=[
+ {id:'sample',cat:'ai',title:'Why does a robot barista charge ₩3,500?',status:'live',sample:true},
+ {id:'scorpion',cat:'ai',title:'64 hours for scorpion venom: how AI shortens the wait for new drugs',status:'soon'},
+ {id:'agent-day',cat:'ai',title:"An AI agent's day rate, now higher than a researcher's",status:'soon'},
+ {id:'dotcom',cat:'ai',title:'The dot-com bubble and now: what is the same, what is different',status:'soon'},
+ {id:'clinic-ax',cat:'ai',title:'AI at the dentist and the dermatologist: who wins when clinics build their own',status:'soon'},
+ {id:'ten-women',cat:'ai',title:'Can ten people have a baby in one month?',status:'soon'},
+ {id:'ai-investors',cat:'ai',title:"Why don't AI investors pay for AI?",status:'soon'},
+ {id:'free-ride',cat:'ai',title:'The AI free ride goes to whoever finds it first, and subscriptions keep rising',status:'soon'},
+ {id:'consultant',cat:'ai',title:"The consultant who never types a word: how wide will the AI gap grow?",status:'soon'},
+ {id:'bottleneck',cat:'ai',title:'In the AI era, the bottleneck is people',status:'soon'},
+ {id:'sea-dc',cat:'mkt',title:'Will data centers at sea become the next strategic asset?',status:'soon'},
+ {id:'rates',cat:'mkt',title:'Did interest rates really pull the market down?',status:'soon'},
+ {id:'equipment',cat:'mkt',title:"Are Korea's chip-equipment stocks really that expensive?",status:'soon'},
+ {id:'jack-ryan',cat:'screen',title:'Jack Ryan: scarier than guns are oil and exchange rates',status:'soon'},
+ {id:'fallout',cat:'screen',title:'Fallout: a world where bottle caps are money',status:'soon'},
+ {id:'last-of-us',cat:'screen',title:'The Last of Us: where the money flows when a game becomes a drama',status:'soon'},
+ {id:'jump-rope',cat:'essay',title:'I stopped jumping rope',status:'soon'},
+ {id:'prologue',cat:'pro',title:'Prologue: investing is finding your taste in coffee',status:'soon'}
+];
+const S=t=>'<span class="slot">'+t+'</span>';
+const BODY={sample:`
+<p class="flag">This is a sample note. It shows the layout and the tone of the series. The words are placeholder text, and the highlighted boxes mark where checked figures and sources go.</p>
+<p>The new café near the station has no one behind the counter. A robot arm grinds, tamps and pours, and the screen asks for ₩3,500. That is about what the place across the street charges, where a person makes the same latte and remembers your name.</p>
+<p>So where does the saving go? A robot doesn't take a monthly wage, but it does come with a lease, maintenance and a cleaning schedule.</p>
+<h2>The number behind the price</h2>
+<div class="stat"><b>${S('0.0%')}</b><span>The figure that explains the price goes here, for example the share of labor in a cup's cost. ${S('source · date')}</span></div>
+<p>The mirror case comes next: a market abroad where the same machine changed prices, or didn't. ${S('example · source · date')}</p>
+<h2>What it means for us</h2>
+<p>Automation rarely makes the cup cheaper on day one. It changes who carries the cost, and that is the part worth watching. ${S('closing figure · source · date')}</p>
+<p>The ending is one short line that brings the reader back to the cup in their hand.</p>`};
+const FLOW=[['Scene','A moment at the counter or on the street.'],['Twist','The detail that doesn\'t add up.'],['Number','One figure, with source and date.'],['Mirror','The same story somewhere else.'],['Clue','What the two cases share.'],['Us','What it means for readers in Seoul.'],['Close','A short line back to the cup.']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=n=>`<a class="card ${n.status}" href="#note-${n.id}"><span class="cat">${CATS[n.cat]}</span><h3>${esc(n.title)}</h3><span class="st">${n.sample?'Sample note · read':n.status==='live'?'Read the note':'English edition coming'}</span></a>`;
+
+$('latest').innerHTML=NOTES.slice(1,7).map(card).join('');
+$('topics').innerHTML=['ai','mkt','screen','essay'].map(c=>`<div class="topic"><b>${NOTES.filter(n=>n.cat===c).length}</b><h3>${CATS[c]}</h3><p>${BLURB[c]}</p></div>`).join('');
+$('flow').innerHTML=FLOW.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+
+let cur='all';
+const fl=()=>{
+ $('filters').innerHTML=[['all','All'],...Object.entries(CATS)].map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');
+ const list=NOTES.filter(n=>cur==='all'||n.cat===cur);
+ $('all').innerHTML=list.map(card).join('');
+ $('count').textContent=list.length+' notes · titles from the series, English editions in progress';
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;fl()}});
+fl();
+
+const show=()=>{
+ const h=location.hash.slice(1)||'home';
+ const note=h.startsWith('note-')?NOTES.find(n=>'note-'+n.id===h):null;
+ const v=note?'note':['archive','about'].includes(h)?h:'home';
+ for(const x of ['home','archive','note','about'])$('v-'+x).hidden=x!==v;
+ $('hero').hidden=v!=='home';
+ document.querySelectorAll('.links a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v));
+ if(note){
+  const body=BODY[note.id]||`<p class="flag">The English edition of this note is being prepared. The title comes from the original series.</p>`;
+  $('v-note').innerHTML=`<article><a class="back" href="#archive">← All notes</a><h1>${esc(note.title)}</h1><p class="cat">${CATS[note.cat]}</p>${body}<div class="sign"><strong>Tasting Notes from Seoul</strong> · An economics notebook from Seoul that starts with coffee and ends with the economy. Researched and drafted with AI, checked and edited by the editor.</div></article>`;
+ }
+ if(location.hash.length>1)window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Plus Ultra 사이트 생성기.
+
+원본(tools/src/)을 읽어 저장소 맨 위에 정적 페이지를 만들어요.
+  python3 tools/build.py
+- crema-ko.html : 크레마노트 한글판(Claude 아티팩트). 글마다 /notes/<id>/ 페이지가 생겨요.
+- tasting-en.html : 영문판 → /en/
+- kumamoto.html : 구마모토 웹 잡지 → /travel/kumamoto/ (사진은 travel/kumamoto/img/)
+새 글·칸은 아래 SECTIONS, EXTRA 목록에 넣으면 홈·목록·사이트맵에 같이 붙어요.
+"""
+import html, json, re, subprocess, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "src"
+SITE = {
+    "name": "Plus Ultra",
+    "ko": "플루스 울트라",
+    "url": "https://darinarionrion-cpu.github.io",
+    "line": "더 멀리 가는 노마드의 여행·경제·투자 노트",
+}
+TODAY = datetime.date.today().isoformat()
+e = html.escape
+
+# 칸(카테고리). key → (이름, 한 줄 설명)
+SECTIONS = {
+    "travel": ("여행", "직접 다녀온 곳을 잡지처럼 엮어요. 숙소·교통은 확인한 날짜와 함께."),
+    "notes": ("경제 노트", "커피 한 잔에서 시작하는 경제 이야기, 크레마노트 연재."),
+    "invest": ("투자", "책과 지표로 정리하는 투자 서재. 투자 권유가 아니에요."),
+    "realestate": ("부동산", "집값·금리·공급을 숫자로 따라가요."),
+    "en": ("English", "Tasting Notes from Seoul, the English edition."),
+}
+
+# 크레마노트 밖의 글·페이지. 홈 카드와 목록에 쓰여요.
+EXTRA = [
+    {"sec": "travel", "url": "/travel/kumamoto/", "title": "불의 산, 물의 정원 구마모토",
+     "sub": "렌터카 한 대로 닷새, 웹 매거진 33장",
+     "ex": "아소 칼데라 아래 마을에서 성곽 도시까지. 다이칸보 전망대, 다카치호 협곡, 스이젠지 단풍, 숙소와 길까지 한 권으로 엮었어요.",
+     "img": "/travel/kumamoto/img/daikanbo_wide.jpg", "date": "2026-12-15", "feat": True},
+]
+
+
+def node_extract():
+    out = ROOT / "tools" / ".ko.json"
+    subprocess.run(["node", str(ROOT / "tools" / "extract.js"), str(SRC / "crema-ko.html"), str(out)], check=True)
+    d = json.loads(out.read_text())
+    out.unlink()
+    return d
+
+
+LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/>'
+        '<g fill="var(--gold)"><rect x="8" y="9" width="4" height="15" rx="1"/><rect x="20" y="9" width="4" height="15" rx="1"/>'
+        '<rect x="6.5" y="7" width="7" height="2.4" rx="1"/><rect x="18.5" y="7" width="7" height="2.4" rx="1"/>'
+        '<rect x="6.5" y="23.6" width="7" height="2.4" rx="1"/><rect x="18.5" y="23.6" width="7" height="2.4" rx="1"/></g>'
+        '<path d="M11 17.5c3-3.2 7-3.2 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
+
+EXTRA_CSS = """
+:root{--brand:light-dark(#1d2b4f,#9fb4e6);--gold:#c49a3c;--leaf:light-dark(#2f6b4a,#8fc7a3);
+--soft:light-dark(#f6f4ef,#1b1d24);--line:light-dark(#e8e4da,#2c2f38);--ink:light-dark(#151823,#eef0f5);
+--sub:light-dark(#545a66,#b8bdc9);--faint:light-dark(#8a8f99,#8a8f99);--bg:light-dark(#ffffff,#111318)}
+body{background:var(--bg)}
+.logo .mark{width:32px;height:32px;flex:none}
+.logo{gap:10px}
+.logo b{font-weight:800;letter-spacing:-.02em}
+nav{gap:2px}
+nav a.t{white-space:nowrap}
+.navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+background:radial-gradient(900px 380px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%),
+radial-gradient(700px 360px at -10% 110%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 70%),
+linear-gradient(180deg,light-dark(#fbfaf6,#14161c),var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(color-mix(in srgb,var(--brand) 18%,transparent) 1px,transparent 1px);background-size:22px 22px;
+-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);mask-image:linear-gradient(90deg,transparent 40%,#000)}
+.hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.045em;margin:14px 0 12px;max-width:16em}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 30%,transparent) 0)}
+.hero p{color:var(--sub);margin:0;font-size:17.5px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips a{font-size:15px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--sub);padding:9px 16px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.chips a:hover,.chips a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips a span{font-size:12px;color:var(--faint)}
+.chips a:hover span,.chips a[aria-current] span{color:inherit;opacity:.7}
+.feat .img img,.card .img img,.rel .img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{color:var(--brand);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.sec{padding-top:8px}
+.secT a{font-size:14px;color:var(--sub);font-weight:600}
+.secT a:hover{color:var(--ink)}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px;color:var(--sub);background:var(--soft);margin-bottom:56px}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+.pagehead{padding:44px 0 6px}
+.pagehead h1{font-size:clamp(28px,4.2vw,40px);font-weight:800;letter-spacing:-.04em}
+.pagehead p{color:var(--sub);margin:8px 0 0}
+.prose h2{font-size:20px;margin:32px 0 10px}
+.prose p,.prose li{color:var(--sub)}
+footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
+"""
+
+
+def head(path, title, desc, img=None, extra=""):
+    url = SITE["url"] + path
+    og = f'<meta property="og:image" content="{SITE["url"]}{img}">\n<meta name="twitter:card" content="summary_large_image">\n' if img else ""
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+{og}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+{extra}</head>
+<body>
+"""
+
+
+def header(cur=""):
+    links = "".join(
+        f'<a class="t" href="/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}</a>' for k, v in SECTIONS.items())
+    return f"""<header><div class="wrap"><nav>
+<a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
+<div class="navs">{links}</div>
+</nav></div></header>
+"""
+
+
+def footer():
+    cats = "".join(f'<a href="/{k}/">{v[0]}</a>' for k, v in SECTIONS.items())
+    return f"""<footer><div class="wrap">
+<div class="g">
+<div><h4>{LOGO.replace('class="mark"', 'class="mark"')}{SITE['name']}</h4>{e(SITE['line'])}.<br>리서치와 초안에 AI를 활용했고, 사람이 직접 확인·편집했습니다.</div>
+<div><h4>카테고리</h4>{cats}</div>
+<div><h4>정보</h4><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sitemap.xml">사이트맵</a></div>
+</div>
+<div class="cp">© 2026 {SITE['name']} · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def write(path, text):
+    p = ROOT / path.lstrip("/")
+    if path.endswith("/"):
+        p = p / "index.html"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def build():
+    d = node_extract()
+    CATS, NOTES, ART = d["CATS"], d["NOTES"], d["ART"]
+    src = (SRC / "crema-ko.html").read_text()
+    css = src[src.find("<style>") + 7:src.find("</style>")]
+    (ROOT / "assets").mkdir(exist_ok=True)
+    (ROOT / "assets" / "site.css").write_text(css + EXTRA_CSS)
+    (ROOT / "favicon.svg").write_text(LOGO.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ')
+                                      .replace("var(--brand)", "#1d2b4f").replace("var(--gold)", "#c49a3c"))
+    tpls = dict(re.findall(r'<template id="(tpl-[a-z]+)">(.*?)</template>', src, re.S))
+
+    def art(k):
+        return ART.get(k) or ART["beans"]
+
+    # 모든 글을 한 줄 목록으로
+    items = []
+    for x in EXTRA:
+        items.append(dict(x, cat=SECTIONS[x["sec"]][0]))
+    for n in NOTES:
+        items.append({"sec": "notes", "url": f"/notes/{n['id']}/", "title": n["title"], "sub": n.get("sub", ""),
+                      "ex": n.get("ex", ""), "art": n["art"], "date": n.get("date", ""), "cat": CATS[n["cat"]], "note": n})
+
+    def thumb(x):
+        if x.get("img"):
+            return f'<img src="{x["img"]}" alt="" loading="lazy">'
+        return art(x["art"])
+
+    def meta(x):
+        return f'<div class="meta"><span class="c">{e(x["cat"])}</span>{"<span>· " + x["date"] + "</span>" if x.get("date") else ""}</div>'
+
+    def card(x):
+        return f'<a class="card" href="{x["url"]}"><div class="img">{thumb(x)}</div>{meta(x)}<h3>{e(x["title"])}</h3>{f"<p>{e(x[chr(101)+chr(120)])}</p>" if x.get("ex") else ""}</a>'
+
+    def feat(x):
+        return (f'<a class="feat" href="{x["url"]}"><div class="img">{thumb(x)}</div><div><span class="badge">대표 글</span>'
+                f'<h2>{e(x["title"])}{f"<span class=sub>{e(x[chr(115)+chr(117)+chr(98)])}</span>" if x.get("sub") else ""}</h2><p>{e(x["ex"])}</p>{meta(x)}</div></a>')
+
+    def chips(cur=""):
+        cnt = lambda k: sum(1 for x in items if x["sec"] == k) + (1 if k == "en" else 0)
+        return '<div class="chips">' + "".join(
+            f'<a href="/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}<span>{cnt(k) or "준비 중"}</span></a>' for k, v in SECTIONS.items()) + "</div>"
+
+    pages = []
+
+    # 홈
+    f = next(x for x in items if x.get("feat"))
+    body = [header(), f"""<section class="hero"><div class="wrap">
+<span class="eyebrow">Plus Ultra · 더 멀리</span>
+<h1>더 멀리 가고, <em>더 잘 사는</em> 노마드의 기록</h1>
+<p>펠리페 2세의 표어 '플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
+{chips()}
+</div></section>
+<main class="wrap sec">
+{feat(f)}"""]
+    for k, (name, line) in SECTIONS.items():
+        lst = [x for x in items if x["sec"] == k and x is not f]
+        if k == "en" or (not lst and f["sec"] == k):
+            continue
+        body.append(f'<div class="secT"><h2>{name}</h2><a href="/{k}/">전체 보기 →</a></div>')
+        if lst:
+            body.append('<div class="grid">' + "".join(card(x) for x in lst[:6]) + "</div>")
+        else:
+            body.append(f'<div class="empty"><b>{name} 칸을 채우는 중이에요</b>{e(line)}</div>')
+    body.append('<div class="secT"><h2>English</h2><a href="/en/">Read in English →</a></div>'
+                '<div class="empty"><b>Tasting Notes from Seoul</b>An economics column that starts with a cup of coffee in Seoul.</div></main>')
+    write("/", head("/", f"{SITE['name']} · {SITE['line']}", SITE["line"] + ". 여행 매거진, 경제 노트, 투자와 부동산 이야기.", f["img"])
+          + "".join(body) + footer())
+    pages.append(("/", TODAY))
+
+    # 칸 목록 페이지
+    for k, (name, line) in SECTIONS.items():
+        if k == "en":
+            continue
+        lst = [x for x in items if x["sec"] == k]
+        grid = ('<div class="grid">' + "".join(card(x) for x in lst) + "</div>") if lst else \
+            f'<div class="empty"><b>첫 글을 준비하고 있어요</b>{e(line)}</div>'
+        write(f"/{k}/", head(f"/{k}/", f"{name} · {SITE['name']}", line) + header(k) +
+              f'<main class="wrap"><div class="pagehead"><h1>{name}</h1><p>{e(line)}</p></div>{chips(k)}'
+              f'<div class="secT"><h2>{len(lst)}편</h2><span></span></div>{grid}</main>' + footer())
+        pages.append((f"/{k}/", TODAY))
+
+    # 크레마노트 글 페이지
+    copy_js = ("<script>document.getElementById('copy')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href);"
+               "e.target.textContent='복사했어요'}catch{e.target.textContent='복사할 수 없어요'}})</script>\n")
+    for x in [i for i in items if i.get("note")]:
+        n = x["note"]
+        t = tpls[n["post"]]
+        t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + art(m.group(2)) + "</div>", t)
+        t = re.sub(r'\s*(AI 회사 몸값 분석을 포함한 )?전체 원고와 그래프는 <a href="https://claude\.ai/artifact/[^"]+">원본 원고</a>에 있어요\.', "", t)
+        t = t.replace('<a href="#home">홈</a>', '<a href="/">홈</a>')
+        t = re.sub(r'<a href="#home" data-cat="[a-z]+">', '<a href="/notes/">', t)
+        t = t.replace('href="#home"', 'href="/notes/"').replace('href="#about"', 'href="/about/"')
+        rel = [i for i in items if i.get("note") and i["note"]["cat"] == n["cat"] and i is not x][:3]
+        t = t.replace('<div class="rel" id="rel"></div>', '<div class="rel" id="rel">' + "".join(
+            f'<a href="{r["url"]}"><div class="img">{thumb(r)}</div><span class="meta"><span class="c">{e(r["cat"])}</span></span><b>{e(r["title"])}</b></a>' for r in rel) + "</div>")
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": n["title"], "description": n.get("ex", ""),
+              "datePublished": n.get("date"), "dateModified": n.get("date"), "inLanguage": "ko",
+              "author": {"@type": "Person", "name": "크레마노트 에디터"}, "publisher": {"@type": "Organization", "name": SITE["name"]},
+              "mainEntityOfPage": SITE["url"] + x["url"]}
+        ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
+        write(x["url"], head(x["url"], f"{n['title']} · 크레마노트", n.get("ex", n["title"]), extra=ldtag) + header("notes") +
+              f'<main class="wrap narrow" id="post">{t}</main>\n' + copy_js + footer())
+        pages.append((x["url"], n.get("date") or TODAY))
+
+    # 소개·개인정보
+    write("/about/", head("/about/", f"소개 · {SITE['name']}", SITE["line"]) + header() + f"""<main class="wrap narrow prose about">
+<h1>{SITE['name']} 소개</h1>
+<p><strong>{SITE['name']}({SITE['ko']})</strong>는 '더 멀리'라는 뜻이에요. 펠리페 2세 시절 스페인의 표어로, 세상 끝이라 믿던 헤라클레스의 기둥 너머로 나아가자는 말이었어요. 로고의 두 기둥이 그 기둥이에요.</p>
+<p>이곳은 일과 삶을 들고 더 멀리 다니는 노마드의 노트예요. 직접 다녀온 여행지를 잡지처럼 엮고, 그 뒤에 있는 경제와 투자, 부동산을 숫자로 따라가요.</p>
+<h2>쓰는 원칙</h2>
+<ul><li>모든 숫자에는 출처와 확인한 날짜를 붙여요.</li><li>값과 영업시간은 바뀔 수 있어요. 가기 전에 공식 안내를 한 번 더 확인해 주세요.</li>
+<li>투자·부동산 글은 정보 제공 목적이며 매수·매도 권유가 아니에요.</li><li>리서치와 초안에 AI를 활용하고, 사람이 직접 확인·편집해요.</li></ul>
+<h2>제휴 링크 안내</h2>
+<p>일부 글에는 숙소 예약, 쿠팡 파트너스 같은 제휴 링크가 있어요. 링크로 예약하거나 구매하면 이 사이트가 일정액의 수수료를 받을 수 있지만, 여러분이 내는 값은 같아요. 쿠팡 파트너스 링크가 있는 글에는 "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."라는 문구를 함께 적어요.</p>
+</main>""" + footer())
+    write("/privacy/", head("/privacy/", f"개인정보처리방침 · {SITE['name']}", "개인정보처리방침") + header() + f"""<main class="wrap narrow prose about">
+<h1>개인정보처리방침</h1>
+<p>{SITE['name']}는 회원가입이나 댓글 기능이 없어, 방문자의 이름·연락처 같은 개인정보를 직접 받지 않아요. (시행일 {TODAY})</p>
+<h2>쿠키와 광고</h2>
+<p>앞으로 Google 애널리틱스와 Google 애드센스 같은 제3자 서비스를 쓸 수 있어요. 이 서비스들은 쿠키를 사용해 방문 통계를 내거나, 이전 방문 기록을 바탕으로 광고를 보여줄 수 있어요. Google의 광고 쿠키 사용은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>에서 볼 수 있고, <a href="https://www.google.com/settings/ads">광고 설정</a>에서 맞춤 광고를 끌 수 있어요.</p>
+<h2>제휴 링크</h2>
+<p>제휴 링크를 누르면 해당 쇼핑·예약 사이트의 방침에 따라 쿠키가 저장될 수 있어요.</p>
+<h2>문의</h2>
+<p>이 방침이 바뀌면 이 페이지에 날짜와 함께 알려 드려요.</p>
+</main>""" + footer())
+    pages += [("/about/", TODAY), ("/privacy/", TODAY)]
+
+    # 영문판: 원본 그대로 + 홈으로 가는 링크
+    en = (SRC / "tasting-en.html").read_text()
+    en = en.replace("<head>", f'<head>\n<link rel="canonical" href="{SITE["url"]}/en/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1)
+    write("/en/", en)
+    pages.append(("/en/", TODAY))
+
+    # 구마모토 잡지: 작업용 머리말을 사이트 머리말로
+    km = (SRC / "kumamoto.html").read_text()
+    km = km.replace("<title>구마모토 웹 잡지 33장, 모닝캄판</title>",
+                    f'<title>불의 산, 물의 정원 구마모토 · 닷새 여행 매거진 · {SITE["name"]}</title>\n'
+                    f'<meta name="description" content="{e(EXTRA[0]["ex"])}">\n<link rel="canonical" href="{SITE["url"]}/travel/kumamoto/">\n'
+                    f'<meta property="og:title" content="불의 산, 물의 정원 구마모토"><meta property="og:image" content="{SITE["url"]}/travel/kumamoto/img/daikanbo_wide.jpg">\n'
+                    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1)
+    km = re.sub(r'<div><h1>구마모토 웹 잡지 33장, 모닝캄판</h1><div class="sub">[^<]*</div></div>',
+                f'<div><h1><a href="/" style="color:inherit;text-decoration:none">← {SITE["name"]}</a> · 불의 산, 물의 정원 구마모토</h1>'
+                '<div class="sub">렌터카로 닷새, 웹 매거진 33장 · 좌우 화살표로 넘겨 보세요</div></div>', km, count=1)
+    write("/travel/kumamoto/", km)
+    pages.append(("/travel/kumamoto/", "2026-12-15"))
+
+    # 404, robots, sitemap
+    write("/404.html", head("/404.html", f"페이지를 찾을 수 없어요 · {SITE['name']}", "없는 페이지") + header() +
+          '<main class="wrap narrow"><div class="pagehead"><h1>여기는 아직 지도에 없는 곳이에요</h1><p><a href="/">홈으로 돌아가기 →</a></p></div></main>' + footer())
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE['url']}/sitemap.xml\n")
+    sm = "".join(f"<url><loc>{SITE['url']}{p}</loc><lastmod>{dt}</lastmod></url>\n" for p, dt in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
+    (ROOT / ".nojekyll").write_text("")
+    print(len(pages), "pages")
+
+
+if __name__ == "__main__":
+    build()

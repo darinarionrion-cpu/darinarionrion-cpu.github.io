@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크레마노트 · Tasting Notes from Seoul</title>
+<meta name="claude:search" content="Korean-language economics blog (크레마노트) with a clean white magazine layout: a featured post, illustrated post cards with category and date, and guide-style articles with key summary, number cards, cost table, numbered sections, common mistakes, checklist, FAQ and related posts. Like a modern Korean info blog or review directory.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141110);--soft:light-dark(#f7f4ef,#1e1a17);--line:light-dark(#ebe5dc,#2e2722);
+--ink:light-dark(#1b1410,#f4ede4);--sub:light-dark(#5f544b,#c2b5a7);--faint:light-dark(#8f847a,#8f847a);
+--brand:light-dark(#6b3f24,#e0a878);--leaf:light-dark(#2f6b4a,#8fc7a3);--leafbg:light-dark(#eef5f0,#1b2620);
+--warn:light-dark(#c0432b,#f08d75);--warnbg:light-dark(#fdf1ee,#2a1a16);--gold:#c98a46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+h1,h2,h3,h4{line-height:1.35;margin:0;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+svg{display:block;width:100%;height:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.narrow{max-width:740px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:6px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;margin-right:auto;letter-spacing:-.04em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.logo i::after{content:"";width:9px;height:16px;border-radius:50%;border-left:2.5px solid #fff;transform:rotate(25deg)}
+.logo small{font-weight:500;font-size:13px;color:var(--faint);letter-spacing:0}
+nav a.t{padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;color:var(--sub)}
+nav a.t[aria-current]{color:var(--ink)}
+.lang{font-size:13px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-left:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.intro{padding:44px 0 8px}
+.intro h1{font-size:clamp(28px,4.2vw,42px);font-weight:800;letter-spacing:-.04em}
+.intro p{color:var(--sub);margin:8px 0 0;font-size:17px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:24px 0 8px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.cats button{flex:none;font:inherit;font-size:15px;font-weight:600;border:0;background:var(--soft);color:var(--sub);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:42px;margin-bottom:14px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding:32px 0 40px;border-bottom:1px solid var(--line)}
+.feat .img{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);padding:4px 10px;border-radius:6px}
+.feat h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:14px 0 12px}
+.feat p{color:var(--sub);margin:0 0 16px}
+.meta{font-size:14px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.meta .c{color:var(--leaf);font-weight:700}
+.secT{display:flex;justify-content:space-between;align-items:baseline;margin:36px 0 18px}
+.secT h2{font-size:22px;font-weight:800}
+.secT span{font-size:14px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-bottom:56px}
+.card .img{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:14px;transition:transform .2s}
+.card:hover .img{transform:translateY(-3px)}
+.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.card h3{font-size:18px;font-weight:700;margin:6px 0 6px}
+.card p{margin:0 0 8px;font-size:15px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:12px;font-weight:600;color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.tag.ok{color:var(--leaf);border-color:color-mix(in srgb,var(--leaf) 35%,transparent)}
+/* article */
+.crumb{font-size:14px;color:var(--faint);margin:28px 0 14px}
+.crumb a:hover{color:var(--ink)}
+.sub{display:block;font-size:.62em;font-weight:700;color:var(--brand);margin-top:8px;letter-spacing:-.02em}
+.post h1{font-size:clamp(26px,4vw,36px);font-weight:800;margin:0 0 16px;letter-spacing:-.04em}
+.by{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--faint);padding-bottom:22px}
+.by b{color:var(--ink);font-weight:700}
+.hero-art{border-radius:20px;overflow:hidden;aspect-ratio:16/9;margin:0 0 28px}
+.post h2{font-size:24px;font-weight:800;margin:52px 0 14px}
+.post h3{font-size:19px;font-weight:700;margin:32px 0 10px}
+.post p{margin:0 0 16px}
+.post b{font-weight:700}
+.sum{background:var(--soft);border-radius:18px;padding:24px 26px;margin:8px 0 0}
+.sum h2{margin:0 0 10px;font-size:18px;color:var(--brand)}
+.sum ul{margin:0;padding:0;list-style:none}
+.sum li{position:relative;padding-left:22px;margin:8px 0}
+.sum li::before{content:"";position:absolute;left:4px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.kc b{font-size:30px;font-weight:800;color:var(--brand);display:block;line-height:1.1;letter-spacing:-.03em}
+.kc span{font-size:14px;color:var(--sub);display:block;margin-top:8px;line-height:1.5}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:8px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-weight:700;font-size:14px;color:var(--sub)}
+td.n{font-weight:800;white-space:nowrap;color:var(--ink)}
+td:last-child{color:var(--sub)}
+.cap{font-size:13px;color:var(--faint);margin:0 0 16px}
+.bars{display:grid;gap:10px;margin:22px 0 6px;padding:22px;border-radius:16px;background:var(--soft)}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px;font-weight:600}
+.bar .tr{padding-right:3.5em}
+.bar i{display:block;height:26px;border-radius:6px;background:color-mix(in srgb,var(--brand) 25%,var(--bg));position:relative}
+.bar i.hi{background:var(--brand)}
+.bar em{font-style:normal;font-weight:800;position:absolute;left:calc(100% + 8px);top:0;line-height:26px;white-space:nowrap}
+.gl{background:var(--leafbg);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:15.5px}
+.gl b{color:var(--leaf)}
+.fail{display:grid;gap:10px;margin:14px 0}
+.fail div{background:var(--warnbg);border-radius:14px;padding:16px 20px}
+.fail h3{margin:0 0 4px;font-size:16.5px;color:var(--warn)}
+.fail p{margin:0;font-size:15.5px;color:var(--sub)}
+.check{list-style:none;padding:0;margin:12px 0;border:1px solid var(--line);border-radius:14px}
+.check li{padding:14px 16px 14px 48px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border:2px solid var(--leaf);border-radius:5px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 36px 16px 0;font-weight:700;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:22px;font-weight:400;color:var(--faint)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--sub)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rel .img{border-radius:12px;overflow:hidden;aspect-ratio:16/10;margin-bottom:10px}
+.rel b{display:block;font-size:15.5px;line-height:1.45;margin-top:4px}
+.share{display:flex;gap:8px;margin:36px 0 0}
+.share button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:42px}
+.author{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0 8px}
+.author .av{width:60px;height:60px;border-radius:50%;overflow:hidden}
+.author p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.src{font-size:13px;color:var(--faint);padding-left:18px;line-height:1.7}
+.src a:hover{color:var(--ink);text-decoration:underline}
+.disc{font-size:13px;color:var(--faint);background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:22px}
+.disc a{text-decoration:underline}
+.about h1{font-size:34px;font-weight:800;margin:44px 0 16px}
+footer{background:var(--soft);color:var(--sub);padding:40px 0 32px;font-size:14px;margin-top:64px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer h4{color:var(--ink);font-size:15px;margin-bottom:8px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:var(--ink)}
+footer .cp{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--faint)}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr);gap:18px}.grid{grid-template-columns:minmax(0,1fr);gap:28px}.rel{grid-template-columns:minmax(0,1fr)}.logo small{display:none}footer .g{grid-template-columns:minmax(0,1fr)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--faint);font-weight:400}}
+@media(prefers-reduced-motion:reduce){.card .img{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#home"><i></i>크레마노트<small>Tasting Notes from Seoul</small></a>
+   <a class="t" href="#home" data-r="home">전체 글</a>
+   <a class="t" href="#about" data-r="about">소개</a>
+   <a class="lang" href="https://claude.ai/artifact/Bb7J8eVdKR7APs9cqTJpNW">EN</a>
+  </nav>
+ </div>
+</header>
+
+<section id="v-home">
+ <div class="wrap">
+  <div class="intro">
+   <h1>커피 한 잔에서 시작하는 경제 이야기</h1>
+   <p>서울의 카페에서 본 장면을 숫자로 따라갑니다. 모든 숫자에는 출처와 날짜가 있어요.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div id="feat"></div>
+  <div class="secT"><h2 id="secName">전체 글</h2><span id="count"></span></div>
+  <div class="grid" id="list"></div>
+ </div>
+</section>
+
+<section id="v-post" hidden><div class="wrap narrow" id="post"></div></section>
+
+<section id="v-about" hidden>
+ <div class="wrap narrow about">
+  <h1>크레마노트 소개</h1>
+  <p><strong>크레마노트(Tasting Notes from Seoul)</strong>는 필명으로 쓰는 경제 연재예요. 서울의 카페에서 본 작은 장면 하나를 붙잡고, 그 뒤에 있는 경제를 따라가요.</p>
+  <p>시작은 가볍고 친근하게, 결론은 통계와 함께 묵직하게 씁니다. 모든 숫자에는 출처와 날짜를 붙이고, 확인할 수 없는 건 쓰지 않아요.</p>
+  <p>이 연재는 투자 권유가 아니에요. 특정 종목의 매수·매도나 목표가를 말하지 않습니다.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><h4>크레마노트</h4>커피로 시작해 경제로 끝나는 서울의 경제 노트.<br>리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</div>
+   <div><h4>카테고리</h4><div id="fcats"></div></div>
+   <div><h4>정보</h4><a href="#about">소개</a><a href="https://claude.ai/artifact/Bb7J8eVdKR7APs9cqTJpNW">English edition</a></div>
+  </div>
+  <div class="cp">© 2026 크레마노트 · 이 블로그의 글은 정보 제공 목적이며 투자 권유가 아닙니다.</div>
+ </div>
+</footer>
+
+<template id="tpl-agent">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI 에이전트 비용</p>
+<article class="post">
+<h1>AI 비용도 커피값처럼 아낄 수 있을까<span class="sub">에이전트 하루 601달러, 개발자 일당 523달러 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-22</span></div>
+<div class="hero-art" data-art="agent"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>OpenAI 연구원 한 명(중간값)이 코딩 에이전트에 쓴 돈은 2026년 1월 하루 1달러 미만에서 8월 <b>하루 601달러</b>가 됐어요(Epoch AI).</li>
+<li>미국 개발자 연봉 중간값을 260일로 나누면 하루 약 <b>523달러</b>예요. 도구의 하루값이 사람 일당을 넘었어요.</li>
+<li>하지만 숙련 개발자 실험에선 AI를 쓴 쪽이 <b>19%</b> 더 오래 걸리기도 했어요. 돈을 쓴다고 바로 빨라지진 않아요.</li>
+<li>청년 일자리 감소의 <b>94%</b>는 AI 노출이 큰 업종에서 나왔어요(한국은행, 2026-08).</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>601달러</b><span>OpenAI 연구원 중간값의 하루 에이전트 비용</span></div>
+<div class="kc"><b>34일</b><span>에이전트 지출이 두 배가 되는 주기</span></div>
+<div class="kc"><b>12배</b><span>상위 10%와 중간값 연구원의 지출 차이</span></div>
+<div class="kc"><b>94%</b><span>청년 일자리 감소 중 AI 노출 업종 비중</span></div>
+</div>
+
+<h2>하루값 비교표</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>하루 비용</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>OpenAI 연구원 상위 10%</td><td class="n">7,047달러</td><td>Epoch AI(2026-10-05)</td></tr>
+<tr><td>OpenAI 연구원 중간값</td><td class="n">601달러</td><td>Epoch AI(2026-10-05)</td></tr>
+<tr><td>미국 개발자 일당</td><td class="n">약 523달러</td><td>BLS 연봉 13만 5,980달러 ÷ 260일, 필자 계산</td></tr>
+<tr><td>한국 SW기술자 일평균 임금</td><td class="n">39만 6,307원</td><td>KOSA, 2025년 적용 기준</td></tr>
+</tbody>
+</table>
+<p class="cap">Epoch 수치는 OpenAI가 밝힌 값을 공개 요금표로 환산한 것이라 실제 지출과 다를 수 있어요. 2026-10-22 원고 기준.</p>
+<div class="bars" aria-label="하루 비용 막대 비교">
+<div class="bar"><span>상위 10%</span><div class="tr"><i class="hi" style="width:100%"><em>7,047달러</em></i></div></div>
+<div class="bar"><span>중간값</span><div class="tr"><i style="width:8.5%"><em>601달러</em></i></div></div>
+<div class="bar"><span>개발자 일당</span><div class="tr"><i style="width:7.4%"><em>523달러</em></i></div></div>
+</div>
+
+<h2>1. 커피값은 줄이는데, 에이전트값은 늘린대요</h2>
+<p>재테크에서 가장 먼저 아끼라고 하는 게 커피값이죠. 수도권 프랜차이즈 아메리카노는 평균 3,001원, 소비자가 생각하는 적정가는 2,635원이래요(한국소비자원, 2024년 11월). 우리는 한 잔에 366원의 불만을 안고 커피를 사요.</p>
+<p>고백하자면 저는 정반대로 가고 있어요. AI를 Pro 요금제로 쓰다가 5시간마다 걸리는 사용 한도에 자꾸 막혀서 결국 Max를 결제했거든요. 1년에 200달러이던 비용이 한 달에 100달러, 1년으로 치면 여섯 배가 됐어요.</p>
+<p class="gl"><b>코딩 에이전트</b> · 한 번 답하고 끝나는 챗봇과 달리, 목표를 주면 파일을 열고 코드를 실행하며 여러 단계를 스스로 진행하는 AI예요. 카페로 치면 원두 발주부터 마감까지 맡기는 매니저예요.</p>
+
+<h2>2. 사람 일당과 나란히 놓아 봤어요</h2>
+<p>중간값 지출은 약 34일마다 두 배가 됐어요. 일하는 날 260일로 환산하면 중간값은 1년에 약 16만 달러, 상위 10%는 약 200만 달러를 쓰는 속도예요. 미국 개발자 연봉 중간값 13만 5,980달러를 넘는 돈이에요.</p>
+<p>회사 장부도 바뀌고 있어요. 멘로벤처스는 기업의 생성형 AI 지출이 2024년 115억 달러에서 2025년 370억 달러로 3.2배가 됐다고 봤어요. 그중 코딩 도구는 5억 5,000만 달러에서 40억 달러로 뛰었고요.</p>
+
+<h2>3. '라떼 효과'의 반대편</h2>
+<p>재테크에는 매일 마시는 라테처럼 작은 지출을 줄여 모으면 큰돈이 된다는 '라떼 효과'라는 말이 있어요. 그런데 AI 비용은 방향이 반대예요. 앤트로픽 사내 보고서(2026-10-16)를 보면, 직원이 지시하는 에이전트가 일한 시간만 세어도 8월에 사람의 6배가 됐어요. 한 영업 담당자는 업무의 약 20%를 에이전트에 넘기고 고객을 30% 더 만났다고 해요.</p>
+<p class="gl"><b>메타워크</b> · 일 자체가 아니라 일이 잘 돌게 만드는 일이에요. 에이전트에게 지시서를 쓰고 결과를 검토하는 일이죠. 앤트로픽에선 이 비중이 1년 새 10%에서 22%로 늘었어요.</p>
+
+<h2>4. 누가 꼭짓점에 서나요</h2>
+<p>한국은행 조사(2025년 8월)에서 생성형 AI를 써 본 비율은 청년 67.5%, 장년 35.6%였어요. 대학원졸 72.9%, 대졸 이하 38.4%로 거의 두 배 차이예요. 에스프레소 머신 열두 대를 돌리는 매장과 한 대를 돌리는 매장이 같은 줄을 받은 셈이에요.</p>
+<p>그런데 꼭짓점에도 병목은 있어요. 대화형 작업에서 AI는 시간의 약 80%를 사람의 답을 기다리며 보낸대요. 머신을 열두 대 들여놓아도 픽업대에서 잔을 건네는 사람이 한 명이면 주문은 밀려요.</p>
+
+<h2>5. 일자리는 아래 칸부터 비어 가요</h2>
+<p>전 연령으로 보면 AI 노출도가 높은 정보통신·금융·전문서비스업 취업자는 4년 사이 14~17% 늘었어요. 하지만 나이로 쪼개면 달라요. 2022년 6월부터 4년 동안 청년 일자리는 28만 5,000개 줄었고, 그중 94.0%가 AI 노출이 큰 업종에서 나왔어요. 같은 기간 50대는 23만 명 늘었고요(한국은행, 2026-08-18).</p>
+<p>미국 노동통계국 10년 전망(2025~2035)에서도 데이터 사이언티스트는 34.6% 늘고, 데이터 입력원은 25.5% 줄어요.</p>
+
+<h2>6. 반대 근거: 돈을 더 쓰면 정말 빨라질까요</h2>
+<p>METR이 2025년 7월 숙련 개발자 16명에게 실제 업무 246개를 맡겨 봤더니, AI를 쓴 쪽이 19% 더 오래 걸렸어요. 2026년 2월 후속 실험에서는 약 18% 빨라졌지만 통계적으로 확실하진 않았고요. 고객상담원 5,179명 연구(NBER, 2023)에선 초보자는 34% 빨라졌지만 숙련자는 거의 그대로였어요.</p>
+<p>한국은 AI를 써 본 근로자가 63.5%로 미국(26.5%)의 두 배가 넘지만, 줄어든 업무시간이 처리량 증가로 이어지지 않았다는 분석도 나왔어요(한국은행, 2026-06).</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"AI 구독료도 커피값처럼 아끼는 게 이득이다"</h3><p>앤트로픽에선 에이전트에 일을 넘긴 만큼 일이 불어났어요. 아낀 돈이 쌓이는 구조가 아니에요.</p></div>
+<div><h3>"돈을 많이 쓰면 바로 빨라진다"</h3><p>숙련 개발자는 오히려 19% 느려진 실험도 있어요. 무엇을 맡기느냐가 갈랐어요.</p></div>
+<div><h3>"AI 노출 업종은 다 무너졌다"</h3><p>전 연령으론 오히려 늘었어요. 줄어든 건 그 업종의 청년 자리예요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>에이전트 지출(중간값 하루 601달러)이 다음 발표에서도 한 달에 두 배 가까이 늘어나는지</li>
+<li>한국은행 다음 조사에서 '줄어든 시간'이 '늘어난 일'로 이어지기 시작하는지</li>
+<li>에이전트 지출이 사람 연봉을 넘는 일이 AI 회사 밖 일반 기업에서도 숫자로 나오는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>601달러는 실제로 나간 돈인가요?</summary><p>아니에요. OpenAI가 밝힌 사용량을 공개 요금표로 환산한 값이라 밖에서 검증할 수 없어요.</p></details>
+<details><summary>AI 값은 계속 비싸지나요?</summary><p>같은 성능을 내는 비용은 1년에 약 13분의 1로 떨어지고 있어요(Epoch AI, 2026-09). 다만 쓰는 양이 그보다 훨씬 빨리 늘고 있어요.</p></details>
+<details><summary>연환산 매출이 뭔가요?</summary><p>최근 한 달이나 분기 매출을 1년치로 늘려 잡은 값이에요. 실제 연간 매출과는 다를 수 있어요.</p></details>
+<details><summary>AI 노출도가 높으면 일자리가 사라지나요?</summary><p>그 일 중 AI가 할 수 있는 부분이 많다는 뜻이에요. 사라진다기보다 일하는 방식이 크게 바뀔 수 있다는 뜻이에요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://epoch.ai/data-insights/openai-coding-agent-spending">Epoch AI, OpenAI researchers' coding agent spending (2026-10-05)</a></li>
+<li><a href="https://www.anthropic.com/research/employment-at-anthropic">Anthropic, How employment is changing at Anthropic (2026-10-16)</a></li>
+<li><a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI, The plunging price of thought (2026-09-22)</a></li>
+<li>미국 노동통계국(BLS), Software Developers (2025년 5월 자료)</li>
+<li>한국소프트웨어산업협회(KOSA), 2025년 적용 SW기술자 임금 (2024-12-04)</li>
+<li>한국소비자원, 수도권 프랜차이즈 커피 가격 (2024-11-05 보도)</li>
+<li>Menlo Ventures, 2025 State of Generative AI in the Enterprise (2025-12-09)</li>
+<li>METR, 숙련 개발자 생산성 실험 (2025-07-10) 및 후속 (2026-02-24)</li>
+<li>Brynjolfsson 외, Generative AI at Work, NBER w31161 (2023)</li>
+<li>한국은행, 생성형 AI 활용 조사 (2025-08-18 보도), AI 도입과 생산성 분석 (2026-06-06 보도)</li>
+<li><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11063845&amp;menuNo=200433">한국은행 이슈노트 2026-19호 (2026-08-18)</a></li>
+<li><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Brynjolfsson·Chandar·Chen, Canaries in the Coal Mine (2026-08)</a></li>
+<li><a href="https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx">미국 노동통계국, AI exposure categories and 2025–35 projections (2026-08-27)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. AI 회사 몸값 분석을 포함한 전체 원고와 그래프는 <a href="https://claude.ai/artifact/6ZexsdXW2u4Z6xd4PK7Qrh">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-bottle">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI와 조직</p>
+<article class="post">
+<h1>AI 시대, 병목은 사람이다<span class="sub">AI는 시간의 80%를 사람을 기다린다 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="bottle"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>같은 AI 도구를 써도 어떤 팀은 확 빨라지고, 어떤 팀은 그대로예요. 가설은 <b>차이는 도구가 아니라 사람과 조직에서 난다</b>는 거예요.</li>
+<li>앤트로픽 내부 보고서(2026-10-16)에서 대화형 세션의 AI는 시간의 약 <b>80%</b>를 사람의 입력을 기다리며 보냈어요.</li>
+<li>에이전트에게 일을 맡기기 위한 '메타워크' 비중은 <b>10%→22%</b>로 늘었어요.</li>
+<li>바뀌는 건 늘 '처음 들어가는 자리'부터예요. 신규 채용 중 주니어 비중은 <b>27%→9%</b>가 됐어요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>5배</b><span>앤트로픽 엔지니어 1인당 코드 커밋, 6개월 전 대비</span></div>
+<div class="kc"><b>80%</b><span>대화형 세션에서 AI가 사람을 기다린 시간</span></div>
+<div class="kc"><b>8,500개</b><span>에이전트에게 주는 상시 지침, 1년 전엔 수백 개</span></div>
+<div class="kc"><b>21.1만 개</b><span>생성형 AI 확산 뒤 3년간 줄어든 국내 청년 일자리</span></div>
+</div>
+
+<h2>일의 모양은 이렇게 바뀌었어요</h2>
+<table class="stack">
+<thead><tr><th>지표</th><th>전</th><th>후</th></tr></thead>
+<tbody>
+<tr><td>메타워크 비중(대화 세션)</td><td class="n">10% (2025 가을)</td><td class="n">22% (2026 봄)</td></tr>
+<tr><td>에이전트 상시 지침</td><td class="n">수백 개</td><td class="n">8,500개</td></tr>
+<tr><td>신규 채용 중 주니어 비중(기술 부서)</td><td class="n">27%</td><td class="n">9%</td></tr>
+<tr><td>2030년 AI가 할 수 있는 내 일의 비중(예상)</td><td class="n">미국인 28%</td><td class="n">앤트로픽 직원 75%</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: Anthropic, How employment is changing at Anthropic (2026-10-16). AI 회사라는 특수한 사례이고, 인과가 아닌 상관관계예요.</p>
+<div class="bars" aria-label="메타워크 비중 변화">
+<div class="bar"><span>2026 봄</span><div class="tr"><i class="hi" style="width:100%"><em>22%</em></i></div></div>
+<div class="bar"><span>2025 가을</span><div class="tr"><i style="width:45%"><em>10%</em></i></div></div>
+</div>
+
+<h2>1. 조연출이 한 명 생긴 기분</h2>
+<p>요즘 AI를 쓰면 구성안 초안, 자료 조사, 질문지 정리처럼 반나절 걸리던 일이 금방 끝나요. 옆에 일 잘하는 조수를 하나 둔 느낌이에요. 그런데 같은 도구를 쓰는 팀들 사이에 속도 차이가 커요. 그래서 세운 가설이 이거예요. <b>AI를 얼마나 잘 쓰느냐는 도구가 아니라 사람, 특히 리더와 조직 문화에 따라 달라진다.</b></p>
+
+<h2>2. AI 회사 안에서는 무슨 일이</h2>
+<p>앤트로픽이 2026년 10월 16일 자기 직원들이 AI와 어떻게 일하는지 분석한 보고서를 냈어요. 2026년 3월, 직원들이 띄운 AI 에이전트의 작업시간이 처음으로 사람의 근무시간을 넘었어요. 엔지니어 한 명이 올리는 코드 커밋은 6개월 전의 5배가 됐고요.</p>
+<p class="gl"><b>AI 에이전트</b> · 한 번 답하고 끝나는 챗봇과 달리, 목표를 주면 파일을 열고 코드를 실행하는 등 여러 단계를 스스로 진행하는 AI예요.</p>
+<p>"양만 늘고 품질은 엉망 아니에요?" 보고서는 90일 안에 지워지거나 되돌려진 코드 비율을 비교했는데, AI가 쓴 코드라고 더 많이 지워지지는 않았대요. 변호사는 더 많은 계약서를, 영업 담당은 더 많은 고객을 만났어요. 다만 에이전트를 도입한 사람들은 원래부터 생산성이 빠르게 오르던 사람들이었어요. 보고서도 이건 인과관계가 아니라 조기 경보 지표라고 적었어요.</p>
+
+<h2>3. 그런데 AI가 사람을 기다린대요</h2>
+<p>직원과 Claude가 주고받는 대화형 세션에서 AI는 시간의 약 80%를 사람의 입력을 기다리며 보내요. 한 엔지니어 표현으로는 사람이 "에이전트의 병목"이 된 거예요. AI 결과물을 사람이 다 읽으려면 엔지니어링·연구 조직은 주 40시간으로는 어림도 없고, 비기술 조직도 근무 주의 절반을 넘는다고 해요.</p>
+<p>그래서 지시하고 정리하는 리더의 일, '메타워크'가 늘었어요. 조수가 아무리 빨라도 감독이 콘티를 안 주면 다들 대기해요. AI 시대의 리더는 연출자이자 가장 바쁜 검수자예요.</p>
+<p class="gl"><b>메타워크</b> · 일 자체가 아니라 일을 잘 돌게 만드는 일이에요. 여기서는 에이전트에게 주는 지침 작성, 작업 정리, 관리를 말해요.</p>
+
+<h2>4. 동네 치과에서도 같은 얘기가 (검증 안 된 사례)</h2>
+<p>2026년 10월 아카라이브 'AI 로컬 홈랩' 채널에 스스로를 동네 치과 원장이라 소개한 사용자가 AI 자동화 경험을 올렸어요. 보험 청구 점검이 자동화되자 담당 직원 보너스의 근거가 사라졌는데, 보너스를 그대로 뒀다고 해요. AI 때문에 직원 몫부터 깎으면 아무도 AI를 쓰고 싶어 하지 않을 거라는 이유였어요. 결론은 "병목은 AI가 아니라 사람과 디지털 전환"이었고요.</p>
+<p>다만 댓글에선 장비 대수가 엇갈리고 국내 보험 청구 절차와 맞지 않는다는 지적이 많았어요. 사실의 근거가 아니라, 생각해 볼 만한 장면 정도로만 읽어 주세요.</p>
+
+<h2>5. 그럼 사람은 뭘 해야 할까요</h2>
+<p>앤트로픽 기술 부서의 신규 채용 중 주니어 비중은 27%에서 9%로 줄었어요. 면접 평가서에서 'AI 도구를 창의적으로 쓰는가'를 언급한 비율은 2024년보다 기술직 3배, 비기술직 4배로 늘었고요.</p>
+<p>국내 증권가도 볼까요. 미래에셋증권 리서치센터는 2026년 초 RA 업무 상당 부분을 AI로 바꾸고, RA를 주니어 애널리스트로 올렸다고 해요(비즈워치). 하지만 업계 전체 애널리스트 수는 2026년 5월 약 1,069명으로 2023년과 거의 같고, RA가 모자라다는 보도도 있어요(MTN). 'RA 자리가 줄었다'는 건 통계로는 확인되지 않았어요.</p>
+<p>반대 근거도 있어요. 앤트로픽 실험(2026-01, 52명)에서 AI 도움을 받아 새 라이브러리를 배운 개발자는 이해도 퀴즈 평균 50점, 직접 코딩한 쪽은 67점이었어요. 한국은행 분석(서울신문 2026-03-17 보도)에선 생성형 AI 확산 뒤 3년간 청년 일자리 21만 1,000개가 줄었고, 그중 98.6%가 AI 영향을 크게 받는 업종이었어요. 같은 업종에서 50대 고용은 14만 6,000명 늘었고요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"좋은 AI를 사면 빨라진다"</h3><p>AI는 시간의 80%를 사람의 입력을 기다려요. 지시하고 검수하는 사람이 빨라야 전체가 빨라져요.</p></div>
+<div><h3>"AI가 쓴 건 품질이 떨어진다"</h3><p>앤트로픽 자료에선 AI가 쓴 코드가 더 많이 지워지거나 되돌려지지 않았어요. 다만 AI 회사라는 특수한 사례예요.</p></div>
+<div><h3>"빨리 끝내면 실력도 는다"</h3><p>AI로 배운 쪽의 이해도 점수가 50점, 직접 한 쪽이 67점이었어요. 속도와 배움은 따로 가요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>면접에서 'AI를 어떻게 쓰는지'를 묻는 회사가 늘어나는지</li>
+<li>AI로 줄어든 업무만큼 성과급을 깎는 회사와 유지하는 회사 중 어느 쪽이 AI를 더 잘 쓰게 되는지</li>
+<li>한국은행·금융투자협회 통계에서 청년·주니어 자리 감소가 AI 노출 업종에 계속 몰리는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>커밋이 뭔가요?</summary><p>개발자가 수정한 코드를 저장소에 한 덩어리로 기록하는 거예요. 작업량을 가늠하는 대표적인 지표예요.</p></details>
+<details><summary>AX는 무슨 뜻인가요?</summary><p>AI 전환(AI Transformation)이에요. 업무 방식을 AI 중심으로 바꾸는 걸 말해요.</p></details>
+<details><summary>그래서 가설은 맞았나요?</summary><p>반쯤 맞았다고 봐요. 앤트로픽 직원은 2030년 AI가 자기 일의 75%를 할 거라 봤고, 미국인은 28%라고 답했어요. 같은 도구를 두고 기대치가 이만큼 다르다면 차이는 사람과 조직에서 나와요. 다만 자료는 상관관계예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.anthropic.com/research/employment-at-anthropic">Anthropic, How employment is changing at Anthropic (2026-10-16)</a></li>
+<li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, How AI assistance impacts the formation of coding skills (2026-01-29)</a></li>
+<li><a href="https://m.seoul.co.kr/news/2026/03/17/20260317029002">서울신문, "AI에 첫 출근 빼앗겼다" (2026-03-17)</a></li>
+<li><a href="https://news.bizwatch.co.kr/article/market/2026/05/10/0002">비즈워치, AI가 증권 애널리스트를 대체한다고? (2026-05-13)</a></li>
+<li><a href="https://ceoscoredaily.com/page/view/2026051415514889611">CEO스코어데일리, 전체 애널리스트 수 1069명 (2026-05-17)</a></li>
+<li><a href="https://news.mtn.co.kr/news-detail/2026052214135736008">MTN, 증권가 인재 영입경쟁 격화 (2026-05-23)</a></li>
+<li><a href="https://arca.live/b/aihomelab/185810092">아카라이브, 동네 치과의 AX전환기 (2026-10-13, 검증되지 않은 커뮤니티 글)</a></li>
+<li><a href="https://arca.live/b/aihomelab/186115260">아카라이브, 동네 치과 AX전환기 2편 (2026-10-16, 검증되지 않은 커뮤니티 글)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/LY57fE3CNkT9TwH6x9D7G5">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-clinic">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / 병원 AX</p>
+<article class="post">
+<h1>치과·피부과의 AX, 구독 SaaS는 지고 직접 짓는 2할이 다 먹는다?<span class="sub">외국인 환자 201만 명, 피부과 62.9% (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="tooth"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>2025년 한국을 찾은 외국인 환자는 <b>201만 1,822명</b>으로 처음 200만 명을 넘었고, 그중 <b>62.9%</b>가 피부과였어요.</li>
+<li>치과 영상 AI의 FDA 허가는 2021~2025년 <b>44건</b>, 그중 18건이 2025년에 나왔어요. 다만 국내는 장비 회사가 끄는 단계예요.</li>
+<li>'구독 SaaS는 지고 직접 짓는 2할이 다 먹는다'는 가설은 아직 일러요. EMR 1위 의사랑은 점유율 약 45%에 AI까지 붙이고 있어요.</li>
+<li>의외로 잘 맞은 건 하드웨어 병목이에요. D램 계약가격은 한 분기에 13~18% 오를 전망이에요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>201만</b><span>2025년 외국인 환자 수</span></div>
+<div class="kc"><b>1.9배</b><span>외국인 피부과 환자 1년 증가</span></div>
+<div class="kc"><b>35%</b><span>구독 SaaS를 직접 만든 툴로 바꾼 기업 (Retool 조사)</span></div>
+<div class="kc"><b>50.7%</b><span>클래시스 2025년 영업이익률</span></div>
+</div>
+
+<h2>가설 성적표</h2>
+<table class="stack">
+<thead><tr><th>가설</th><th>판정</th><th>핵심 근거</th></tr></thead>
+<tbody>
+<tr><td>치과는 AX 전환기</td><td class="n">절반</td><td>FDA 허가 44건, 국내는 장비 회사 주도</td></tr>
+<tr><td>피부과 공장화</td><td class="n">물량은 맞음</td><td>외국인 피부과 환자 1.9배, 대형 체인 점유율은 미확인</td></tr>
+<tr><td>직접 짓는 2할이 8할</td><td class="n">아직 이름</td><td>의사랑 약 1만 6천 곳, 점유율 약 45%</td></tr>
+<tr><td>하드웨어가 병목</td><td class="n">꽤 맞음</td><td>D램 3분기 13~18% 상승 전망(TrendForce)</td></tr>
+</tbody>
+</table>
+<p class="cap">판정은 필자 판단이에요. 숫자는 2026-10-21 원고 기준.</p>
+
+<h2>1. 요즘 피부과, 가 보셨어요?</h2>
+<p>거의 공장이에요. 접수하면 번호가 뜨고, 동선을 따라 방을 옮기고, 옆 칸에서는 일본어와 중국어가 들려요. 보건복지부 발표(2026년 4월)에 따르면 외국인 환자는 2009년 집계 이후 처음 200만 명을 넘었어요. 병원이 '산업'처럼 커지면, 병원이 쓰는 소프트웨어와 장비 시장은 어떻게 바뀔까요?</p>
+<p class="gl"><b>AX</b> · AI Transformation. 일하는 방식 자체를 AI 중심으로 다시 짜는 것이에요. 디지털 전환(DX)의 다음 단계쯤으로 보면 돼요.</p>
+
+<h2>2. 치과는 정말 AX 중일까요</h2>
+<p>엑스레이를 AI가 먼저 읽어 주는 판독 보조는 미국에서 허가가 빠르게 쌓이고 있어요(Innolitics, 2025-12). 선두는 Pearl과 Overjet이에요. 국내는 장비와 보철의 디지털화가 먼저 가요. 바텍은 2025년 매출 4,264억 원 중 92%를 수출로 벌었고, 오스템임플란트는 장비를 한 줄로 묶은 디지털 워크플로우를 밀고 있어요.</p>
+<p>다만 허가는 '팔 수 있다'는 뜻이지 '쓰고 있다'는 뜻이 아니에요. 국내 치과의 AI 판독 사용률은 공신력 있는 통계를 찾지 못했어요.</p>
+
+<h2>3. 피부과는 왜 공장이 됐을까요</h2>
+<p>외국인 피부과 환자는 2024년 약 70만 5천 명에서 2025년 131만 2,700명이 됐어요. 2026년 상반기 외국인의 의료기관 카드 지출도 1년 전보다 98% 늘었어요(BC카드). 비급여만 하는 의원은 2021년 1,004곳에서 2025년 1,436곳으로 43% 늘었고, 23.6%가 강남구에 몰려 있어요.</p>
+<p>다만 대형 체인이 시장을 '집어삼켰다'는 증거는 아직 없어요. 서울 안 강남구 결제 비중은 오히려 50.2%에서 39.8%로 줄었어요. 작은 공장이 여기저기 늘어나는 그림에 가까워요.</p>
+
+<h2>4. 구독 SaaS, 정말 밀려날까요</h2>
+<p>AI 코딩 덕분에 직접 만드는 비용이 내려간 건 맞아요. Retool 고객 817명 조사(2026-02)에서 35%가 구독 SaaS를 직접 만든 툴로 바꿨어요. 하지만 같은 조사에서 41%가 보안·컴플라이언스를, 26%가 유지보수를 장벽으로 꼽았어요.</p>
+<p>그래서 8:2가 온다면 '코드를 짠 2할'보다 '환자 흐름(예약·통역·결제)을 쥔 2할'이 이길 거예요. 핵심 기록은 구독형 EMR에 두고 바깥 고리만 직접 짓는 하이브리드가 현실적이에요.</p>
+
+<h2>5. 의외의 병목, 서버와 메모리</h2>
+<p>AI로 직접 짓겠다고 마음먹는 순간, 필요한 건 '돌릴 곳'이에요. TrendForce는 2026년 3분기 D램 계약가격이 13~18%, 낸드는 10~15% 오를 것으로 봤어요. NVIDIA 의료 종사자 조사에선 클라우드 전용이 41%에서 35%로 줄고 하이브리드가 35%에서 43%로 늘었어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"FDA 허가가 많으니 다들 쓰고 있다"</h3><p>허가는 판매 자격일 뿐, 실제 사용률은 별개예요.</p></div>
+<div><h3>"대형 피부과 체인이 시장을 먹었다"</h3><p>늘어난 건 물량이에요. 오히려 강남 밖으로 분산되는 흐름도 보여요.</p></div>
+<div><h3>"AI로 만들면 구독료가 사라진다"</h3><p>직접 지으면 인증·보안·유지보수가 다 내 몫이에요. 서버값도 오르고 있어요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>2026년분 외국인 환자 통계에서 피부과 비중이 더 오르는지, 강남 밖 분산이 이어지는지</li>
+<li>'의사랑 AI' 같은 EMR 회사의 AI 기능이 실제로 상용화되는지, 얼마에 붙는지</li>
+<li>메모리 계약가격 흐름과 병원·체인의 자체 서버 투자 소식</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>510(k)가 뭔가요?</summary><p>미국 FDA의 의료기기 시판 전 신고 절차예요. 이미 허가된 기기와 실질적으로 동등하다는 걸 보여 판매 허가를 받아요.</p></details>
+<details><summary>비급여는요?</summary><p>건강보험이 적용되지 않아 환자가 전액 내는 진료예요. 미용 시술 대부분이 여기에 속해 가격을 병원이 정해요.</p></details>
+<details><summary>온프레미스는요?</summary><p>클라우드를 빌리지 않고 병원 안에 직접 서버를 두는 방식이에요. 데이터는 안 나가지만 장비 값과 관리는 다 내 몫이에요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.heraldk.com/article/2026042315314853513">헤럴드경제, 외국인 환자 200만명 돌파 (2026-04-23)</a></li>
+<li><a href="https://innolitics.com/articles/dental-ai-510k-clearances-2025/">Innolitics, Dental AI 510(k) Clearances 2021–2025 (2025-12-23)</a></li>
+<li><a href="https://www.dailypharm.com/user/news/335989">데일리팜, 바텍 매출 4천억 돌파 (2026-02-26)</a></li>
+<li><a href="https://www.heraldk.com/article/2026080217365440253">헤럴드경제, 외국인 의료비 1년새 두 배 (2026-08-02)</a></li>
+<li><a href="https://m.dailypharm.com/user/news/341075">데일리팜, 건보청구 0건 병원 43% 급증 (2026-08-03)</a></li>
+<li><a href="https://www.hankyung.com/article/202602135051i">한국경제, 클래시스 2025년 실적 (2026-02-13)</a></li>
+<li><a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool, AI Build vs Buy Report 2026 (2026-02-17)</a></li>
+<li><a href="https://www.heraldk.com/article/2026031901145135814">헤럴드경제, 유비케어 AI 진료 (2026-03-19)</a></li>
+<li><a href="https://www.trendforce.com/presscenter/news/20260703-13134.html">TrendForce, DRAM·NAND 3Q26 계약가격 전망 (2026-07-03)</a></li>
+<li><a href="https://wikidocs.net/blog/@VeritasLab/23234/">NVIDIA 2026 의료 AI 현황 조사 요약 (2026-07-11)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/XrA2kReLKcFkVE4FvWbwrx">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-consult">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI 격차</p>
+<article class="post">
+<h1>컨설턴트는 한 글자도 안 친다<span class="sub">AI 격차는 얼마나 벌어질까 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="laptop"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>국내 기업 749곳 조사에서 AI를 전사 도입한 곳은 <b>22.4%</b>, 일부라도 쓰는 곳까지 합치면 <b>55.7%</b>예요.</li>
+<li>회사가 막아도 직원은 써요. 31개국 3만1천 명 조사에서 AI 사용자의 <b>78%</b>가 개인 도구를 회사에 들고 왔어요.</li>
+<li>상위 1% 사용자는 월 <b>903달러</b>어치를 써요. 중간값은 약 25달러예요.</li>
+<li>보안은 진짜 이유지만 전부는 아니에요. 격차는 'AI에 얼마나 큰 일을 맡기느냐'에서 벌어져요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>75%+</b><span>맥킨지 직원 중 사내 AI 'Lilli' 사용 비율(2025)</span></div>
+<div class="kc"><b>78%</b><span>AI 사용자 중 개인 AI를 회사에 들고 온 비율</span></div>
+<div class="kc"><b>903달러</b><span>상위 1% 사용자의 월 AI 사용액(a16z)</span></div>
+<div class="kc"><b>55.9%</b><span>미국 기업 AI 도입률, 정체 구간(Ramp)</span></div>
+</div>
+
+<h2>국내 기업은 어디까지 왔나</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>AI 전사 도입</td><td class="n">22.4%</td></tr>
+<tr><td>일부 부서 도입</td><td class="n">33.2%</td></tr>
+<tr><td>도입 걱정 1위</td><td>틀린 정보(환각)</td></tr>
+<tr><td>도입 걸림돌 1위</td><td>인재 부족</td></tr>
+<tr><td>사내 모델을 쓰는 이유 1위</td><td>보안 (45.9%)</td></tr>
+</tbody>
+</table>
+<p class="cap">국내 749명 대상 조사. 출처: CIO Korea. 2026-10-21 원고 기준.</p>
+<div class="bars" aria-label="AI 사용액 비교">
+<div class="bar"><span>상위 1%</span><div class="tr"><i class="hi" style="width:100%"><em>월 903달러</em></i></div></div>
+<div class="bar"><span>중간값</span><div class="tr"><i style="width:2.8%"><em>약 25달러</em></i></div></div>
+</div>
+
+<h2>1. 회사가 막으면, 직원은 몰래 쓴다</h2>
+<p>2023년 삼성전자에서 직원이 ChatGPT에 사내 정보를 넣은 사례가 3건 알려졌어요. 이후 사내 설문에서 65%가 보안 위험을 걱정했고, 회사는 외부 AI 사용을 막았어요. 그런데 막는다고 안 쓰는 건 아니었어요. 마이크로소프트와 링크드인 조사에서 AI 사용자의 78%가 개인 AI 도구를 회사에 가져와 썼어요.</p>
+<p class="gl"><b>섀도 AI</b> · 회사가 승인하지 않은 AI 도구를 직원이 개인적으로 업무에 쓰는 것이에요. 'BYOAI(Bring Your Own AI)'라고도 불러요.</p>
+
+<h2>2. 컨설턴트는 왜 한 글자도 안 칠까</h2>
+<p>맥킨지는 직원의 75% 이상이 사내 AI 'Lilli'를 써요(Fortune, 2025-06). 자료 찾기, 초안 쓰기, 요약 같은 일을 먼저 AI에 맡기고 사람은 판단과 고객 대화에 집중해요. 보안이 걱정이라 안 쓰는 게 아니라, 보안을 해결한 도구를 직접 만들어서 쓰는 쪽을 택한 거예요.</p>
+
+<h2>3. 쓰는 사람과 안 쓰는 사람, 차이는 얼마나</h2>
+<p>a16z 자료에서 상위 1% 사용자는 월 903달러를 썼고 중간값은 약 25달러였어요. 18개월 사이 상위 1%의 사용액은 80% 늘었어요. 기업 단위로 봐도 Ramp 자료에서 상위 1% 기업은 직원 1인당 월 9,568달러를 AI에 썼어요. 반면 미국 기업 전체 도입률은 55.9%에서 멈춰 있어요. 확산 곡선(S커브)의 평평한 구간이에요.</p>
+<p class="gl"><b>S커브</b> · 새 기술은 처음엔 느리게, 중간엔 빠르게 퍼지다가 다시 느려져요. 그래프로 그리면 S자 모양이 돼요.</p>
+<p>안드레이 카파시는 이 모습을 '가파른 깔때기'에 빗댔어요. 써 보는 사람은 많지만, 깊이 쓰는 사람으로 갈수록 숫자가 급격히 줄어든다는 뜻이에요.</p>
+
+<h2>4. 많이 맡기면 무조건 좋을까</h2>
+<p>하버드경영대학원과 BCG가 컨설턴트 758명으로 실험했어요. AI를 쓴 쪽은 과제를 12.2% 더 많이, 25.1% 더 빨리 끝냈고 품질은 40% 넘게 좋아졌어요. 실력이 낮던 쪽은 43%, 높던 쪽은 17% 올랐어요. 그런데 AI가 잘 못하는 '경계 밖' 과제에선 정답률이 오히려 19%p 떨어졌어요. 무엇을 맡기고 무엇을 직접 할지 아는 게 실력이 된 셈이에요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"보안 때문에 못 쓴다"</h3><p>보안은 진짜 이유예요. 하지만 금지해도 78%는 개인 도구로 써요. 막는 것보다 안전한 도구를 주는 쪽이 현실적이에요.</p></div>
+<div><h3>"도입률이 오르면 격차는 줄어든다"</h3><p>도입률은 55.9%에서 멈췄는데, 상위 1%의 사용액은 18개월 새 80% 늘었어요. 격차는 깊이에서 벌어져요.</p></div>
+<div><h3>"AI에 맡기면 다 잘 된다"</h3><p>AI가 서툰 과제에선 정답률이 19%p 떨어졌어요. 맡길 일을 고르는 눈이 필요해요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>국내 기업의 '일부 도입' 33.2%가 전사 도입으로 넘어가는지</li>
+<li>사내 AI를 직접 만드는 회사와 금지하는 회사의 성과 차이가 숫자로 나오는지</li>
+<li>상위 사용자와 중간값 사용자의 사용액 차이가 계속 벌어지는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>사내 모델은 일반 AI와 뭐가 다른가요?</summary><p>회사 안에서만 돌아가거나 회사 데이터를 밖으로 내보내지 않도록 만든 AI예요. 국내 조사에서 사내 모델을 쓰는 이유 1위는 보안(45.9%)이었어요.</p></details>
+<details><summary>'경계 밖 과제'는 무슨 뜻인가요?</summary><p>AI가 그럴듯하게 답하지만 실제로는 틀리기 쉬운 종류의 일이에요. 겉으로는 구분이 잘 안 돼서 더 위험해요.</p></details>
+<details><summary>개인이 할 수 있는 건 뭔가요?</summary><p>작은 일부터 AI에 맡겨 보고, 결과를 직접 확인하는 습관이에요. 어디까지 믿을 수 있는지 아는 게 '큰 일을 맡기는' 첫걸음이에요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.cio.com/article/4045735/">CIO, 국내 기업 AI 도입 조사 (749명)</a></li>
+<li>SBS Biz, 삼성전자 ChatGPT 정보 유출 (2023-05-02)</li>
+<li>Microsoft·LinkedIn, 2024 Work Trend Index (2024-05-08)</li>
+<li>Fortune, McKinsey Lilli 사용 (2025-06-02)</li>
+<li>The Neuron, a16z AI 사용액 분포 (2026-10-06)</li>
+<li>explainx, Ramp AI Index (2026-10-14)</li>
+<li>TechNews (2026-10-13)</li>
+<li>EDRM / One Useful Thing, HBS·BCG 'Jagged Frontier' 실험 (2023-09-16)</li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/VSVAtZYMgEPzAVGprnr8wS">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-dotcom">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / 닷컴버블 비교</p>
+<article class="post">
+<h1>닷컴버블과 지금, 뭐가 같고 뭐가 다를까<span class="sub">CAPE 41.6배, 닷컴 꼭대기의 94% (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="bubble"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>미국 주식의 장기 밸류에이션(CAPE)은 <b>41.6배</b>로, 1999년 12월 꼭대기(44.2배)의 94% 수준이에요.</li>
+<li>하지만 대장주의 돈 버는 힘은 달라요. 엔비디아 순이익률은 약 <b>62%</b>, 2000년 시스코는 약 21%였어요.</li>
+<li>시총 상위 10개 집중도는 <b>40.6%</b>로 닷컴 때(25.2%)보다 오히려 높아요.</li>
+<li>자금원(빚)과 금리는 시간이 갈수록 2000년 쪽으로 다가가고 있어요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>41.6배</b><span>S&amp;P 500 CAPE (2026-10-08)</span></div>
+<div class="kc"><b>19.0배</b><span>선행 PER, 2000년 3월은 25.2배</span></div>
+<div class="kc"><b>40.6%</b><span>S&amp;P 500 상위 10개 시총 비중</span></div>
+<div class="kc"><b>5.3%</b><span>미국 10년물 국채 금리 (2026-09-30)</span></div>
+</div>
+
+<h2>2000년 vs 지금 비교표</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>2000년 전후</th><th>지금</th></tr></thead>
+<tbody>
+<tr><td>CAPE</td><td class="n">44.2배</td><td class="n">41.6배</td></tr>
+<tr><td>선행 PER</td><td class="n">25.2배</td><td class="n">19.0배</td></tr>
+<tr><td>상위 10개 비중</td><td class="n">25.2%</td><td class="n">40.6%</td></tr>
+<tr><td>대장주 순이익률</td><td class="n">시스코 약 21%</td><td class="n">엔비디아 약 62%</td></tr>
+<tr><td>기준금리</td><td class="n">6.5%</td><td class="n">3.75~4.00%</td></tr>
+<tr><td>10년물 국채</td><td class="n">6.2%</td><td class="n">5.3%</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: J.P. Morgan Guide to the Markets(2026-09-30), Multpl(Finnovate 2026-10-09), GWK(2026-07), 연준. 순이익률은 필자 계산.</p>
+
+<h2>1. 회식 자리 단골 질문</h2>
+<p>"이거 2000년 닷컴버블이랑 똑같은 거 아니야?" AI 데이터센터, 엔비디아 실적 얘기를 하다 보면 결국 여기로 와요. 그리고 다들 조용해져요. 2000년 3월 10일 5,048까지 올랐던 나스닥이 2002년 10월 1,114까지, 약 78% 빠졌다는 걸 알거든요. 그래서 다섯 가지만 딱 비교해 봤어요.</p>
+<p class="gl"><b>CAPE</b> · 주가를 물가를 반영한 최근 10년 평균 이익으로 나눈 값이에요. 한 해 반짝 실적에 덜 휘둘려서 '장기 기준으로 비싼가'를 볼 때 써요.</p>
+
+<h2>2. 비싼가, 몰렸나</h2>
+<p>장기 자로 재면 지금도 비싸요. 다만 앞으로 1년 이익으로 재는 선행 PER은 19.0배로, 2000년 3월 25.2배보다 꽤 낮아요. 이익이 주가를 꽤 따라왔다는 뜻이에요.</p>
+<p>집중도는 오히려 지금이 더 심해요. 상위 10개 비중이 40.6%로 닷컴 정점(25.2%)을 넘었어요. 다만 상위 10개가 S&amp;P 500 이익에서 차지하는 비중도 36.1%예요. '몰렸는데, 돈도 그만큼 버는 쪽에 몰렸다'는 게 지금 숫자예요.</p>
+
+<h2>3. 돈을 버나, 돈은 어디서 오나</h2>
+<p>여기가 제일 크게 달라요. 2000년 시스코는 매출 189억 달러, 조정 순이익 39억 달러였지만 PER이 250배를 넘었어요. 지금 엔비디아는 2026년 8월 발표한 분기에 매출 962억 달러, 순이익 597억 달러를 냈어요.</p>
+<p>자금원은 닮아 가는 징후가 보여요. 2000년 통신장비 회사들은 고객에게 돈을 빌려주고 자기 장비를 사게 했어요. 루슨트 81억, 노텔 31억, 시스코 24억 달러를 약속했죠. 엔비디아도 2026년 1월 고객인 코어위브에 20억 달러를 추가 출자했어요. 다만 규모는 엔비디아 매출에 비하면 아직 작아요.</p>
+<p class="gl"><b>벤더 파이낸싱</b> · 장비 회사가 고객에게 돈을 빌려주거나 보증을 서서 자기 제품을 사게 하는 방식이에요.</p>
+
+<h2>4. 금리는요? 여기서 좀 서늘해졌어요</h2>
+<p>두 번 다 연준이 금리를 올리는 중이에요. 2000년엔 5월 16일 기준금리를 6.5%로 올렸고, 올해는 9월 16일 2023년 7월 이후 처음으로 올려 3.75~4.00%가 됐어요. 기준금리는 지금이 2.5%p 낮지만, 10년물 국채 금리는 5.3%로 2000년 3월(6.2%)과 0.9%p 차이뿐이에요.</p>
+<p>선행 PER을 뒤집은 주식의 이익수익률은 지금 5.3%로 국채와 거의 같아요. 국채만 사도 5%대가 나오는 세상이라 주식을 고집할 이유는 엷어졌어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"지금은 닷컴 재탕이다"</h3><p>비싼 건 닮았지만, 지금 대장주는 실제로 돈을 많이 벌고 있어요.</p></div>
+<div><h3>"이익이 있으니 안전하다"</h3><p>투자 속도가 현금 유입보다 빨라지고, 빚과 고금리가 겹치면 위험이 생겨요.</p></div>
+<div><h3>"집중도는 닷컴 때가 더 심했다"</h3><p>상위 10개 비중은 지금(40.6%)이 1999년(25.2%)보다 높아요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>빅테크 설비투자가 영업현금흐름의 100% 안팎을 계속 넘는지</li>
+<li>10년물 국채 금리 5%대와 FOMC의 추가 인상 여부</li>
+<li>AI 관련 채권 발행, 네오클라우드 채권 가격, 순환 거래 규모</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>선행 PER이 뭔가요?</summary><p>주가를 앞으로 12개월 예상 이익으로 나눈 값이에요. 뒤집으면 이익수익률이 돼요.</p></details>
+<details><summary>잉여현금흐름은요?</summary><p>영업현금흐름에서 설비투자를 빼고 남는 돈이에요. 배당, 자사주, 빚 갚기에 쓸 수 있는 여유예요.</p></details>
+<details><summary>10년물 국채 금리는 누가 정하나요?</summary><p>연준이 직접 정하지 않고 시장이 정해요. 주택담보대출과 회사채 금리의 기준이 돼요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/mi-guide-to-the-markets-us.pdf">J.P. Morgan, Guide to the Markets U.S. (2026-09-30 기준)</a></li>
+<li><a href="https://www.finnovate.in/learn/blog/shiller-cape-ratio-us-stock-market-2026">Finnovate, Shiller CAPE ratio 2026 (2026-10-09)</a></li>
+<li><a href="https://www.gwkinvest.com/wp-content/uploads/GWK-Global-Perspectives-July-2026.pdf">GWK, Global Perspectives (2026년 7월)</a></li>
+<li><a href="https://money.cnn.com/2000/08/08/technology/earns_cisco/">CNN Money, Cisco beats Street (2000-08-08)</a></li>
+<li><a href="https://www.iphoneincanada.ca/2026/08/27/nvidia-blows-past-expectations-with-96-2-billion-revenue-in-q2-2027/">Nvidia Q2 FY2027 실적 보도 (2026-08-27)</a></li>
+<li><a href="https://tomtunguz.com/nvidia_nortel_vendor_financing_comparison/">Tomasz Tunguz, Nvidia vs Nortel vendor financing (2025-10-03)</a></li>
+<li><a href="https://www.ifre.com/equities/2377167/nvidia-throws-us2bn-lifeline-to-under-fire-coreweave">IFR, Nvidia–CoreWeave (2026-01-30)</a></li>
+<li><a href="https://www.federalreserve.gov/boarddocs/press/General/2000/20000516/default.htm">Federal Reserve, FOMC 보도자료 (2000-05-16)</a></li>
+<li><a href="https://admiralmarkets.com/analytics/traders-blog/fed-raised-interest-rates">Admirals, Fed Raised Rates to 3.75%-4.00% (2026-09-16)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stock_market_downturn_of_2002">Wikipedia, Stock market downturn of 2002</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/6NYiDVB1pMzUwF7vmTkpoK">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-fallout">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="screen">드라마로 읽는 경제</a> / 폴아웃</p>
+<article class="post">
+<h1>폴아웃: 병뚜껑이 돈이 되는 세상<span class="sub">드라마 한 편에 게임 하루 500만 명 (2024)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="caps"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>돈은 정부가 찍어서가 아니라 <b>모두가 믿어서</b> 돈이 돼요. 포로수용소의 담배부터 교도소의 라면까지 같은 원리예요.</li>
+<li>병뚜껑이 돈인 이유는 '더는 만들 수 없어서'예요. 금본위제의 황무지 버전이에요.</li>
+<li>드라마 시즌1 공개 뒤 폴아웃 게임을 하루 약 <b>500만 명</b>이 했어요. 새 게임은 한 편도 없었는데요.</li>
+<li>다만 효과는 시즌마다 작아지고 석 달이면 꺼졌어요. 드라마는 성냥이지 장작이 아니에요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>6,500만 명</b><span>시즌1 공개 16일 시청자</span></div>
+<div class="kc"><b>18만 7,262명</b><span>Fallout 4 Steam 동시접속, 약 9년 만의 최고</span></div>
+<div class="kc"><b>75억 달러</b><span>마이크로소프트의 제니맥스 인수 금액(2021)</span></div>
+<div class="kc"><b>0.4%</b><span>1965년 미국 주택 중 개인 방공호 비율(추정)</span></div>
+</div>
+
+<h2>모두가 믿으면 돈이 된다</h2>
+<table class="stack">
+<thead><tr><th>장소·시기</th><th>돈 역할을 한 것</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>2차 대전 포로수용소</td><td>담배</td><td>모두가 원하고 나누기 쉬움</td></tr>
+<tr><td>미국 연방 교도소(2004년 이후)</td><td>고등어 파우치, 라면</td><td>담배 판매 금지 뒤 대체</td></tr>
+<tr><td>짐바브웨(2009년)</td><td>미국 달러 등 외화</td><td>2008년 월간 물가 약 796억%</td></tr>
+<tr><td>베네수엘라(2020년)</td><td>외화, 거래의 약 64%</td><td>자국 화폐 불신</td></tr>
+<tr><td>폴아웃의 황무지</td><td>병뚜껑</td><td>더는 만들 수 없음</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: Radford, Economica(1945-11), Big Think(2016-08-23), Macmillan Learning, Bloomberg(2020-02-19).</p>
+<div class="bars" aria-label="방영 효과 비교">
+<div class="bar"><span>시즌1 효과</span><div class="tr"><i class="hi" style="width:100%"><em>방영 전의 약 9배</em></i></div></div>
+<div class="bar"><span>시즌2 효과</span><div class="tr"><i style="width:27%"><em>약 2.4배</em></i></div></div>
+</div>
+
+<h2>1. 병뚜껑으로 계산하시겠어요?</h2>
+<p>"이거 얼마예요?" "병뚜껑 300개." 아마존 프라임 비디오 드라마 「폴아웃」 얘기예요. 시즌1이 2024년 4월, 시즌2가 2025년 12월에 공개됐고 시즌3도 확정됐어요. 핵전쟁 200년 뒤 황무지에서 사람들은 낡은 병뚜껑으로 물건값을 치러요. 가설은 이거예요. <b>돈은 모두가 믿어서 돈이 된다. 이야기(IP)도 같은 원리로 돈이 된다.</b></p>
+
+<h2>2. 돈이 되는 물건엔 조건이 있어요</h2>
+<p>1945년 R.A. 래드퍼드는 독일군 포로수용소에서 담배가 화폐가 되는 과정을 논문으로 남겼어요. 적십자 소포로 담배가 풀리면 물가가 오르고, 바닥나면 떨어졌어요. 다들 좋은 기계 담배는 아끼고 손말이 담배로 값을 치르는 현상도 나타났고요.</p>
+<p class="gl"><b>그레시엄의 법칙</b> · 가치가 다른 두 화폐가 같은 값으로 통하면, 좋은 돈은 사람들이 아끼고 나쁜 돈만 돌아다녀요. '악화가 양화를 구축한다'고도 해요.</p>
+<p>병뚜껑의 핵심은 전쟁 전 공장이 멈춰서 새로 찍을 사람이 없다는 거예요. 녹도 안 슬고 크기도 같아요. 돈의 본질은 종이나 금속이 아니라 '모두가 받아 줄 거라는 믿음'이에요.</p>
+
+<h2>3. 볼트텍은 '불안'을 팔았어요</h2>
+<p>드라마 속 볼트텍은 핵전쟁 공포를 키우고 방공호 자리를 파는 회사예요. 허구만은 아니었어요. 1961년 케네디 대통령은 의회에 공공 대피소 예산 2억700만 달러를 요청했고, 쇼핑센터엔 모델 방공호가 전시됐어요. 그런데 1965년 개인 방공호는 추정 20만 개, 주택의 약 0.4%였어요. 불안은 널리 퍼졌지만 마당을 파는 사람은 드물었어요.</p>
+
+<h2>4. 드라마가 게임을 살렸어요</h2>
+<p>시즌1 공개 뒤 2024년 4월 23일 베서스다는 폴아웃 게임 전체를 하루 거의 500만 명이 플레이했다고 밝혔어요. 2015년 게임 「Fallout 4」의 Steam 동시접속자는 약 2만 1,000명에서 18만 7,262명까지 올랐어요. 시즌2 때도 같은 패턴이 나왔지만 효과는 약 2.4배로 작아졌고, 석 달 만에 이전 수준으로 돌아갔어요.</p>
+<p>우연도 아니었어요. 시즌1 2주 뒤 무료 업데이트, 시즌2 때는 드라마 속 캐릭터를 게임에 넣는 업데이트를 맞췄어요. 드라마는 아마존이, 게임은 마이크로소프트가 가졌는데 서로의 손님을 데려오는 구조예요.</p>
+<p class="gl"><b>크로스 프로모션</b> · 한 회사의 상품이 다른 회사 상품의 홍보 효과를 내도록 일정과 내용을 맞추는 거예요.</p>
+
+<h2>5. 다시 찍어낼 수 있는 화폐, IP</h2>
+<p>병뚜껑이 돈인 이유는 아무나 더 만들 수 없어서였죠. IP도 비슷해요. 폴아웃 세계관은 저작권을 가진 회사만 찍어낼 수 있어요. 마이크로소프트는 2021년 베서스다의 모회사 제니맥스를 75억 달러에 인수했어요. 아마존은 시즌 1·2 누적 시청자가 1억 명을 넘었다고 밝혔어요(2026년 6월). 다만 마이크로소프트는 폴아웃 매출을 따로 공개하지 않아서, 이 붐이 돈으로 얼마였는지는 확인되지 않았어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"돈은 정부가 찍어야 돈이다"</h3><p>포로수용소의 담배, 교도소의 라면처럼 믿음만 있으면 물건도 돈이 돼요. 반대로 믿음을 잃은 정부 화폐는 외화에 밀렸어요.</p></div>
+<div><h3>"히트 드라마 한 편이면 게임 회사가 큰돈을 번다"</h3><p>효과는 방영 기간에 몰리고 시즌마다 작아졌어요. 매출 효과는 공개되지 않았어요.</p></div>
+<div><h3>"불안하면 모두가 지갑을 연다"</h3><p>냉전 방공호 붐 때도 실제로 지은 집은 약 0.4%였어요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>시즌3 공개 때 게임 동시접속자가 시즌2보다 더 뛰는지, 덜 뛰는지</li>
+<li>드라마 방영에 맞춘 게임 신작·리마스터 발표가 나오는지</li>
+<li>게임 회사들이 IP를 드라마·영화로 넓히는 계약을 얼마나 더 맺는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>상품화폐가 뭔가요?</summary><p>담배·금·소금처럼 물건 자체에 쓰임새가 있으면서 돈 역할도 하는 거예요.</p></details>
+<details><summary>동시접속자는 판매량인가요?</summary><p>아니에요. 같은 순간에 게임에 접속해 있는 사람 수예요. 인기의 온도계에 가까워요.</p></details>
+<details><summary>금본위제는요?</summary><p>돈의 가치를 금 일정량에 묶어 두는 제도예요. 마음대로 돈을 늘리지 못하게 하는 장치예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.pushsquare.com/news/2024/04/fallout-4-sales-up-7500percent-in-europe-as-bethesda-series-dominates">Push Square, Fallout 4 Sales Up in Europe (2024-04-18)</a></li>
+<li><a href="https://pushsquare.com/news/2024/04/fallout-games-attract-5-million-users-in-one-day-due-to-popularity-surge">Push Square, 5 Million Users in One Day (2024-04-23)</a></li>
+<li><a href="https://steambase.io/apps/377160">Steambase, Fallout 4 Steam Charts (2026-10-21 조회)</a></li>
+<li><a href="https://thewrap.com/fallout-amazon-prime-video-ratings-viewership">TheWrap, Fallout 65 Million Viewers (2024-04-29)</a></li>
+<li><a href="https://aboutamazon.com/news/entertainment/fallout-season-2-season-3-prime-video">About Amazon, Fallout Season 2 and 3 (2026-06-19 업데이트)</a></li>
+<li><a href="https://mp1st.com/news/fallout-76-burning-springs-update-walton-goggins-ghoul">MP1st, Fallout 76 Burning Springs Update (2025-10-02)</a></li>
+<li><a href="https://gwern.net/doc/economics/1945-radford.pdf">R.A. Radford, The Economic Organisation of a P.O.W. Camp (1945-11)</a></li>
+<li><a href="https://bigthink.com/surprising-science/how-ramen-noodles-beat-cigarettes-to-become-a-prison-currency/">Big Think, Ramen as Prison Currency (2016-08-23)</a></li>
+<li><a href="https://community.macmillanlearning.com/t5/economics-blog/zimbabwe-inflation-the-end-of-the-story/m-p/4910">Macmillan Learning, Zimbabwe Inflation</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2020-02-19/more-than-64-of-venezuela-s-sales-are-now-in-foreign-currency">Bloomberg, Venezuela Sales in Foreign Currency (2020-02-19)</a></li>
+<li><a href="https://home.nps.gov/articles/coldwar_civildefense_kennedyrockefellerandcd.htm">NPS, Kennedy, Rockefeller, and Civil Defense</a></li>
+<li><a href="https://www.digit.in/news/gaming/microsoft-complete-acquisition-of-zenimax-media-parent-company-of-bethesda-more-xbox-pc-exclusives-o-58747.html">Digit, Microsoft completes ZeniMax acquisition (2021-03)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/W9Lzg79hH4esu82JHGryKc">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-free">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI 구독료</p>
+<article class="post">
+<h1>AI 꿀빨기는 먼저 찾는 사람 몫, 구독료는 계속 오른다<span class="sub">월 20달러에서 249.99달러까지 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="honey"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>AI 요금제의 천장은 계속 높아졌어요. 2023년 월 <b>20달러</b>에서 2025년 월 <b>249.99달러</b>까지 생겼어요.</li>
+<li>그런데 같은 성능의 AI 값은 해마다 약 <b>10배</b>씩 싸지고 있어요(a16z).</li>
+<li>싸지는 만큼 훨씬 많이 써요. 구글의 월간 토큰 처리량은 2년 새 약 <b>330배</b>가 됐어요.</li>
+<li>그래서 한 번 쓰는 값은 싸져도 영수증은 길어지고, 꿀은 '어디에 쓸지 아는 사람'이 가져가요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>14%</b><span>AI 도구를 쓴 상담원의 평균 생산성 증가</span></div>
+<div class="kc"><b>−19%</b><span>숙련 개발자 실험, AI를 쓴 쪽이 더 오래 걸림</span></div>
+<div class="kc"><b>280분의 1</b><span>GPT-3.5 수준 성능의 비용 하락(2년)</span></div>
+<div class="kc"><b>3%</b><span>AI 이용자 중 유료 사용자 추정(2025)</span></div>
+</div>
+
+<h2>요금제 천장의 역사</h2>
+<table class="stack">
+<thead><tr><th>시점</th><th>요금제</th><th>월 요금</th></tr></thead>
+<tbody>
+<tr><td>2026년 1월</td><td>ChatGPT Go 전 세계 확대</td><td class="n">8달러</td></tr>
+<tr><td>2025년 5월</td><td>Google AI Ultra</td><td class="n">249.99달러</td></tr>
+<tr><td>2025년 4월</td><td>Anthropic Max</td><td class="n">100·200달러</td></tr>
+<tr><td>2024년 12월</td><td>ChatGPT Pro</td><td class="n">200달러</td></tr>
+<tr><td>2023년 2월</td><td>ChatGPT Plus</td><td class="n">20달러</td></tr>
+</tbody>
+</table>
+<p class="cap">요금표가 위아래로 동시에 벌어지고 있어요. 출처: OpenAI, TechCrunch, GIGAZINE. 2026-10-21 원고 기준.</p>
+<div class="bars" aria-label="월 요금 막대 비교">
+<div class="bar"><span>AI Ultra</span><div class="tr"><i class="hi" style="width:100%"><em>249.99달러</em></i></div></div>
+<div class="bar"><span>Pro</span><div class="tr"><i style="width:80%"><em>200달러</em></i></div></div>
+<div class="bar"><span>Plus</span><div class="tr"><i style="width:8%"><em>20달러</em></i></div></div>
+<div class="bar"><span>Go</span><div class="tr"><i style="width:3.2%"><em>8달러</em></i></div></div>
+</div>
+
+<h2>1. 가설 두 개</h2>
+<p>하나, AI 꿀빨기, 그러니까 남들보다 먼저 AI로 이득 보기는 먼저 찾는 사람이 다 먹는다. 둘, AI 구독비는 앞으로 점점 늘어난다. 두 번째엔 시작부터 꽤 센 증거가 있어요. 월 20달러 Plus 위에 월 200달러 Pro가 생겼거든요.</p>
+<p class="gl"><b>꿀빨기</b> · 적은 노력으로 큰 이득을 본다는 인터넷 속어예요. 여기서는 '남들보다 먼저 AI로 시간과 돈을 버는 것'이라는 뜻으로 써요.</p>
+
+<h2>2. 먼저 쓴 사람, 정말 앞서갔을까요</h2>
+<p>NBER 논문(2023-04)에서 상담원 5,179명에게 AI 도구를 줬더니 시간당 해결 건수가 평균 14% 늘었어요. 신입은 34% 늘었고 베테랑은 거의 그대로였어요. BCG 컨설턴트 758명 실험에선 과제를 25% 더 빨리, 품질은 40% 높게 끝냈고요. GitHub Copilot 실험에선 같은 과제를 55.8% 빨리 끝냈어요.</p>
+<p>반대 결과도 있어요. METR이 2025년 7월 숙련 개발자 16명으로 실험했더니 AI를 쓴 쪽이 19% 더 오래 걸렸어요. 그런데 본인들은 20% 빨라졌다고 믿었어요. 내가 얼마나 빨라졌는지는 느낌을 믿으면 안 돼요.</p>
+
+<h2>3. 구독료, 왜 자꾸 위로만 생길까요</h2>
+<p>많이 쓰는 사람은 정말 많이 쓰거든요. 샘 올트먼은 2025년 1월 "지금 Pro 구독에서 돈을 잃고 있다"고 썼어요. 2026년 3월 ChatGPT 책임자는 정액 무제한 요금제가 계속 가능할지 모르겠다며 '무제한 전기 요금제'에 빗댔어요. 쓰는 만큼 내는 쪽으로 간다는 신호예요.</p>
+<p class="gl"><b>정액제와 종량제</b> · 정액제는 얼마나 쓰든 같은 돈을, 종량제는 쓴 만큼 내는 방식이에요. 휴대폰 무제한 요금제와 전기요금을 떠올리면 돼요.</p>
+
+<h2>4. 반대 근거: AI 값은 오히려 폭락 중</h2>
+<p>a16z는 같은 성능 기준 비용이 해마다 약 10배씩 싸진다고 봤어요. 2021년 GPT-3는 토큰 100만 개에 60달러였는데, 2024년 같은 점수의 오픈소스 모델은 0.06달러였어요. 스탠퍼드 AI Index 2025도 GPT-3.5 수준 비용이 20달러에서 0.07달러로 280분의 1이 됐다고 봤고요.</p>
+<p>그런데 싸지니까 훨씬 많이 써요. 구글의 월간 토큰은 2024년 9.7조 개에서 2026년 5월 3,200조 개를 넘었어요. 단가가 떨어지는 만큼 쓰는 양이 늘면 전체 지출은 줄지 않아요. 이걸 제번스의 역설이라고 불러요.</p>
+
+<h2>5. 꿀빨기, 유효기간은 언제까지일까요</h2>
+<p>AI 꿀빨기는 일종의 차익거래예요. 아는 사람이 늘면 틈은 닫혀요. 2024년 8월 기준 미국 18~64세의 40% 가까이가 생성형 AI를 써 봤어요. PC 보급 속도의 약 두 배예요. 다만 AI 사용자가 아낀 근무시간은 약 5.4%인데, 전체 근로자 기준으론 약 2.1%에 그쳐요(세인트루이스 연준). 꿀은 아직 '많이, 자주 쓰는' 소수에게 몰려 있어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"먼저 쓰면 계속 앞선다"</h3><p>AI는 초보의 실력을 가장 많이 끌어올려요. 모두가 쓰면 '쓴다'는 것 자체는 경쟁력이 아니에요.</p></div>
+<div><h3>"AI가 싸지니 지출도 줄어든다"</h3><p>단가는 폭락해도 쓰는 양이 더 빨리 늘어서 총액은 늘 가능성이 커요.</p></div>
+<div><h3>"체감상 빨라졌으면 빨라진 것이다"</h3><p>METR 실험에서 개발자들은 19% 느려졌는데도 20% 빨라졌다고 믿었어요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>정액 무제한 요금제가 쓴 만큼 내는 방식으로 바뀌는지</li>
+<li>무료·저가 요금제의 광고가 유료 전환율(약 3%)을 바꾸는지</li>
+<li>전체 근로자 기준 AI 절감 시간(약 2%)이 사용자 수준(5.4%)에 얼마나 빨리 따라붙는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>토큰이 뭔가요?</summary><p>AI가 글을 읽고 쓰는 단위예요. 대략 단어 조각이고, 개발자용 AI 요금은 보통 토큰 100만 개 단위로 매겨요.</p></details>
+<details><summary>제번스의 역설은요?</summary><p>증기기관 효율이 좋아질수록 석탄 소비가 오히려 늘었다는 지적에서 나온 말이에요. 단가가 내려가면 총지출이 오히려 늘 수 있다는 뜻이에요.</p></details>
+<details><summary>'들쭉날쭉한 경계선'이 뭔가요?</summary><p>AI가 잘하는 일과 못하는 일의 경계가 일직선이 아니라는 뜻이에요. BCG 연구에서 AI가 서툰 과제에 AI를 쓴 사람은 오히려 실수가 늘었어요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://openai.com/index/chatgpt-plus/">OpenAI, Introducing ChatGPT Plus (2023-02-01)</a></li>
+<li><a href="https://techcrunch.com/2024/12/05/openai-may-be-planning-a-chatgpt-pro-plan-for-200-per-month">TechCrunch, ChatGPT Pro $200 (2024-12-05)</a></li>
+<li><a href="https://www.theregister.com/2025/01/06/altman_gpt_profits/">The Register, Altman losing money on Pro (2025-01-06)</a></li>
+<li><a href="https://gigazine.net/gsc_news/en/20250410-anthropic-claude-max-plan">GIGAZINE, Claude Max plan (2025-04-10)</a></li>
+<li><a href="https://techcrunch.com/2025/05/20/google-ai-ultra-youll-have-to-pay-249-99-per-month-for-googles-best-ai">TechCrunch, Google AI Ultra (2025-05-20)</a></li>
+<li><a href="https://openai.com/index/introducing-chatgpt-go">OpenAI, Introducing ChatGPT Go (2026-01-16)</a></li>
+<li><a href="https://nber.org/papers/w31161">NBER w31161, Generative AI at Work (2023-04)</a></li>
+<li><a href="https://getdx.com/blog/metr-study-on-how-ai-affects-developer-productivity/">DX, METR study (2025-07)</a></li>
+<li><a href="https://www.a16z.com/llmflation-llm-inference-cost">a16z, Welcome to LLMflation (2024-11-12)</a></li>
+<li><a href="https://www.wisdomtree.com/investments/blog/2025/05/19/280x-cheaper-the-real-ai-revolution-is-accessibility">WisdomTree, Stanford AI Index 2025 인용 (2025-05-19)</a></li>
+<li><a href="https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens">Shacknews, Google 3.2 quadrillion tokens (2026-05-19)</a></li>
+<li><a href="https://www.stlouisfed.org/open-vault/2025/oct/generative-ai-productivity-future-work">St. Louis Fed, Generative AI and Productivity (2025-10-08)</a></li>
+<li><a href="https://www.semafor.com/article/06/27/2025/only-3-of-ai-users-pay-for-tools-leaving-huge-untapped-revenue-for-companies-report">Semafor, Only 3% of AI users pay (2025-06-27)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/9niNgLEvLtaDUYAPWbhUj8">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-investors">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI 유료 구독</p>
+<article class="post">
+<h1>AI에 투자하는 사람들은 왜 AI를 유료로 안 쓸까<span class="sub">ChatGPT 유료 전환율 약 5.6% (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 6분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="card"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>ChatGPT 주간 이용자 9억 명 중 유료 구독자는 5,000만 명, 약 <b>5.6%</b>예요(2026년 2월).</li>
+<li>재는 방법에 따라 유료 비율은 <b>3%에서 55%</b>까지 벌어져요. 매일 쓰는 사람일수록 돈을 내요.</li>
+<li>미국 투자자의 62%가 AI를 써 봤지만, 정기적으로 쓰는 사람은 <b>24%</b>뿐이에요.</li>
+<li>빅테크 설비투자 대비 소비자 AI 지출은 2.9%에서 <b>5.5%</b>로 올라가는 중이에요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>5.6%</b><span>ChatGPT 주간 이용자 중 유료 구독자</span></div>
+<div class="kc"><b>7.9%</b><span>한국 생성형 AI 유료 구독 비율(2025 조사)</span></div>
+<div class="kc"><b>55%</b><span>미국 AI 이용자 중 하나 이상 돈을 내는 비율</span></div>
+<div class="kc"><b>14%</b><span>소비자 AI 지출 60%를 쓰는 월 100달러 이상 이용자</span></div>
+</div>
+
+<h2>유료 비율 비교표</h2>
+<table class="stack">
+<thead><tr><th>조사</th><th>유료 비율</th><th>기준</th></tr></thead>
+<tbody>
+<tr><td>멘로벤처스 2025</td><td class="n">약 3%</td><td>전 세계 이용자 18억 명, 거친 추정</td></tr>
+<tr><td>ChatGPT</td><td class="n">약 5.6%</td><td>주간 이용자 9억 명 대비(필자 계산)</td></tr>
+<tr><td>한국 패널조사</td><td class="n">7.0%</td><td>방통위·KISDI, 직전 0.9%</td></tr>
+<tr><td>한국 인터넷이용실태</td><td class="n">7.9%</td><td>과기정통부, 기준 대상 미확인</td></tr>
+<tr><td>멘로벤처스 2026</td><td class="n">55%</td><td>미국 이용자, 회사·학교 결제 포함</td></tr>
+</tbody>
+</table>
+<p class="cap">숫자는 2026-10-21 원고 기준으로 확인했어요.</p>
+
+<h2>1. 주식은 있는데, 구독은 없더라고요</h2>
+<p>요즘 밥 먹는 자리 투자 얘기의 절반은 AI예요. 그러다 "다들 AI는 유료로 쓰세요?" 하고 물었는데 반응이 묘했어요. AI 주식이나 ETF는 들고 있으면서, 정작 한 달 2~3만 원짜리 구독은 안 한다는 분이 꽤 많았거든요. 그렇다면 빅테크가 AI에 쏟아붓는 돈은 결국 누가 갚아 주는 걸까요?</p>
+<p class="gl"><b>유료 전환율</b> · 서비스 이용자 중 돈을 내는 사람의 비율이에요. 무료로 써 보게 한 뒤 일부를 유료로 바꾸는 모델의 핵심 지표예요.</p>
+
+<h2>2. 대중은 한 자릿수, 매일 쓰는 사람은 달라요</h2>
+<p>대중 전체로 보면 유료는 여전히 한 자릿수예요. 하지만 미국 성인 5,067명 설문(2026년 7월)에선 이용자의 55%가 AI 제품 하나 이상에 돈을 낸다고 답했어요. 돈은 쏠려 있었고요. 월 100달러 이상 쓰는 14%가 소비자 AI 지출의 60%를 차지해요.</p>
+
+<h2>3. 투자자들은 AI를 얼마나 쓸까요</h2>
+<p>인베스팅닷컴 이용자 938명 조사(2026년 3월)에서 62%가 투자 결정에 AI를 써 봤다고 답했지만, 정기적으로 쓴다는 사람은 24%였어요. 이토로의 13개국 1만 1,000명 조사(2025년 8월)에선 포트폴리오에 AI를 쓴다는 응답이 13%에서 19%로 늘었어요. 다만 두 조사 모두 유료 여부는 묻지 않았어요.</p>
+
+<h2>4. 왜 지갑은 안 열릴까요</h2>
+<p><b>무료로도 충분해서</b>예요. 뉴스 요약이나 용어 풀이는 무료 버전으로도 웬만큼 돼요. 한국에서 AI를 안 쓰는 사람의 49.5%는 '관심이나 필요가 없어서'라고 답했어요.</p>
+<p><b>습관</b>이에요. 돈을 내는 사람의 50%는 AI를 매일 쓰고, 안 내는 사람은 26%만 매일 써요. 업무 루틴에 들어가야 결제로 이어져요.</p>
+<p><b>'주식은 사도 제품은 안 쓴다'</b> 패턴이에요. 주식은 '남들이 쓸 것'에 거는 거라서, 내가 안 써도 투자 논리는 성립해요. 다만 이건 필자 관찰이고 직접 잰 조사는 없어요.</p>
+
+<h2>5. 투자 대비 소비자 지갑</h2>
+<p>빅테크 4사의 설비투자는 2025년 약 4,100억 달러, 2026년 가이던스 중간값은 약 7,250억 달러예요. 같은 기간 소비자 AI 지출은 120억 달러에서 약 400억 달러로 늘었어요. 물론 AI 매출의 큰 축은 기업 고객과 클라우드라 이 비교는 거칠어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"아무도 AI에 돈을 안 낸다"</h3><p>매일 쓰는 사람들 사이에선 돈 내는 사람이 많고, 빠르게 늘고 있어요.</p></div>
+<div><h3>"소비자가 안 내니 AI 투자는 망한다"</h3><p>AI 매출의 큰 축은 기업과 클라우드예요. 소비자 지갑은 한 지표일 뿐이에요.</p></div>
+<div><h3>"이용자 수가 곧 매출이다"</h3><p>주간 이용자 9억 명은 화려하지만, 매출로 바뀌는 건 5,000만 명 쪽이에요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>AI 기업이 밝히는 유료 구독자 수와 주간 이용자 대비 비율</li>
+<li>과기정통부 다음 조사에서 유료 구독 비율이 7.9%에서 얼마나 오르는지</li>
+<li>빅테크 설비투자 대비 소비자 AI 지출 비율(2026년 추정 약 5.5%)이 커지는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>주간 활성 이용자는 어떤 숫자인가요?</summary><p>일주일에 한 번 이상 서비스를 쓴 사람 수예요. 가입만 하고 잊은 사람은 빠지니 '진짜 쓰는 사람'에 가까워요.</p></details>
+<details><summary>멘로벤처스 숫자는 왜 3%와 55%로 다른가요?</summary><p>2025년 3%는 전 세계 지출을 월 20달러로 나눈 거친 추정이고, 2026년 55%는 미국 이용자 설문이에요. 회사·학교 결제도 들어가요.</p></details>
+<details><summary>연환산 매출이 뭔가요?</summary><p>최근 한 달이나 분기 매출을 1년치로 늘려 잡은 값이에요. 실제 연간 매출과는 다를 수 있어요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.menlovc.com/perspective/2025-the-state-of-consumer-ai/">Menlo Ventures, 2025: The State of Consumer AI (2025-06-26)</a></li>
+<li><a href="https://menlovc.com/perspective/2026-the-state-of-consumer-ai/">Menlo Ventures, 2026: The State of Consumer AI (2026-09-16)</a></li>
+<li><a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users">TechCrunch, ChatGPT reaches 900M weekly active users (2026-02-27)</a></li>
+<li><a href="https://www.mt.co.kr/tech/2026/03/31/2026033111234563860">머니투데이, 생성형 AI 경험률 (2026-03-31)</a></li>
+<li><a href="https://www.journalist.or.kr/news/article.html?no=58641">기자협회보, AI 유료 이용 7배 증가 (2025-05-30)</a></li>
+<li><a href="https://hedgefundalpha.com/news/retail-investors-now-use-ai-to-inform-investment-decisions/">Hedge Fund Alpha, Retail investors use AI (2026-04-09)</a></li>
+<li><a href="https://www.etoro.com/news-and-analysis/etoro-updates/retail-investors-flock-to-ai-tools-with-usage-up-46-in-one-year/">eToro, Retail investors flock to AI tools (2025-10-01)</a></li>
+<li><a href="https://siliconcanals.com/m-four-us-tech-giants-spent-roughly-410-billion-on-capital-expenditure-last-year-much-of-it-tied-to-ai-and-are-steering-toward-roughly-725-billion-in-2026/">Silicon Canals, Big Tech capex (2026-07-28)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/QQ3eZjXJYb1NZzwJ7xbaUV">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-jack">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="screen">드라마로 읽는 경제</a> / 잭 라이언</p>
+<article class="post">
+<h1>잭 라이언: 총보다 무서운 건 석유와 환율이다<span class="sub">두바이유 68달러에서 128달러로 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="oil"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>드라마 「톰 클랜시의 잭 라이언」의 첫 무기는 총이 아니라 <b>은행 송금 기록</b>이었어요.</li>
+<li>시즌2 배경 베네수엘라는 석유 생산이 무너지자 물가가 2018년 <b>130,060%</b>(중앙은행) 올랐어요.</li>
+<li>러시아를 가장 아프게 한 건 미사일보다 <b>결제망과 가격상한제</b>였어요.</li>
+<li>2026년엔 호르무즈 해협이 막히며 두바이유가 한 달 새 68달러에서 128달러로 뛰었어요. 유가·환율·물가 세 줄만 쫓아도 뉴스의 절반은 읽혀요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>36만 배럴</b><span>베네수엘라 하루 원유 생산(2020-08), 1999년엔 약 300만</span></div>
+<div class="kc"><b>3,000억 달러</b><span>서방이 동결한 러시아 국가 자산(추산)</span></div>
+<div class="kc"><b>44.10달러</b><span>EU가 1년간 묶은 러시아산 원유 가격상한</span></div>
+<div class="kc"><b>20.4%</b><span>미국 9월 소비자물가 중 에너지 상승률</span></div>
+</div>
+
+<h2>드라마 무대와 현실 숫자</h2>
+<table class="stack">
+<thead><tr><th>시즌</th><th>무대</th><th>현실에서 확인한 숫자</th></tr></thead>
+<tbody>
+<tr><td>시즌1</td><td>테러 자금 추적</td><td>2012년 이란 은행 30곳 SWIFT 차단</td></tr>
+<tr><td>시즌2</td><td>베네수엘라</td><td>2018년 물가 130,060%, IMF 추정 약 140만%</td></tr>
+<tr><td>시즌3</td><td>러시아·체코</td><td>2022년 러시아 은행 7곳 SWIFT 제외, 유로클리어에 1,850억 유로 동결</td></tr>
+<tr><td>2026년 뉴스</td><td>호르무즈 해협</td><td>두바이유 월평균 2월 68.40달러 → 3월 128.52달러</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: 베네수엘라 중앙은행(El Mostrador 2019-05-29), CRS(2026-01-09), Al Jazeera(2012-03-17), Reuters(2025-12-15), 한국은행 수출입물가 인용 보도. 2026-10-21 원고 기준.</p>
+<div class="bars" aria-label="두바이유 월평균">
+<div class="bar"><span>2026년 3월</span><div class="tr"><i class="hi" style="width:100%"><em>128.52달러</em></i></div></div>
+<div class="bar"><span>2026년 2월</span><div class="tr"><i style="width:53%"><em>68.40달러</em></i></div></div>
+</div>
+
+<h2>1. 잭은 총보다 계좌를 먼저 봤어요</h2>
+<p>아마존 프라임 비디오 「톰 클랜시의 잭 라이언」은 2018년부터 2023년까지 4개 시즌, 30편이에요. 시즌1의 잭은 요원이 아니라 CIA 분석관이에요. 수상한 송금 기록을 붙잡고 그 돈줄 끝에서 테러 조직을 찾아내요. 그래서 세운 가설이 이거예요. <b>잭 라이언 세계의 진짜 무기는 총이 아니라 석유와 돈줄이다.</b></p>
+
+<h2>2. 석유 부국이 왜 무너졌을까요</h2>
+<p>미 의회조사국(CRS)에 따르면 1999년 베네수엘라는 하루 약 300만 배럴을 퍼올렸고, 매장량은 세계 최대급이에요. 그런데 2020년 8월 생산은 하루 36만 배럴까지 떨어졌어요. CRS는 부패, 경영 실패, 미국 제재를 함께 꼽아요. 석유 수출이 무너지자 달러가 말랐고, 정부는 돈을 찍었어요. 물가는 2017년 862.6%에서 2018년 130,060.2%로 뛰었어요.</p>
+<p class="gl"><b>매장량과 생산량</b> · 땅속에 있는 양과 실제로 퍼올리는 양은 달라요. 설비와 투자, 판로가 막히면 세계 최대 매장량도 소용이 없어요.</p>
+<p>반대 근거도 있어요. 2024년 생산은 하루 92.1만 배럴로 17.6% 늘었고, 2025년 8월엔 100만 배럴 선을 다시 넘었어요. 그리고 2026년 1월 3일 미군 작전으로 마두로 대통령이 체포됐어요.</p>
+
+<h2>3. 총 한 발 없이 나라를 조이는 법</h2>
+<p>선례는 이란이에요. 2012년 3월 SWIFT는 EU 제재에 따라 이란 은행 30곳을 끊었어요. 석유를 팔아도 대금을 받을 길이 막힌 거예요. 2022년 3월엔 EU가 러시아 은행 7곳을 SWIFT에서 뺐어요. 석유에는 가격상한제를 써요. 그런데 2026년 중동 전쟁으로 유가가 뛰자 자동 공식대로면 상한을 오히려 올려 줘야 했어요. EU는 7월 23일 상한을 44.10달러에 1년간 묶었어요. 제재도 시장 가격에 따라 설계를 고쳐야 하는 무기예요.</p>
+<p class="gl"><b>SWIFT</b> · 전 세계 은행이 송금 메시지를 주고받는 통신망이에요. 여기서 빠지면 해외 대금을 주고받기가 매우 어려워져요.</p>
+
+<h2>4. 지금 뉴스가 시즌5 같아요</h2>
+<p>2026년 2월 28일 미국의 이란 공습 이후 호르무즈 해협이 사실상 막혔어요. 두바이유는 6~7월 70달러대로 내려왔다가, 9월 협상 연기와 송유관 공격으로 다시 올랐어요. 미국 9월 소비자물가는 3.7% 올랐는데 에너지는 20.4%, 휘발유는 34.2%였어요. 근원 물가는 2.6%로 훨씬 조용해요.</p>
+<p>환율은 반대로 갔어요. 원·달러 월평균은 6월 1,527.30원까지 올랐다가 9월엔 1,359.00원으로 내려왔어요. 9월 수출물량이 32.1% 늘며 달러가 들어온 덕이 커 보여요(한국은행). 유가와 환율이 늘 같은 방향은 아니에요.</p>
+
+<h2>5. 드라마 밖에서도 돈은 흘렀어요</h2>
+<p>제작비는 공식 발표가 없어요. 쿼츠 보도로는 회당 800만~1,000만 달러 수준이라, 시즌1 8편이면 약 6,400만~8,000만 달러예요(추정). 이미 검증된 IP는 첫 화부터 관객을 모으기 쉬워요. 아마존이 2022년 MGM을 85억 달러에 인수한 것도 같은 논리예요. 잭 라이언은 2026년 5월 영화 「고스트 워」로 돌아왔어요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"석유가 많으면 부자 나라다"</h3><p>베네수엘라는 매장량 세계 최대급인데도 생산이 무너지자 화폐가 무너졌어요.</p></div>
+<div><h3>"제재는 한 번 정하면 끝이다"</h3><p>가격상한제는 유가가 뛰자 공식을 고쳐야 했어요. 제재도 시장을 따라 움직여요.</p></div>
+<div><h3>"유가가 오르면 환율도 오른다"</h3><p>2026년 9월엔 유가가 뛰었는데 환율은 수출 덕에 내려왔어요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>호르무즈 해협 재개 협상으로 두바이유가 전쟁 전 68달러대로 돌아오는지</li>
+<li>미국 소비자물가의 에너지 항목 20.4% 상승이 이어지는지</li>
+<li>베네수엘라 원유 생산이 하루 100만 배럴을 안정적으로 넘기는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>초인플레이션은 어느 정도를 말하나요?</summary><p>물가가 통제를 벗어나 급등하는 상태예요. 보통 한 달 물가상승률 50% 이상을 기준으로 봐요.</p></details>
+<details><summary>가격상한제는 어떻게 작동하나요?</summary><p>러시아산 원유를 상한가 이하로 거래할 때만 서방의 운송·보험·금융 서비스를 쓸 수 있게 해요. 수출은 막지 않고 러시아의 수입만 줄이려는 설계예요.</p></details>
+<details><summary>두바이유는 왜 봐야 하나요?</summary><p>중동산 원유의 가격 기준이에요. 한국이 들여오는 원유 가격을 볼 때 가장 많이 쓰는 지표예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.congress.gov/crs_external_products/IN/PDF/IN12637/IN12637.2.pdf">CRS, Venezuela Oil Sector (2026-01-09)</a></li>
+<li><a href="https://www.eia.gov/international/content/analysis/countries_long/Venezuela/venezuela_exe.pdf">EIA, Country Analysis: Venezuela (2020-11-30)</a></li>
+<li><a href="https://eldinero.com.do/310343/la-produccion-petrolera-de-venezuela-crece-un-17-6-en-2024/">El Dinero·EFE, 베네수엘라 2024년 생산 (2025-01-15)</a></li>
+<li><a href="https://www.elmostrador.cl/dia/2019/05/29/en-2018-la-inflacion-en-venezuela-fue-del-130-060/">El Mostrador, 2018년 베네수엘라 물가 (2019-05-29)</a></li>
+<li><a href="https://www.aljazeera.com/economy/2012/3/17/iranian-banks-cut-off-from-swift-system">Al Jazeera, Iranian banks cut off from SWIFT (2012-03-17)</a></li>
+<li><a href="https://www.baltictimes.com/eu_adopts_sanctions_to_exclude_seven_russian_banks_from_swift">The Baltic Times, 러시아 은행 7곳 SWIFT 제외 (2022-03-02)</a></li>
+<li><a href="https://malaymail.com/news/world/2025/12/15/how-does-the-eu-want-to-use-russias-frozen-assets-for-ukraine/202013">Malay Mail·Reuters, 러시아 동결 자산 (2025-12-15)</a></li>
+<li><a href="https://finance.ec.europa.eu/news/new-dynamic-mechanism-lower-price-cap-russian-crude-oil-4410-barrel-2026-01-15_en">EU 집행위, 러시아산 원유 상한 44.10달러 (2026-01-15)</a></li>
+<li><a href="https://view.asiae.co.kr/en/article/2026072319320249341">아시아경제, EU 21차 제재 (2026-07-23)</a></li>
+<li><a href="https://www.imaeil.com/page/view/2026101606394786766">매일신문, 9월 수입물가 (2026-10-16)</a></li>
+<li><a href="https://www.bls.gov/news.release/archives/cpi_10142026.htm">미 노동통계국, CPI September 2026 (2026-10-14)</a></li>
+<li><a href="https://qz.com/most-expensive-amazon-prime-video-series-1851641467">Quartz, Most expensive Prime Video series (2024-09-12)</a></li>
+<li><a href="https://thenationalnews.com/business/2022/03/17/amazon-closes-deal-to-buy-mgm-film-studio">The National, Amazon closes MGM deal (2022-03-17)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/36zZrW4sWpXPCR695Az8Wu">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-kiosk">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / 키오스크와 로봇의 인건비</p>
+<article class="post">
+<h1>키오스크로 주문하면 사장님은 얼마를 아낄까 · 키오스크 월 13만 원, 직원 월 216만 원 (2026)</h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 6분</span><span>업데이트 2026-10-22</span></div>
+<div class="hero-art" data-art="kiosk"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>스타벅스 주문의 <b>40%</b>는 손님 휴대폰(사이렌오더)으로 들어와요. 키오스크는 손님 주머니 속에 있었어요.</li>
+<li>주문 직원 한 명은 한 달 <b>216만 원</b> 남짓, 키오스크 한 대는 <b>13만 원</b>이면 빌려요. 차이는 한 달 200만 원이 넘어요.</li>
+<li>서빙로봇 렌털료는 1년 새 <b>40%</b> 내렸지만, '인건비를 아꼈다'는 식당은 열에 일곱에서 넷에 하나로 줄었어요.</li>
+<li>로봇이 몸 쓰는 일의 74%를 할 수 있어도, 사람보다 싸게 할 수 있는 일은 <b>0.3%</b>뿐이에요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>40%</b><span>스타벅스 전체 주문 중 앱 주문 비중</span></div>
+<div class="kc"><b>6%</b><span>키오스크 월 비용 ÷ 직원 월급</span></div>
+<div class="kc"><b>−40%</b><span>서빙로봇 월 렌털료 하락폭 (53만→32만 원)</span></div>
+<div class="kc"><b>0.3%</b><span>로봇이 사람보다 싸게 할 수 있는 업무 비중</span></div>
+</div>
+
+<h2>한 달 비용 비교표</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>한 달 비용</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>주문받는 직원 1명</td><td class="n">약 216만 원</td><td>2026년 최저시급 1만 320원 × 209시간, 필자 계산</td></tr>
+<tr><td>로봇 카페 렌털료</td><td class="n">210만 원 안팎</td><td>비즈한국(2020-07-22)</td></tr>
+<tr><td>서빙로봇 렌털료</td><td class="n">32만 원</td><td>농식품부 조사, 한국경제(2026-07-05)</td></tr>
+<tr><td>키오스크 1대</td><td class="n">13만 원</td><td>비즈한국(2020-07-22)</td></tr>
+</tbody>
+</table>
+<p class="cap">숫자는 2026-10-22 원고 기준으로 확인했어요.</p>
+<div class="bars" aria-label="한 달 비용 막대 비교">
+<div class="bar"><span>직원 1명</span><div class="tr"><i class="hi" style="width:100%"><em>216만</em></i></div></div>
+<div class="bar"><span>로봇 카페</span><div class="tr"><i style="width:97%"><em>210만</em></i></div></div>
+<div class="bar"><span>서빙로봇</span><div class="tr"><i style="width:15%"><em>32만</em></i></div></div>
+<div class="bar"><span>키오스크</span><div class="tr"><i style="width:6%"><em>13만</em></i></div></div>
+</div>
+
+<h2>1. 주문은 이미 화면으로 넘어갔어요</h2>
+<p>스타벅스에는 오랫동안 키오스크가 없었어요. 손님과 사람 대 사람으로 소통한다는 원칙 때문이었죠. 대신 2014년, 전 세계 매장 가운데 한국에서 처음으로 사이렌오더를 시작했어요. 손님의 휴대폰을 키오스크로 쓴 셈이에요.</p>
+<p>누적 주문은 올해 1월 7억 건을 넘었고, 지금은 전체 주문의 40%가 앱으로 들어와요(경향신문, 2026-01-19). 손님이 미리 충전해 두고 아직 쓰지 않은 돈은 지난해 말 4,276억 원이에요(딜사이트, 2026-06-02). 스타벅스는 키오스크 값을 아낀 게 아니라, 손님 돈을 미리 받아 두는 화면을 만든 거예요.</p>
+<p class="gl"><b>그림자 노동</b> · 미국 작가 크레이그 램버트는 손님이 직원의 일을 대신하는 것을 이렇게 불렀어요. 키오스크 앞에서 메뉴를 고르는 우리의 시간도 그 일부예요.</p>
+
+<h2>2. 서빙로봇은 싸졌는데 인건비는 그대로예요</h2>
+<p>국내 서빙로봇은 2023년에 이미 1만 대를 넘긴 것으로 추산돼요. 대부분은 사지 않고 빌려 쓰는데, 식당이 내는 월평균 렌털료가 53만 원에서 32만 원으로 40% 떨어졌어요(농식품부 조사, 한국경제 2026-07-05).</p>
+<p>반전은 같은 조사에 있었어요. 로봇을 들인 뒤 인건비를 아꼈다는 식당이 2023년엔 열에 일곱이었는데, 올해는 넷에 하나로 줄었어요. 로봇이 하는 일은 나르기뿐이고, 주문·응대·정리는 여전히 사람 몫이기 때문이에요.</p>
+<p class="gl"><b>RaaS</b> · 로봇을 사지 않고 다달이 구독료를 내며 빌려 쓰는 방식이에요. 국내 서빙로봇은 열에 아홉이 이 방식이에요.</p>
+
+<h2>3. 로봇 카페 커피가 더 비싼 이유</h2>
+<p>수서역 로봇 카페의 아메리카노는 3,500원, 길 건너 저가 커피는 1,500~2,500원이에요(세계일보, 2026-08-06). 대표 브랜드 비트는 2024년 매출을 355억 원으로 내다봤지만 실제로는 74억 원에 그쳤고(시대, 2025-05-22), 완전 자본잠식 상태예요.</p>
+<p>매장 하나를 여는 데 1억 원 가까이, 월 렌털료는 210만 원 안팎이 들었어요. 최저임금 직원 한 명 월급과 거의 같아요. 로봇은 월급을 안 받는 게 아니라, 렌털료라는 이름으로 받고 있었어요. 손님이 없는 오후에도요.</p>
+<p>앤트로픽 경제팀 보고서(2026-09-30)는 미국 업무 약 1만 9,000개를 살펴봤어요. 몸 쓰는 일의 74%는 로봇이 할 수 있지만, 사람보다 싸게 할 수 있는 일은 0.3%였어요.</p>
+
+<h2>4. 기계는 원래 천천히 와요</h2>
+<p>식기세척기가 미국 가정 절반 가까이 퍼지기까지 70년이 걸렸어요. 라디오는 6년 만에 절반에 들어갔지만 세탁기는 35년이 걸렸고요(Our World in Data). 셀프 계산대는 1986년에 나왔지만 2021년에도 미국 식품점 거래의 30%에 머물렀어요(FMI).</p>
+<p>ATM이 퍼진 1988~2004년, 은행 지점 한 곳의 직원은 20명에서 13명으로 줄었지만 지점 수가 43% 늘면서 은행원 수는 줄지 않았어요(제임스 베센, IMF F&amp;D).</p>
+
+<h2>5. 반대 근거: 휴머노이드는 빠르게 싸지고 있어요</h2>
+<p>로봇 값은 1990년대 이후 한 해 3%씩 내려왔어요. 하지만 골드만삭스는 휴머노이드 원가가 1년 만에 40% 떨어졌다고 봤고, 유니트리 R1은 3만 9,999위안에서 9개월 뒤 2만 9,900위안이 됐어요. 다만 이건 몸값일 뿐, 설치·수리·청소 비용과 손님 없는 오후의 렌털료는 그대로예요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"로봇을 들이면 인건비가 바로 준다"</h3><p>서빙로봇 도입 뒤 인건비를 아꼈다는 식당은 오히려 넷에 하나로 줄었어요.</p></div>
+<div><h3>"사람 없는 가게라 커피가 싸다"</h3><p>로봇 카페 아메리카노는 3,500원으로 저가 커피보다 비싸요. 렌털료가 월급 자리에 들어가 있어요.</p></div>
+<div><h3>"화면을 파는 회사는 돈을 번다"</h3><p>태블릿 35만 대를 깐 티오더도 지난해 128억 원 영업손실을 냈어요(매일일보, 2026-04-14).</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>서빙로봇 렌털료가 계속 내려가는데도 '인건비를 아꼈다'는 식당이 계속 줄어드는지</li>
+<li>스타벅스가 관광 상권 밖으로도 키오스크를 늘리는지</li>
+<li>새로 여는 식당 주방이 로봇 들어갈 자리를 먼저 비워 두는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>스타벅스는 왜 키오스크를 늦게 들였나요?</summary><p>사람 대 사람 소통이라는 본사 원칙 때문이에요. 키오스크는 2025년 5월에야 명동 같은 관광 상권 10여 곳에 외국인 응대용으로 시범 도입됐어요(YTN, 2025-05-26).</p></details>
+<details><summary>키오스크 한 대는 한 달에 얼마인가요?</summary><p>렌털 기준 월 13만 원 안팎이에요. 주문 직원 월급의 약 6%예요.</p></details>
+<details><summary>서빙로봇 렌털료는 얼마까지 내렸나요?</summary><p>농식품부 조사에서 월평균 53만 원에서 32만 원으로 40% 내렸어요.</p></details>
+<details><summary>'비용 경쟁력'이 뭔가요?</summary><p>같은 일을 남보다 싸게 해내는 힘이에요. 로봇이 라테를 만들 줄 알아도 잔당 비용이 바리스타보다 비싸면 비용 경쟁력은 없어요.</p></details>
+<details><summary>휴머노이드가 싸지면 카페 로봇도 싸지나요?</summary><p>몸값은 빠르게 내리고 있지만, 카페에 들일 때 드는 설치·수리·청소 비용과 빈 시간의 렌털료는 따로 남아요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.anthropic.com/research/what-work-can-robots-do">Anthropic, What work can robots do? (2026-09-30)</a></li>
+<li><a href="https://www.khan.co.kr/article/202601191138001/">경향신문, 사이렌오더 누적 7억 건 (2026-01-19)</a></li>
+<li><a href="https://dealsite.co.kr/articles/162751">딜사이트, 스타벅스 선불충전금 (2026-06-02)</a></li>
+<li><a href="https://www.ytn.co.kr/_ln/0134_202505260908261375">YTN, 스타벅스 키오스크 시범 도입 (2025-05-26)</a></li>
+<li><a href="https://www.hankyung.com/article/2026070563581">한국경제, 서빙로봇 렌털료·효과 (2026-07-05)</a></li>
+<li><a href="https://segye.com/newsView/20260806517682">세계일보, 로봇 카페 가격 (2026-08-06)</a></li>
+<li><a href="https://www.sidae.com/article/2025052207421525840">시대, 비트 실적 (2025-05-22)</a></li>
+<li><a href="https://bizhankook.com/articles/20330.html">비즈한국, 비트 창업 비용·키오스크 가격 (2020-07-22)</a></li>
+<li><a href="https://v.daum.net/v/20260715085108633">아이뉴스24, 2026년 최저임금 (2026-07-15)</a></li>
+<li><a href="https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states">Our World in Data, 미국 가구 기술 보급률</a></li>
+<li><a href="https://fmi.org/blog/view/fmi-blog/2024/02/13/why-self-checkout-is-here-to-stay">FMI, Why self-checkout is here to stay (2024-02-13)</a></li>
+<li><a href="https://www.imf.org/external/pubs/ft/fandd/2015/03/bessen.htm">IMF F&amp;D, James Bessen, Toil and Technology (2015-03)</a></li>
+<li><a href="https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035">Goldman Sachs, robots market (2024-02-27)</a></li>
+<li><a href="https://www.eweek.com/news/china-unitree-4k-humanoid-robot-apac/">eWeek, Unitree R1 가격 인하 (2026-04-10)</a></li>
+<li><a href="https://www.m-i.kr/news/articleView.html?idxno=1364353">매일일보, 티오더 2025년 실적 (2026-04-14)</a></li>
+<li><a href="https://www.nytimes.com/2011/10/30/opinion/sunday/our-unpaid-extra-shadow-work.html">Craig Lambert, Our Unpaid, Extra Shadow Work, NYT (2011-10-30)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/2vbPPhNoSmMFgt8mqps18g">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+<template id="tpl-prologue">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="pro">프롤로그</a> / 투자는 커피 취향 찾기</p>
+<article class="post">
+<h1>프롤로그: 투자는 커피 취향 찾기<span class="sub">자주 갈아탄 사람이 덜 마셨다</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-22</span></div>
+<div class="hero-art" data-art="beans"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>투자는 결국 <b>내 취향을 아는 일</b>이에요. 단기로 마실 사람인지, 오래 묵혀도 되는 사람인지부터 알아야 해요.</li>
+<li>미국 6만 6,465가구 연구에서 가장 자주 사고판 20%는 수익이 가장 낮았어요. "거래는 당신의 부에 해롭다."</li>
+<li>한국 2020년 개인 매매 차익은 약 13조 원, 거래 비용은 <b>13조 7,000억 원</b>으로 추산됐어요.</li>
+<li>이 노트는 가설을 던지고, 데이터로 확인하고, 반대 근거도 같은 무게로 소개한 뒤 결론을 말해요. 종목 추천은 하지 않아요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>46%</b><span>2020년 손실을 본 국내 개인 계좌 비율</span></div>
+<div class="kc"><b>1,600%+</b><span>2020년 국내 개인의 연간 회전율</span></div>
+<div class="kc"><b>3일</b><span>한 종목을 사서 팔기까지 걸린 기간 중간값</span></div>
+<div class="kc"><b>8.48%p</b><span>2024년 S&amp;P 500과 평균 주식형 펀드 투자자의 차이</span></div>
+</div>
+
+<h2>소음에 흔들린 값, 행동 격차</h2>
+<table class="stack">
+<thead><tr><th>조사</th><th>기간</th><th>격차</th></tr></thead>
+<tbody>
+<tr><td>DALBAR</td><td>2024년</td><td class="n">8.48%p (지수 25.02% vs 투자자 16.54%)</td></tr>
+<tr><td>DALBAR</td><td>2025년</td><td class="n">0.72%p, 2012년 이후 최소</td></tr>
+<tr><td>모닝스타</td><td>2024년까지 10년</td><td class="n">연 1.2%p (투자자 약 7.0% vs 펀드 8.2%)</td></tr>
+</tbody>
+</table>
+<p class="cap">재는 방식마다 크기는 달라요. DALBAR의 계산법이 격차를 부풀린다는 비판도 있어요. 출처: DALBAR QAIB(2023~2026), Morningstar(2025-08).</p>
+<div class="bars" aria-label="2024년 수익률 비교">
+<div class="bar"><span>S&amp;P 500</span><div class="tr"><i class="hi" style="width:100%"><em>25.02%</em></i></div></div>
+<div class="bar"><span>평균 투자자</span><div class="tr"><i style="width:66%"><em>16.54%</em></i></div></div>
+</div>
+
+<h2>1. 커피 취향, 알고 계세요?</h2>
+<p>요즘 카페 주문은 거의 시험이에요. 산미로 할지 고소한 걸로 할지, 샷은 몇 개, 우유는 뭘로 바꿀지. 그런데 카페를 오래 다닌 사람일수록 자기 메뉴가 딱 정해져 있어요. 투자도 같아요. 내 취향을 알아야 평소보다 탄내가 날 때 로스팅이 잘못된 건지, 바리스타가 주문을 잘못 받은 건지 알 수 있어요.</p>
+<p>그냥 예쁜 비유인지 궁금해서 데이터를 찾아봤어요. 미국 증권사 고객 6만 6,465가구를 6년간 본 연구(Barber &amp; Odean, 2000)에서 평균 가구는 연 16.4%로 시장보다 조금 낮았고, 한 달에 포트폴리오의 21% 넘게 갈아치운 가장 바쁜 그룹은 격차가 확 벌어졌어요.</p>
+<p class="gl"><b>순수익률</b> · 수수료와 거래 비용을 뺀 뒤 실제로 남는 수익률이에요. 커피로 치면 컵에 남은 양이에요.</p>
+
+<h2>2. 탄내의 원인을 알려면</h2>
+<p>커피가 평소보다 쓰면 원두, 로스팅, 바리스타 셋 중 하나가 문제예요. 투자로 옮기면 원두는 내가 산 자산, 로스팅은 기업 실적과 경기, 바리스타는 펀드매니저나 증권사예요. 내 취향을 모르면 계좌가 −10%일 때 산 이유가 깨진 건지, 경기가 잠깐 식은 건지, 애초에 버틸 수 없는 메뉴를 시킨 건지 구분할 수 없어요. 흔들리는 사람이라고 길이 막힌 건 아니에요. 정기배송처럼 자동으로 사 두면 소음을 들을 기회 자체가 줄어요.</p>
+<p class="gl"><b>ETF·분산</b> · ETF는 여러 원두를 섞은 블렌드를 한 잔에 담아 주식처럼 사고파는 상품이에요. 한 원두에 몰지 않는 것, 그게 분산이에요.</p>
+
+<h2>3. 자주 시키면 정말 손해일까</h2>
+<p>자본시장연구원이 2020년 3~10월 개인 계좌 20만 4,004개를 분석했더니 손실을 본 투자자가 약 46%였어요. 2020년 2월~2021년 1월 개인의 매매 차익은 약 13조 원, 거래세와 수수료는 13조 7,000억 원으로 추산됐어요. 번 돈보다 주문 비용이 더 컸어요. 대만 데이트레이더 연구에선 꾸준히 버는 사람이 전체의 1%도 안 됐어요.</p>
+<p>공정하게 말하면 2020년은 폭락과 폭등이 한 해에 몰린 특이한 해였고, 실력 있는 소수는 분명히 있었어요.</p>
+<p class="gl"><b>회전율</b> · 가진 주식을 1년에 몇 번 갈아탔는지 보는 숫자예요. 연 1,600%면 1년에 16번 통째로 바꾼 셈이에요.</p>
+
+<h2>4. 그래서 이 노트를 씁니다</h2>
+<p>회의실에서, 카페 옆자리에서 "이거 왜 이렇지?" 싶은 순간이 자주 와요. 피부과는 왜 점점 공장처럼 돌아가는지, AI가 일을 바꾸면 돈은 어디로 가는지, 드라마 속 세계는 현실 경제와 어떻게 닮았는지 같은 것들이요.</p>
+<p>테이스팅 노트는 커피 한 잔의 산미, 바디, 여운을 적어 두는 메모예요. 경제 이슈 하나를 같은 방식으로 맛볼게요. 산미는 리스크와 변동성, 바디는 펀더멘털과 실적, 여운은 오래 남는 영향이에요. 먼저 가설을 솔직하게 던지고, 데이터로 확인하고, 반대 근거도 같은 무게로 소개한 다음 결론을 말할게요. 어떤 종목을 사라거나 팔라는 말은 하지 않아요.</p>
+<p><b>정말 좋은 커피는 크레마가 있습니다. 정말 좋은 투자는 마음이 불편하지 않습니다.</b></p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"자주 사고팔면 기회를 더 잡는다"</h3><p>가장 자주 거래한 20%가 가장 덜 벌었고, 2020년 한국 개인은 번 돈보다 비용이 더 컸어요.</p></div>
+<div><h3>"좋은 원두만 고르면 된다"</h3><p>같은 펀드를 사도 들어갔다 나왔다 하면 펀드보다 덜 벌어요. 문제는 원두보다 마시는 방식이에요.</p></div>
+<div><h3>"흔들리는 사람은 투자하면 안 된다"</h3><p>자동으로 사 두는 방식처럼, 소음을 덜 듣는 구조를 만들면 돼요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>내년 봄 DALBAR 보고서에서 2025년처럼 작은 행동 격차가 이어지는지</li>
+<li>2020년 이후 한국 개인투자자의 회전율과 손익을 다시 본 공식 연구가 나오는지</li>
+<li>내 계좌의 1년 주문 횟수와 평균 보유기간 적어 보기</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>행동 격차가 뭔가요?</summary><p>사고파는 시점 때문에 투자자가 실제로 손에 쥐는 수익률이 펀드나 지수보다 낮아지는 차이예요. 'behavior gap'이라고도 해요.</p></details>
+<details><summary>S&amp;P 500은요?</summary><p>미국 대표 기업 500곳으로 만든 주가지수예요. 카페로 치면 '하우스 블렌드'의 기준 맛이에요.</p></details>
+<details><summary>이 노트는 종목을 추천하나요?</summary><p>아니요. 메뉴를 골라 드리는 게 아니라, 각자 취향을 찾는 데 필요한 원두 상식을 함께 모으는 게 목표예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf">Barber &amp; Odean, Trading Is Hazardous to Your Wealth (2000)</a></li>
+<li><a href="https://ideas.repec.org/a/oup/qjecon/v116y2001i1p261-292..html">Barber &amp; Odean, Boys Will Be Boys (2001)</a></li>
+<li><a href="https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf">Barber·Lee·Liu·Odean, Day Trading Skill (2011)</a></li>
+<li><a href="https://www.fnnews.com/news/202104131912345956">파이낸셜뉴스, 개인투자자 46% 마이너스 (2021-04-14)</a></li>
+<li><a href="https://biz.newdaily.co.kr/site/data/html/2021/02/26/2021022600078.html">뉴데일리, 동학개미 1년 수익보다 비용 (2021-02-26)</a></li>
+<li><a href="https://www.kcmi.re.kr/community/press_release_view?bno=344">자본시장연구원 보도자료 (2021-04-12)</a></li>
+<li><a href="https://www.dalbar.com/PressReleases/doc/2026QAIBReportPressRelease.pdf">DALBAR, 2026 QAIB (2026-04-16)</a></li>
+<li><a href="https://www.businesswire.com/news/home/20240411364812/en/DALBAR-Releases-30th-Annual-QAIB-Report">Business Wire, DALBAR 30th QAIB (2024-04-11)</a></li>
+<li><a href="https://www.wealthmanagement.com/investing-strategies/morningstar-investors-miss-out-on-15-of-fund-total-returns">WealthManagement.com, Morningstar Mind the Gap (2025-08-13)</a></li>
+<li><a href="https://www.advisorperspectives.com/articles/2017/10/09/investors-do-not-underperform-their-investments">Advisor Perspectives, DALBAR 비판 (2017-10-09)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/PL5hZ3PM5d5j5vXzGLpaNd">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-rates">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="mkt">시장</a> / 금리와 주식</p>
+<article class="post">
+<h1>금리는 정말 시장을 끌어내렸을까<span class="sub">인상기 7번, 지수는 7번 모두 올랐다 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="chart"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>연준이 2026년 9월 16일 기준금리를 0.25%p 올려 3.75~4.00%로 만들었어요. 약 3년 만의 인상이에요.</li>
+<li>1983년 이후 인상기 7번 모두, 마지막 인상 때 S&amp;P 500이 첫 인상 때보다 <b>높았어요</b>.</li>
+<li>주가를 크게 끌어내린 건 '얼마나 높이'보다 <b>'얼마나 빨리'</b>, 그리고 인상 뒤 찾아온 경기침체였어요.</li>
+<li>지금은 속도와 경기는 괜찮은 쪽, 장기금리와 밸류에이션은 부담인 쪽이에요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>7/7</b><span>1983년 이후 인상기 끝에 지수가 더 높았던 횟수</span></div>
+<div class="kc"><b>−16%</b><span>'빠른' 인상기, 첫 인상 후 12개월 내 평균 낙폭</span></div>
+<div class="kc"><b>5.297%</b><span>미 10년물 금리 9월 30일 종가, 2007년 고점 돌파</span></div>
+<div class="kc"><b>19배</b><span>S&amp;P 500 선행 PER, 1년 전 약 23배</span></div>
+</div>
+
+<h2>인상기별 성적표</h2>
+<table class="stack">
+<thead><tr><th>인상기</th><th>올린 폭·특징</th><th>그 뒤</th></tr></thead>
+<tbody>
+<tr><td>1983~84년</td><td>기준금리 11.75%까지</td><td>지수 +1.8%</td></tr>
+<tr><td>1994~95년</td><td>1년 새 3%→6%, '채권 대학살'</td><td>1994년 배당 포함 +1.31%, 침체 없음</td></tr>
+<tr><td>1999~2000년</td><td>1.75%p, 가장 작은 폭</td><td>9% 남짓 오른 뒤 고점서 50% 가까이 하락</td></tr>
+<tr><td>2004~06년</td><td>1%→5.25%</td><td>고점은 2007년 10월</td></tr>
+<tr><td>2015~18년</td><td>2.5%까지 천천히</td><td>지수 +20.5%, 2018년 말 20% 가까이 미끄러짐</td></tr>
+<tr><td>2022~23년</td><td>5.25%p, 가장 빠른 인상</td><td>고점서 25% 하락, 그래도 끝엔 +4.8%</td></tr>
+</tbody>
+</table>
+<p class="cap">가격 기준(배당 제외), 일부 계산값. 출처: Wells Fargo Investment Institute(2022), LPL Financial(2026-09-14), AP(2022-12-30), NBER. 기관마다 인상기 정의가 달라 수치가 조금씩 다를 수 있어요.</p>
+<div class="bars" aria-label="인상 속도별 평균 낙폭">
+<div class="bar"><span>빠른 인상기</span><div class="tr"><i class="hi" style="width:100%"><em>약 −16%</em></i></div></div>
+<div class="bar"><span>느린 인상기</span><div class="tr"><i style="width:69%"><em>약 −11%</em></i></div></div>
+</div>
+
+<h2>1. 금리 오르면 주식은 끝물일까요</h2>
+<p>금리가 오르면 돈값이 비싸지고, 기업이 미래에 벌 돈의 '지금 가치'가 줄어서 주가는 내려간다. 교과서 공식이에요. 그래서 가설은 "금리 인상기엔 주식이 떨어진다"였어요. 그런데 기록을 펼치자마자 흔들렸어요. 1983년 이후 인상기 7번, 끝에 가서 지수가 낮았던 적은 한 번도 없었거든요.</p>
+<p class="gl"><b>S&amp;P 500</b> · 미국 대형주 500개로 만든 대표 주가지수예요. 미국 주식시장 전체의 온도계처럼 쓰여요.</p>
+
+<h2>2. 다만 그 사이 길은 험했어요</h2>
+<p>LPL Financial이 1994년 이후 여섯 번의 첫 인상을 분석했더니, 1년 뒤 S&amp;P 500은 평균 6.7%, 중앙값 10.7% 올라 있었어요. 하지만 첫 인상 후 넉 달 동안은 평균이 마이너스였어요. 더 무서운 건 인상이 끝난 뒤였어요. 1989년, 2000년, 2006년엔 인상이 끝나고 10~18개월 안에 경기침체가 왔고, 주가가 크게 빠진 건 그때였어요.</p>
+
+<h2>3. '얼마나 높이'보다 '얼마나 빨리'</h2>
+<p>찰스 슈왑이 Ned Davis Research의 2차대전 이후 인상기 18번을 나눠 봤어요(2026-09-11). 거의 회의마다 올린 '빠른' 인상기엔 첫 인상 후 12개월 안에 평균 약 16%, 쉬어 간 '느린' 인상기엔 약 11% 빠졌어요. 빠른 쪽은 2년 뒤 고용 증가율도 낮았어요. 속도가 경기를 꺾고, 경기가 주가를 꺾는 순서예요.</p>
+<p class="gl"><b>실질금리</b> · 명목금리에서 물가상승률을 뺀 값이에요. 지금은 기준금리 중간값 3.875%에서 8월 PCE 물가 3.4%를 빼면 약 0.5%p예요(계산값).</p>
+<p>밸류에이션도 봐야 해요. S&amp;P 500 선행 PER은 1년 새 약 23배에서 19배로 내려왔어요. 이걸 뒤집은 이익수익률 약 5.3%가 10년물 금리와 거의 같아졌어요. 주식이 국채보다 더 얹어 주던 웃돈이 사라진 셈이에요.</p>
+
+<h2>4. 지금에 대입해 보면</h2>
+<p>연준은 9월 16일 한 번 올렸고, 10월 20일 기준 시장은 10월 회의 동결 확률 83%, 12월 인상 확률 94%로 봤어요. 선물시장이 그린 이번 인상 총폭은 약 1%p로, 1983년 이후 평균 3.2%p(제프리스)보다 훨씬 작아요. 2분기 GDP 성장률은 2.2%로 상향됐어요. 걸리는 건 장기금리예요. 10년물은 9월 30일 5.297%로 2007년 고점을 넘었고, 10월 20일에도 5.09%예요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"금리 올리면 바로 팔아야 한다"</h3><p>7번의 인상기 모두 끝엔 지수가 더 높았어요. 금리 인상 자체로 판단하는 건 역사적 근거가 약해요.</p></div>
+<div><h3>"금리가 높을수록 위험하다"</h3><p>11.75%까지 올린 1984년에도 지수는 올랐고, 2.5%까지만 올린 2018년엔 20% 가까이 빠졌어요. 높이보다 속도예요.</p></div>
+<div><h3>"인상이 끝나면 안심이다"</h3><p>주가가 크게 빠진 건 인상이 끝난 뒤 경기침체가 왔을 때였어요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>FOMC에서 12월 추가 인상 신호가 얼마나 센지, 속도가 빨라지는지</li>
+<li>실업률이 연준 전망 4.1%를 넘어 오르기 시작하는지</li>
+<li>주식의 '웃돈'이 0인 상태에서 기업 이익 증가가 계속 버티는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>FOMC가 뭔가요?</summary><p>미국 연준의 통화정책 회의예요. 1년에 8번 열려 기준금리를 정해요.</p></details>
+<details><summary>선행 PER은요?</summary><p>주가를 앞으로 12개월 예상 이익으로 나눈 값이에요. 뒤집으면 '이익수익률'이 돼요.</p></details>
+<details><summary>NBER은 뭐 하는 곳인가요?</summary><p>미국 경기침체의 시작과 끝을 공식 판정하는 전미경제연구소예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.kitco.com/news/off-the-wire/2026-09-24/fed-rate-hike-cycles-have-history-denting-us-stock-prices">Reuters·Kitco, Fed rate hike cycles and US stocks (2026-09-24)</a></li>
+<li><a href="https://www.advisorperspectives.com/commentaries/2026/09/11/rate-hikes-market-impacts">Charles Schwab, Rate Hikes and Market Impacts (2026-09-11)</a></li>
+<li><a href="https://www.lpl.com/research/weekly-market-commentary/what-history-says-about-fed-hikes-and-stocks.html">LPL Financial, What History Says About Fed Hikes and Stocks (2026-09-14)</a></li>
+<li><a href="https://investmentinstitute.wf.com/marketcharts/u-s-equities-can-weather-initial-fed-tightening/">Wells Fargo Investment Institute (2022)</a></li>
+<li><a href="https://wjla.com/news/nation-world/us-stock-market-sp-500-worst-year-dow-jones-industrial-companies-wall-street-new-york-exchange-average-nasdaq-firms-investments-southwest-airlines-unemployment">AP, S&amp;P 500 worst year since 2008 (2022-12-30)</a></li>
+<li><a href="https://marottaonmoney.com/volkers-bear-the-bear-market-of-1982/">Marotta on Money, Volcker's Bear (2017-09-26)</a></li>
+<li><a href="https://nber.org/research/data/us-business-cycle-expansions-and-contractions">NBER, US Business Cycle Expansions and Contractions</a></li>
+<li><a href="https://tradingeconomics.com/united-states/interest-rate/news/584300">Trading Economics, Fed Raises Rates (2026-09-16)</a></li>
+<li><a href="https://tradingeconomics.com/united-states/government-bond-yield/news/588281">Trading Economics, 10Y Yield Near 2007 Highs (2026-10-21)</a></li>
+<li><a href="https://247wallst.com/investing/2026/10/01/the-10-year-yield-just-broke-its-2007-peak-here-is-what-comes-next/">247 Wall St., 10-Year Yield Broke 2007 Peak (2026-10-01)</a></li>
+<li><a href="https://leverageshares.com/en-eu/insights/sp-500-outlook-can-ai-earnings-offset-higher-yields/">Leverage Shares, S&amp;P 500 Outlook (2026-10-06)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/9Tqnoj8J4c9vyYs2BG4n1P">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-rope">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="essay">에세이</a> / 줄넘기를 그만두었다</p>
+<article class="post">
+<h1>줄넘기를 그만두었다<span class="sub">AI가 줄을 돌려 줘도, 내려올 때는 내가 정한다 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-22</span></div>
+<div class="hero-art" data-art="rope"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>투자 공부는 줄에 걸리지 않을 때까지 줄넘기를 하는 연습 같았다. AI가 나온 뒤 그 연습은 사라진 걸까.</li>
+<li>나만 그런 게 아니었다. 13개국 개인투자자의 <b>19%</b>가 AI로 종목을 고르거나 바꾼다(2025).</li>
+<li>하지만 백테스트는 과거에 너무 잘 맞는다. 설정을 <b>45가지</b>만 바꿔도 가짜 전략이 하나 나온다.</li>
+<li>자료를 찾는 연습은 AI가 가져갔지만, <b>판단의 근육</b>은 여전히 내 몫이다.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>19%</b><span>AI로 종목을 고르는 개인투자자(2025), 2023년엔 11%</span></div>
+<div class="kc"><b>58%</b><span>논문 발표 뒤 줄어든 수익 예측 신호의 수익률</span></div>
+<div class="kc"><b>81%</b><span>2023년 GPT-4 Turbo가 공시 질문에 틀리거나 못 답한 비율</span></div>
+<div class="kc"><b>1.2%p</b><span>10년간 펀드와 투자자 수익의 연평균 차이</span></div>
+</div>
+
+<h2>기대고 싶지만, 다 믿기는 어려운 마음</h2>
+<table class="stack">
+<thead><tr><th>조사</th><th>대상</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>eToro·Opinium (2025-08)</td><td>13개국 개인투자자 1만1,000명</td><td>19%가 AI로 종목 선택·변경 (2024년 13%, 2023년 11%)</td></tr>
+<tr><td>Investing.com (2026-03)</td><td>자사 이용자 938명</td><td>62% 사용 경험, 24% 정기 사용, 54%는 '어느 정도만' 믿음</td></tr>
+<tr><td>한국</td><td>-</td><td>공신력 있는 조사를 아직 찾지 못함</td></tr>
+</tbody>
+</table>
+<p class="cap">Investing.com 조사는 AI 투자 도구를 파는 회사가 자기 이용자에게 물은 것이라 조금 덜어서 읽는 편이 좋다.</p>
+<div class="bars" aria-label="AI로 종목을 고르는 개인투자자 비율">
+<div class="bar"><span>2025년</span><div class="tr"><i class="hi" style="width:100%"><em>19%</em></i></div></div>
+<div class="bar"><span>2024년</span><div class="tr"><i style="width:68%"><em>13%</em></i></div></div>
+<div class="bar"><span>2023년</span><div class="tr"><i style="width:58%"><em>11%</em></i></div></div>
+</div>
+
+<h2>1. 줄넘기와 코스톨라니</h2>
+<p>AI는 그야말로 혁명이었다. 지금까지 투자의 '무언가'를 얻으려고 계속 연습했다. 줄넘기를 줄에 걸리지 않을 때까지 하는 것처럼. 이제는 코스톨라니의 책에서 인상 깊은 문장을 넣고 묻는다. "이걸 내가 어떻게 응용하면 좋을까? 백테스트해 줘. 너는 코스톨라니야." CPI를 직접 찾지 않아도 AI가 그래프를 그려 준다. 줄에 걸릴 것 같으면 현금 비중을 늘리면 그만이다. 그것도 API로. 그런데 정말 그럴까.</p>
+
+<h2>2. 나만 이러는 줄 알았다</h2>
+<p>월요일 아침, 커피를 내리며 창을 연다. 주식 앱이 아니라 AI 창이다. "이번 주엔 어떻게 할까." 치고 나서 잠깐 머쓱해졌다. 아니었다. 2년 사이 AI로 종목을 고르는 개인투자자는 1.7배로 늘었다. 다들 조금씩 줄을 AI에게 넘기고 있었다. 그리고 그 숫자들 사이로 비슷한 마음도 보였다. 54%는 AI 분석을 '어느 정도만' 믿고 다른 곳에서 다시 확인한다고 했다.</p>
+
+<h2>3. 백테스트는 과거에 너무 잘 맞는다</h2>
+<p>"백테스트 해 줘"라고 치면 몇 초 만에 매끈한 수익률 곡선이 올라온다. 조건을 살짝 바꿔 다시 누르면 곡선은 조금씩 예뻐진다. 묻는다, 돌린다, 고친다, 예뻐진다, 확신한다. 2014년 미국수학회 회보의 논문 「유사 수학과 금융 사기술」은 5년치 데이터로 설정을 45가지만 바꿔도 과거엔 훌륭하고 미래엔 헛도는 전략이 거의 확실히 하나 나온다고 했다. "다시 해 줘"를 누르던 나는 모르는 사이 그 45번을 세고 있었던 셈이다.</p>
+<p class="gl"><b>과최적화</b> · 규칙을 과거 데이터에 너무 꼭 맞춰서, 우연한 잡음까지 실력처럼 보이게 되는 현상이다. 과거 성적은 좋지만 미래엔 통하지 않는다.</p>
+<p>전문가가 검증한 전략도 비슷했다. 학술지에 실린 수익률 예측 신호 97개는 논문 속 기간이 끝나자 수익률이 26%, 발표 뒤엔 58% 줄었다(McLean &amp; Pontiff, 2016). 캠벨 하비 등은 "금융경제학에서 주장된 연구 결과 대부분은 아마 틀렸을 것"이라고까지 썼다. 모델은 그 뒤로 많이 좋아졌지만, AI가 건넨 숫자를 원자료와 한 번씩 맞춰 보는 습관 하나쯤 들여 두면 어떨까.</p>
+
+<h2>4. 진짜 코스톨라니는 뭐라고 했나</h2>
+<p>앙드레 코스톨라니(1906~1999)는 70년 넘게 시장에 있었다. 대표 비유는 '개와 주인'이다. 개는 앞서 뛰었다 뒤처졌다 해도 결국 주인 곁으로 돌아온다. 주인은 경제, 개는 주가다. 확고한 투자자가 되려면 빌리지 않은 돈, 생각, 인내, 운이 필요하다고 했다. AI는 그의 문장과 말투를 꽤 그럴듯하게 흉내 낸다. 하지만 70년 동안 겁먹고 또 버텨 온 몸까지 빌려주지는 못한다. 폭락장에서 앱을 열지 않고 버티는 일은 아마 앞으로도 내 몫일 것이다.</p>
+
+<h2>5. 줄넘기는 사라지지 않았다, 종목이 바뀌었을 뿐</h2>
+<p>자료를 찾고 계산하는 연습은 AI가 가져갔다. 대신 판단의 근육을 연습해야 한다. 모닝스타 「Mind the Gap」(2026-08)에 따르면 2025년 말까지 10년간 미국 펀드는 연평균 9.9%를 벌었는데, 투자자의 돈은 연 8.7%를 벌었다. 펀드 수익의 약 12%가 사고파는 타이밍에서 새어 나갔다. 상품이 나빠서라기보다 사람이 줄에 걸려서다.</p>
+<p>API로 현금 비중을 자동 조절하는 것도 비슷하다. 코드에 버그가 있으면 내가 자는 동안 틀린 판단이 아주 성실하게 실행된다. 자동화는 판단을 맡기는 일이라기보다, 미리 내려 둔 판단을 옮겨 두는 일이었으면 한다.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"AI가 백테스트해 주면 검증된 전략이다"</h3><p>조건을 바꿔 다시 누를수록 과거에만 맞는 전략이 나올 확률이 커진다.</p></div>
+<div><h3>"AI가 코스톨라니처럼 말하면 코스톨라니다"</h3><p>문장은 빌릴 수 있어도, 폭락장에서 버티는 몸은 빌릴 수 없다.</p></div>
+<div><h3>"자동화하면 판단할 필요가 없다"</h3><p>자동화는 미리 내린 판단을 실행할 뿐이다. 판단이 틀리면 틀린 채로 성실하게 돈다.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>AI를 쓰는 투자자가 늘어난 뒤에도 '투자자 수익 격차'(연 1.2%p)가 줄어드는지</li>
+<li>국내에서 개인투자자의 AI 활용 비율과 성과를 잰 공신력 있는 조사가 나오는지</li>
+<li>이번 주, AI에게 묻기 전에 현금을 늘릴 조건 하나를 먼저 적어 두기</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>백테스트가 뭔가요?</summary><p>어떤 투자 규칙을 과거 데이터에 적용해 "그때 이렇게 했다면 얼마를 벌었을까"를 계산해 보는 시뮬레이션이에요.</p></details>
+<details><summary>t-값은요?</summary><p>결과가 우연이 아닐 가능성을 나타내는 통계 지표예요. 보통 2.0을 넘으면 의미 있다고 보지만, 하비 등은 새 투자 요인이라면 3.0은 넘어야 한다고 봤어요.</p></details>
+<details><summary>이 글은 어떤 책을 읽고 썼나요?</summary><p>코스톨라니의 『돈, 뜨겁게 사랑하고 차갑게 다루어라』(한윤진 옮김, 미래의창, 2023)예요. 원제는 『돈에 대해 생각하는 기술』이에요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.etoro.com/news-and-analysis/etoro-updates/retail-investors-flock-to-ai-tools-with-usage-up-46-in-one-year/">eToro, Retail investors flock to AI tools (2025-10-01)</a></li>
+<li><a href="https://www.etoro.com/news-and-analysis/press-releases/one-in-ten-retail-investors-using-chat-gpt-style-ai-to-help-pick-and-manage-investments/">eToro, One in ten retail investors using AI (2023-07-27)</a></li>
+<li><a href="https://hedgefundalpha.com/news/retail-investors-now-use-ai-to-inform-investment-decisions/">Hedge Fund Alpha, Investing.com 조사 (2026-04-09)</a></li>
+<li><a href="https://scholarworks.wmich.edu/math_pubs/40/">Bailey 외, Pseudo-Mathematics and Financial Charlatanism (2014-05)</a></li>
+<li><a href="https://doi.org/10.1111/jofi.12365">McLean &amp; Pontiff, Journal of Finance 71(1) (2016-02)</a></li>
+<li><a href="https://nber.org/papers/w20592">Harvey, Liu, Zhu, NBER w20592 (2014-10)</a></li>
+<li><a href="https://arxiv.org/abs/2311.11944v1">FinanceBench (arXiv, 2023-11-20)</a></li>
+<li><a href="https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/6a7373d51f7b5ae2da78e1e8/US_Mind_the_Gap_2026.pdf">Morningstar, Mind the Gap 2026 (2026-08-06)</a></li>
+<li><a href="https://www.tagesspiegel.de/wirtschaft/turbulenzen-an-den-borsen-hunde-spielen-mit-herren-762760.html">Tagesspiegel, Hunde spielen mit Herren (2001-02-17)</a></li>
+<li><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000005419931">교보문고, 『돈, 뜨겁게 사랑하고 차갑게 다루어라』 (2023-09)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/8SS4MNEP5YUvurCWcpfph1">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-scorpion">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / AI 신약 설계</p>
+<article class="post">
+<h1>전갈 독에 '64시간', AI가 줄인 신약의 기다림<span class="sub">설계 64시간, 임상은 여전히 10.5년 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 7분</span><span>업데이트 2026-10-22</span></div>
+<div class="hero-art" data-art="drug"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>앤트로픽은 2026년 10월 20일, AI가 전갈 신경독 5가지에 달라붙는 단백질을 <b>64시간</b> 만에 설계한 실험을 공개했어요.</li>
+<li>신약 하나는 임상 1상에서 승인까지 평균 <b>10.5년</b>, 개발비 중앙값은 <b>11억 4,170만 달러</b>예요.</li>
+<li>AI가 찾은 약은 임상 1상 통과율이 높았지만(24개 중 21개), 효과를 보는 2상은 10개 중 4개로 업계 평균과 비슷했어요.</li>
+<li>AI가 줄인 건 설계 시간이고, 사람 몸이 답하는 시간은 아직 그대로예요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>64시간</b><span>AI가 전갈 독 결합 단백질을 설계한 시간</span></div>
+<div class="kc"><b>17개</b><span>설계안 31만 8,484개 중 결합 기준 통과</span></div>
+<div class="kc"><b>10.5년</b><span>임상 1상에서 승인까지 평균 기간</span></div>
+<div class="kc"><b>7.9%</b><span>1상 진입 후보가 승인까지 가는 비율</span></div>
+</div>
+
+<h2>신약 장부 한눈에 보기</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>숫자</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>개발비 중앙값</td><td class="n">11억 4,170만 달러</td><td>JAMA(2020, 2022 정정)</td></tr>
+<tr><td>개발비 평균</td><td class="n">15억 5,910만 달러</td><td>JAMA(2020, 2022 정정)</td></tr>
+<tr><td>실패·기회비용 포함</td><td class="n">26억 달러</td><td>터프츠대, Scientific American(2014-11)</td></tr>
+<tr><td>1상→승인 확률</td><td class="n">7.9%</td><td>BIO, 2011~2020년 분석</td></tr>
+<tr><td>1상→승인 기간</td><td class="n">10.5년</td><td>BIO, 2011~2020년 분석</td></tr>
+</tbody>
+</table>
+<p class="cap">숫자는 2026-10-22 원고 기준으로 확인했어요.</p>
+<div class="bars" aria-label="AI 실험 단계별 개수">
+<div class="bar"><span>AI 설계안</span><div class="tr"><i class="hi" style="width:100%"><em>318,484</em></i></div></div>
+<div class="bar"><span>실험 시험</span><div class="tr"><i style="width:2%"><em>211</em></i></div></div>
+<div class="bar"><span>기준 통과</span><div class="tr"><i style="width:1%"><em>17</em></i></div></div>
+</div>
+<p class="cap">막대 길이는 설계안 수 대비 비율이에요. 출처: Anthropic(2026-10-20)</p>
+
+<h2>1. 대나무는 4년을 땅속에서 버티는데, 신약은 10년을 기다려요</h2>
+<p>'모소 대나무'는 씨를 심고 4~5년 동안 땅 위로 겨우 몇 센티미터만 올라오다가, 뿌리를 다 내리고 나면 몇 주 만에 훌쩍 자란다고들 해요. 신약이 딱 그래요. 임상에 들어간 후보 물질이 약국 선반에 오르기까지 평균 10.5년이 걸려요(미국 바이오협회, 2011~2020년 분석).</p>
+
+<h2>2. 64시간 동안 무슨 일이 있었을까요</h2>
+<p>AI는 설계안 31만 8,484개를 그렸어요. 그중 180개를 스스로 골랐고, 연구진이 31개를 더해 211개를 실험실에서 시험했죠. 결합 기준을 통과한 건 17개였어요. 사람이 한 일은 첫 지시와 중간 지시 네 번뿐이었고, 보고서 초안과 유전자 주문 이메일까지 AI가 썼어요.</p>
+<p>원두 31만 알을 갈아 17잔을 내린 셈이에요. 독 하나만 노린 설계의 통과율은 18%로, 사람이 하는 단백질 설계 연구와 비슷했어요. 다른 건 걸린 시간뿐이었죠. 64시간 동안 쓴 계산량은 약 1만 GPU 시간이었어요.</p>
+<p class="gl"><b>결합 단백질</b> · 특정 분자에 딱 달라붙도록 만든 단백질이에요. 독에 먼저 달라붙어, 독이 몸속 표적에 닿지 못하게 막는 게 목표예요. 커피로 치면 쓴맛 성분만 골라 붙잡는 필터 같은 거예요.</p>
+
+<h2>3. 왜 하필 전갈일까요</h2>
+<p>전갈은 '환자는 있는데 시장이 없는' 자리예요. 한 해 120만 건 넘게 쏘이고, 3,250명 넘게 숨져요(Chippaux·Goyffon, 2008). 위험 지역은 북사하라·사헬, 중동, 남인도, 멕시코, 남미 같은 곳이고, 아이들이 더 심하게 앓아요.</p>
+<p>그런데 약값은 정반대 세상이에요. 2012년 미국 애리조나의 한 병원은 전갈 항독소 한 병에 3만 9,652달러를 청구했어요. 병원이 사 온 값은 약 3,800달러였고요(ABC News, 2012-09-21). 설계가 며칠로 줄면, 아무도 뛰지 않던 경주에 누군가 나설 수 있어요.</p>
+<p class="gl"><b>기회비용</b> · 같은 돈을 다른 데 두었다면 벌었을 돈이에요. 터프츠대 계산 26억 달러 중 약 12억 달러가 이 값이었어요. 10년 넘게 돈이 묶이는 신약에서는 기다림 자체가 비용이에요.</p>
+
+<h2>4. 실험실에 정말 금맥이 있을까요</h2>
+<p>노보 노디스크의 비만 치료제 위고비는 2025년 한 해 791억 덴마크 크로네어치 팔렸어요. 1년 새 36% 늘었죠(SEC 6-K). 구글 딥마인드 쪽 신약 회사 아이소모픽랩스는 2024년 1월 일라이 릴리·노바티스와 최대 약 30억 달러 규모의 계약을 맺었고, 2025년 3월 첫 외부 투자로 6억 달러를 받았어요. 2024년 노벨 화학상도 단백질 설계와 구조 예측에 돌아갔고요.</p>
+
+<h2>5. 반대 근거: AI 신약 성적표는 아직 평범해요</h2>
+<p>이번 연구진은 이 단백질이 세포나 동물 안에서 독을 푸는지 "확인하지 않았다"고 적었고, 해독제라는 말을 쓰지 않았어요. 64시간은 설계의 속도지, 약이 된 속도가 아니에요.</p>
+<p>2024년 분석에서 AI가 찾은 약의 임상 1상은 24개 중 21개가 통과했어요. 역사적 평균(40~65%)보다 훨씬 높죠. 하지만 2상은 10개 중 4개로 업계 평균과 비슷했어요(Jayatunga 외, 2024). AI 신약 대표 주자 리커전은 2025년 5월 중기 임상 두 개를 접었고, 2024년 순손실은 약 4억 6,400만 달러였어요.</p>
+<p class="gl"><b>임상 1·2상</b> · 1상은 적은 사람에게 약이 안전한지, 2상은 환자에게 실제로 효과가 있는지 보는 단계예요. 커피로 치면 1상은 '마셔도 탈이 없나', 2상은 '정말 잠이 깨나'를 보는 거예요.</p>
+
+<h2>6. 바둑판에서 먼저 일어난 일</h2>
+<p>2016년 3월 알파고가 이세돌 9단을 4대 1로 이겼어요. 1950~2021년 프로 기사의 수 580만 개 이상을 분석한 연구(PNAS, 2023)를 보면, AI가 등장한 뒤 사람이 두는 수의 질이 눈에 띄게 올라갔어요. 사람이 AI의 수를 공부하면서 더 강해진 거예요.</p>
+<p>바이오 재료도 깔리고 있어요. 사람 게놈 하나를 해독하는 비용은 2001년 약 9,526만 달러에서 2022년 525달러가 됐어요(미국 국립인간게놈연구소). 남은 건 바둑에서처럼 AI의 수를 읽고 검증할 줄 아는 사람이에요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"AI가 해독제를 만들었다"</h3><p>연구진은 세포·동물 실험을 하지 않았고, 해독제라는 말을 쓰지 않았어요. 설계 단계까지예요.</p></div>
+<div><h3>"AI 신약은 임상도 쉽게 통과한다"</h3><p>안전성(1상)은 높았지만 효과(2상)는 10개 중 4개로 업계 평균 수준이에요.</p></div>
+<div><h3>"빨리 됐다는 말은 믿어도 된다"</h3><p>테라노스는 기업가치 최대 약 90억 달러까지 갔다가 사기로 드러났어요. 바이오는 검증이 먼저예요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>전갈 결합 단백질이 쥐 실험 단계로 넘어가는지 (뱀독 쪽은 2025년 1월 쥐 생존율 80~100% 보고)</li>
+<li>AI가 찾은 약의 임상 2상 통과율이 업계 평균(약 40%)을 넘기 시작하는지</li>
+<li>제약사가 피해 온 소외질환에서 AI 설계 후보가 실제로 임상에 들어가는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>64시간 동안 사람은 무엇을 했나요?</summary><p>첫 지시와 중간 지시 네 번뿐이었어요. 보고서 초안과 유전자 주문 이메일까지 AI가 썼어요.</p></details>
+<details><summary>GPU 시간이 뭔가요?</summary><p>AI 계산에 쓰는 그래픽 칩 한 개를 한 시간 돌린 양이에요. 1만 GPU 시간은 칩 1만 개를 한 시간, 또는 100개를 100시간 돌린 만큼이에요.</p></details>
+<details><summary>신약 개발비는 왜 이렇게 비싼가요?</summary><p>1상에 들어간 후보 100개 중 8개도 승인받지 못해요. 성공한 한 번이 실패한 값과 10년 넘게 묶인 돈의 기회비용까지 치러요.</p></details>
+<details><summary>AI 덕분에 신약 기간이 줄어드나요?</summary><p>임상 전 설계 시간은 줄었지만, 동물 실험·임상·허가에 걸리는 시간은 아직 그대로예요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design">Anthropic, How Claude designed protein binders against scorpion neurotoxins (2026-10-20)</a></li>
+<li><a href="https://www.bio.org/gooddaybio-archive/nasdaqs-ceo-biopharma-diversity-and-gamestop">BIO, 2011~2020 임상 성공률 보고서 소개 (2021-02-17)</a></li>
+<li><a href="https://jamanetwork.com/journals/jama/fullarticle/2762311">Wouters 외, JAMA 323(9) (2020-03-03, 2022-09-20 정정)</a></li>
+<li><a href="https://www.scientificamerican.com/article/cost-to-develop-new-pharmaceutical-drug-now-exceeds-2-5b/">Scientific American, Cost to develop new drug now exceeds $2.5B (2014-11)</a></li>
+<li><a href="https://doi.org/10.1016/j.actatropica.2008.05.021">Chippaux &amp; Goyffon, Acta Tropica (2008-08)</a></li>
+<li><a href="https://abcnews.com/blogs/health/2012/09/21/arizona-hospital-to-cut-shocking-price-for-antivenom/">ABC News, antivenom price (2012-09-21)</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/353278/000035327826000006/caq42025.htm">Novo Nordisk 2025년 실적, SEC 6-K (2026-02-03)</a></li>
+<li><a href="https://www.biospace.com/lilly-novartis-sign-ai-partnership-with-alphabet-s-isomorphic">BioSpace, 릴리·노바티스–아이소모픽 계약 (2024-01-08)</a></li>
+<li><a href="https://tech.eu/2025/03/31/isomorphic-labs-nets-600m-in-first-external-funding-round/">Tech.eu, Isomorphic Labs 6억 달러 투자 (2025-03-31)</a></li>
+<li><a href="https://doi.org/10.1016/j.drudis.2024.104009">Jayatunga 외, Drug Discovery Today (2024)</a></li>
+<li><a href="https://www.biopharmadive.com/news/recursion-pipeline-cuts-first-quarter-earnings/747119/">BioPharma Dive, Recursion 파이프라인 정리 (2025-05)</a></li>
+<li><a href="https://doi.org/10.1038/s41586-024-08393-x">Glasgow 외, Nature 639 (2025-01-15)</a></li>
+<li><a href="https://www.sec.gov/news/press-release/2018-41">SEC, 테라노스·홈스 사기 혐의 발표 (2018-03-14)</a></li>
+<li><a href="https://arxiv.org/abs/2303.07462">Shin 외, Superhuman AI improved human decision making, PNAS (2023)</a></li>
+<li><a href="https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome">Our World in Data, NHGRI 게놈 해독 비용</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/91TRBF22ZKdpBrFuBqMvHp">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-sea">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="mkt">시장</a> / 부유식 데이터센터</p>
+<article class="post">
+<h1>바다 위 데이터센터는 신무기가 될까<span class="sub">원전보다 싫은 이웃, 반대 71% (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="sea"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>미국 성인의 <b>71%</b>가 집 근처 AI 데이터센터에 반대했어요. 원전 반대(53%)보다 높아요(갤럽, 2026-03).</li>
+<li>2026년 2분기에만 약 <b>680억 달러</b> 규모 프로젝트가 주민 반대로 막히거나 늦어졌어요.</li>
+<li>그래서 조선사들이 바다 위 데이터센터를 내놨지만, 아직은 '규정상 가능하다'는 기본승인(AiP) 단계예요.</li>
+<li>시장은 아직 이 이야기에 값을 매기지 않았어요. 전기요금은 미국 중간선거의 쟁점이지만 결과는 선거가 끝나야 알아요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>71%</b><span>집 근처 AI 데이터센터 반대(원전은 53%)</span></div>
+<div class="kc"><b>843곳</b><span>49개 주의 데이터센터 반대 단체 수</span></div>
+<div class="kc"><b>18.2센트</b><span>미국 가정용 전기요금 전망(kWh, 2026)</span></div>
+<div class="kc"><b>60MW</b><span>한화오션이 공개한 부유식 데이터센터 규모</span></div>
+</div>
+
+<h2>바다로 가는 회사들</h2>
+<table class="stack">
+<thead><tr><th>회사·국가</th><th>규모</th><th>단계</th></tr></thead>
+<tbody>
+<tr><td>한화오션</td><td class="n">60MW</td><td>모형 공개, 미국선급 AiP (2026-09)</td></tr>
+<tr><td>삼성중공업</td><td class="n">50MW → 200MW</td><td>AiP, 2028년 2분기 첫 상업 서비스 준비 목표</td></tr>
+<tr><td>싱가포르 Seatrium</td><td class="n">30MW</td><td>개발 중</td></tr>
+<tr><td>일본 NYK·NTT파실리티즈 등</td><td>소형</td><td>요코하마 항 태양광 실증 추진</td></tr>
+<tr><td>미국 Nautilus</td><td class="n">약 6.5MW</td><td>실제 가동, 2024년 매물(4,500만 달러)</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: MTN·토요경제·더팩트(2026-09-13~14), NYK(2025-03-27), DCD(2024-11-04). 삼성중공업 200MW AiP 취득 시점은 확인하지 못했어요.</p>
+<div class="bars" aria-label="주민 반대 비율 비교">
+<div class="bar"><span>AI 데이터센터</span><div class="tr"><i class="hi" style="width:71%"><em>71%</em></i></div></div>
+<div class="bar"><span>원자력발전소</span><div class="tr"><i style="width:53%"><em>53%</em></i></div></div>
+</div>
+
+<h2>1. 원전보다 싫은 이웃이 생겼어요</h2>
+<p>동네에 들어오면 싫은 시설 1위가 원전이 아니라 AI 데이터센터래요. 갤럽이 2026년 3월 미국 성인 1,000명에게 물었더니 71%가 반대했어요. 「State of AI Report 2026」(10-08)도 이 숫자를 인용하며, 데이터센터의 병목은 이제 칩이 아니라 '동네의 동의'라고 짚었어요.</p>
+<p>그래서 가설은 셋이에요. 땅에서 막히면 바다로 간다. 5월쯤 한화오션이 바다 위 데이터센터 덕에 상한가를 몇 번 쳤던 것 같다. 전기요금이 11월 미국 중간선거의 변수가 된다. 하나는 기억과 달랐어요.</p>
+
+<h2>2. 땅 위에서는 왜 막힐까요</h2>
+<p>Data Center Watch에 따르면 2026년 2분기에만 최소 45개, 약 680억 달러 규모의 프로젝트가 주민 반대로 막히거나 늦어졌어요. 1분기엔 75개, 약 1,300억 달러였고요. 이유는 전기요금, 물, 소음, 넓은 부지예요. 미국 가정용 평균 전기요금은 2024년 kWh당 16.5센트에서 2026년 18.2센트로 2년 새 약 10% 오를 전망이에요(EIA, 계산값).</p>
+
+<h2>3. 그래서 바다로 갑니다</h2>
+<p>한화오션은 2026년 9월 14일 '가스텍 2026'에서 60MW급 부유식 데이터센터 모형을 처음 공개했어요. 바다 위에서 직접 전기를 만들고 바닷물로 서버를 식히는 구조예요. 장점은 냉각, 자체 발전, 민원이 덜한 입지예요. 단점은 태풍과 염분 부식, 비싼 유지보수, 육지로 끌어와야 하는 광케이블과 전력망, 해상 인허가와 생태계 영향이에요.</p>
+<p class="gl"><b>AiP(기본승인)</b> · 선급협회가 "이 개념설계는 규정상 실현 가능하다"고 인정하는 단계예요. 수주나 매출과는 다른 이야기예요.</p>
+
+<h2>4. 기억과 달랐던 것: 한화오션 주가</h2>
+<p>"5월에 데이터센터 덕에 상한가를 여러 번 쳤다"는 기억은 틀렸어요. 5월 18~22일 하루 최대 상승폭은 5% 남짓이었고, 재료도 캐나다 잠수함 수주전과 미국 필리조선소였어요. 아마 4월 조선주 랠리와 섞인 것 같아요. 그때 주인공은 데이터센터 발전용 '엔진'이었어요. HD현대중공업이 6,271억 원어치를 수주했고 한화엔진은 그 주 46% 올랐어요.</p>
+<p>올해 한화오션을 움직인 건 방산과 실적이었어요. 7월 7일 캐나다 잠수함 사업 탈락 소식에 하루 22.65% 떨어졌고, 2분기 매출은 처음 5조 원을 넘었어요. 9월 부유식 데이터센터 공개 뒤에도 한 달 새 약 23% 빠졌어요(10-19 기준). 시장은 아직 바다 위 데이터센터에 값을 매기지 않고 있어요.</p>
+
+<h2>5. 전기요금이 11월 선거를 흔들까요</h2>
+<p>전기요금이 큰 쟁점인 건 분명해요. 양당 모두 "요금을 낮추겠다"고 해요. 하원은 9월 16일 대형 수요처가 전력망 비용을 부담하게 하는 법안을 417대 3으로 통과시켰지만, 상원에선 9월 30일 57대 43으로 막혔어요. 다만 지지율에는 기름값, 생활비, 이민 같은 변수가 함께 움직여서 전기요금만의 효과로 볼 수는 없어요. 결과는 점치지 않을게요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"기본승인을 받았으니 곧 돈이 된다"</h3><p>AiP는 설계가 가능하다는 도장일 뿐 계약이 아니에요. 고객·부지·인허가가 붙은 본계약이 나와야 해요.</p></div>
+<div><h3>"데이터센터 뉴스가 조선주를 올렸다"</h3><p>4월 랠리의 주인공은 발전용 엔진이었고, 한화오션은 공개 뒤 오히려 약 23% 빠졌어요.</p></div>
+<div><h3>"데이터센터 반대는 한쪽 진영 얘기다"</h3><p>유타에선 데이터센터를 승인한 공화당 현직 위원이 예비선거에서 떨어졌어요. 반대는 진영을 가리지 않아요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>부유식 데이터센터의 첫 본계약이 언제, 누구에게서 나오는지</li>
+<li>Data Center Watch 3분기 집계에서 막힌 프로젝트 규모가 다시 늘어나는지</li>
+<li>중간선거 출구조사에서 전기요금·데이터센터가 몇 번째 이유로 꼽히는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>상한가는 뭔가요?</summary><p>한국 주식시장에서 하루에 오를 수 있는 최대치예요. 전날 종가 대비 +30%예요.</p></details>
+<details><summary>일반투표 여론조사는요?</summary><p>후보 이름 없이 "어느 당을 찍겠냐"고 묻는 문항이에요. 전체 분위기는 보여 주지만 지역구 결과를 맞히는 지표는 아니에요.</p></details>
+<details><summary>바다 위 데이터센터는 처음 나온 아이디어인가요?</summary><p>아니에요. 구글이 2009년 '물 위 데이터센터' 특허를 받았고, 미국 Nautilus가 실제로 바지선 데이터센터를 운영했어요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.stateof.ai/">State of AI Report 2026 (2026-10-08)</a></li>
+<li><a href="https://the-decoder.com/americans-would-rather-live-next-to-a-nuclear-plant-than-an-ai-data-center-gallup-poll-finds/">The Decoder, Gallup 데이터센터 여론조사 (2026-05)</a></li>
+<li><a href="https://political.org/2026/09/21/68-billion-in-data-center-projects-blocked-or-delayed-in-q2-2026-as-local-opposition-reaches-843-groups-across-49-states/">Political.org, Q2 2026 데이터센터 680억 달러 지연 (2026-09-21)</a></li>
+<li><a href="https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php">EIA Short-Term Energy Outlook: Electricity (2026-10-06)</a></li>
+<li><a href="https://news.mtn.co.kr/news-detail/2026091311145126170">MTN, 한화오션 60MW급 부유식 데이터센터 공개 (2026-09-13)</a></li>
+<li><a href="https://news.tf.co.kr/read/economy/2365436.htm">더팩트, 조선업계 AI 데이터센터 공략 (2026-09-14)</a></li>
+<li><a href="https://datacenterdynamics.com/en/news/nautilus-puts-stockton-floating-barge-data-center-up-for-sale-at-45m">DCD, Nautilus Stockton 매각 (2024-11-04)</a></li>
+<li><a href="https://www.hankyung.com/article/202607070619Y">한국경제, 한화오션 캐나다 잠수함 불발 급락 (2026-07-07)</a></li>
+<li><a href="https://www.imaeil.com/page/view/2026042309591269809">매일신문, 조선주 데이터센터 엔진 랠리 (2026-04-23)</a></li>
+<li><a href="https://www.fnnews.com/news/202607271428457325">파이낸셜뉴스, 한화오션 2분기 실적 (2026-07-27)</a></li>
+<li><a href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/080426-factbox-energy-affordability-dominates-us-midterm-contests-as-climate-takes-backseat">S&amp;P Global, Energy affordability dominates US midterms (2026-08-04)</a></li>
+<li><a href="https://www.ksl.com/article/51630663/senate-blocks-bill-to-address-data-center-costs">Reuters via KSL, Senate blocks data center cost bill (2026-09-30)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/1Y2yPo2ACnU4ezSUr7STFW">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-sobujang">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="mkt">시장</a> / 반도체 소부장</p>
+<article class="post">
+<h1>소부장은 그렇게 비싼가<span class="sub">올해 일곱 배 오른 종목의 PER은 1,311배 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="chip"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>반도체 소부장 세 곳(원익IPS, 주성엔지니어링, 대덕전자)은 모두 <b>미래 이익을 당겨 받은 가격</b>이에요.</li>
+<li>원익IPS·대덕전자는 선행 PER <b>24~31배</b>지만, 증권사 추정대로 이익이 늘면 성장에 비해 터무니없진 않아요.</li>
+<li>주성엔지니어링은 이익보다 <b>신기술 '옵션'</b>에 값이 매겨져 있어요.</li>
+<li>셋 다 고객사 주가가 흔들릴 때 더 크게 흔들려요. 10월 15일이 그걸 보여 줬어요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>7.4배</b><span>주성엔지니어링 주가, 2025년 말 27,700원→10-21 205,000원(계산값)</span></div>
+<div class="kc"><b>−7.57%</b><span>10월 15일 코스피 하루 낙폭</span></div>
+<div class="kc"><b>6,275억 원</b><span>원익IPS 1분기 신규 수주</span></div>
+<div class="kc"><b>703억 원</b><span>대덕전자 2분기 영업이익, 2025년 연간은 491억 원</span></div>
+</div>
+
+<h2>세 회사 한눈에</h2>
+<table class="stack">
+<thead><tr><th>회사</th><th>하는 일</th><th>최근 이익</th><th>시장이 사는 것</th></tr></thead>
+<tbody>
+<tr><td>원익IPS</td><td>증착 장비</td><td>2분기 영업이익 184억 원(1년 전 365억 원)</td><td>쌓인 주문, 하반기·2027년 이익</td></tr>
+<tr><td>주성엔지니어링</td><td>증착 장비</td><td>상반기 56억 원 적자</td><td>ALG·태양광 신사업 옵션</td></tr>
+<tr><td>대덕전자</td><td>패키지 기판</td><td>1분기 513억, 2분기 703억 원</td><td>AI·서버용 기판 단가 인상</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: 전자공시 집계(ETF쇼핑·버틀러, 2026-10 조회), 디지털투데이(2026-07-29), 스마트투데이(2026-04-30·10-12), SK증권·키움증권 추정. 2026-10-21 원고 기준.</p>
+<div class="bars" aria-label="10월 15일 하루 등락률">
+<div class="bar"><span>원익IPS</span><div class="tr"><i class="hi" style="width:100%"><em>−15.47%</em></i></div></div>
+<div class="bar"><span>주성엔지니어링</span><div class="tr"><i class="hi" style="width:96.8%"><em>−14.97%</em></i></div></div>
+<div class="bar"><span>코스닥</span><div class="tr"><i style="width:49.5%"><em>−7.65%</em></i></div></div>
+<div class="bar"><span>코스피</span><div class="tr"><i style="width:48.9%"><em>−7.57%</em></i></div></div>
+</div>
+
+<h2>1. 소부장, 진짜 그렇게 비싸요?</h2>
+<p>요즘 주식 얘기가 나오면 열에 아홉은 반도체 소부장이에요. 주성엔지니어링은 2025년 마지막 거래일 27,700원에서 2026년 10월 21일 205,000원이 됐어요. 그런데 10월 15일엔 코스피가 하루 7.57% 빠졌고, 원익IPS와 주성은 15% 안팎 떨어졌어요. 오를 땐 로켓, 빠질 땐 엘리베이터예요.</p>
+<p class="gl"><b>소부장</b> · 반도체를 만드는 데 필요한 소재·부품·장비 기업을 묶어 부르는 말이에요. 칩 회사에 물건을 파는 쪽이에요.</p>
+
+<h2>2. 원익IPS: 주문서는 쌓였는데 이익은 아직</h2>
+<p>고객사의 공장 증설이 앞당겨지면서 1분기 신규 수주만 6,275억 원이었어요. 그런데 2분기 이익은 1년 전보다 줄었어요. 해외 물량의 매출 인식이 밀린 탓이에요. SK증권은 올해 영업이익을 1,890억 원(+156%)으로 추정했어요. SEMI는 D램 장비 투자 증가율이 올해 39.0%에서 2028년 15.0%로 느려질 거라 봤어요. 장비주는 금액보다 증가율에 민감해요.</p>
+<p class="gl"><b>수주 잔고</b> · 계약했지만 아직 매출로 잡히지 않은 주문이에요. 몇 분기 뒤 실적의 예고편이에요.</p>
+
+<h2>3. 주성엔지니어링: 이익보다 '이야기'가 먼저</h2>
+<p>영업이익은 2024년 972억 원에서 2025년 313억 원으로 줄었고, 2026년 상반기엔 적자였어요. 그 사이 시가총액은 9조 원을 넘었어요. 재료는 ALG 장비 첫 출하(고객사 비공개), 테슬라 태양광 발주 대안 거론, 중국 의존도 줄이기예요. 10월 21일 기준 PER 1,311배, PBR 15.6배라 PER은 비싼지 재는 자로 거의 의미가 없어요. 2027~2028년 신사업 매출에 대한 옵션 값에 가까워요.</p>
+
+<h2>4. 대덕전자: 여긴 숫자가 먼저 따라왔어요</h2>
+<p>칩을 올려놓는 패키지 기판을 만들어요. 2025년 연간 영업이익이 491억 원이었는데, 2026년엔 한 분기에 그보다 더 벌었어요. 가동률이 이미 90% 중반이라 단가 인상과 AI·서버용 고가 기판 비중이 이익을 끌어올렸어요. 리스크는 돈 쓰는 속도예요. 키움증권 추정으로 2026~2027년 설비투자(8,805억 원)가 같은 기간 영업이익 추정치(6,886억 원)보다 커요.</p>
+
+<h2>5. 그래서, 비싼 거예요?</h2>
+<p>원익IPS와 대덕전자는 선행 PER 24~31배로 고객사 삼성전자·SK하이닉스(3배 안팎)보다 훨씬 비싸요. 대신 증권사 추정대로라면 2027년 영업이익이 각각 65%, 49% 늘어요. PER을 이익 증가율로 나눈 값이 0.4~0.6이라, 추정이 맞는다면 '성장에 비해 비싸다'고 하긴 어려워요. 문제는 '추정이 맞는다면'이에요. 9월 23일~10월 19일 삼성전자는 23.6%, SK하이닉스는 31.4% 빠졌는데, 같은 기간 선행 EPS는 오히려 올랐어요(신한투자증권). 이익이 아니라 '호황이 얼마나 가나'에 대한 의심이 값을 깎은 거예요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"PER이 높으면 무조건 비싸다"</h3><p>이익이 빠르게 늘면 높은 PER도 정당화될 수 있어요. 다만 그 이익이 추정대로 와야 해요.</p></div>
+<div><h3>"수주가 쌓이면 바로 이익이 된다"</h3><p>장비는 납품·검수가 끝나야 매출이 돼요. 원익IPS는 수주가 쌓였는데도 2분기 이익이 줄었어요.</p></div>
+<div><h3>"공급사는 고객사보다 덜 흔들린다"</h3><p>10월 15일 소부장은 지수보다 두 배 가까이 빠졌어요. 고객의 지갑에 기대는 쪽이 더 크게 흔들려요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>원익IPS 3분기 실적이 SK증권 추정(매출 4,011억 원)에 얼마나 다가가는지</li>
+<li>주성엔지니어링 ALG·태양광 장비가 첫 출하를 넘어 반복 수주로 이어지는지</li>
+<li>대덕전자 기판 단가 인상이 4분기에도 이어지는지, 고객사 내년 설비투자가 줄지 않는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>PER과 PBR은 뭔가요?</summary><p>PER은 주가를 주당순이익으로, PBR은 주당순자산으로 나눈 값이에요. 이익의 몇 년 치, 순자산의 몇 배에 거래되는지를 보여 줘요.</p></details>
+<details><summary>ALD와 ALG는 뭐가 달라요?</summary><p>ALD는 원자 한 층 두께로 막을 한 겹씩 쌓는 기술이에요. ALG는 막을 '키우는' 방식으로 회사가 차세대 공정이라 소개해요. 양산 매출로 이어졌는지는 아직 확인되지 않았어요.</p></details>
+<details><summary>FC-BGA는요?</summary><p>CPU·GPU·AI 가속기 같은 고성능 칩을 메인보드에 연결하는 고밀도 패키지 기판이에요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=278913">Businesskorea, 코스피 7.57% 폭락 (2026-10-15)</a></li>
+<li><a href="https://fnnews.com/news/202610200947311162">파이낸셜뉴스, '삼전닉스' 휘청 (2026-10-20)</a></li>
+<li><a href="https://www.thecommoditiesnews.com/news/articleView.html?idxno=11024">CNews, 주성엔지니어링 급등 (2026-04-21)</a></li>
+<li><a href="https://news.jkn.co.kr/post/1039637">재경일보, 주성엔지니어링 20만원선 (2026-10-21)</a></li>
+<li><a href="https://etfshopping.com/stock/240810/earnings">ETF쇼핑, 원익IPS 분기 실적 (2026-10 조회)</a></li>
+<li><a href="https://ket.kr/news/article.html?no=39931">경제타임스, 원익IPS 수주 잔고 급증 (2026-08-07)</a></li>
+<li><a href="https://www.butler.works/ko/companies/00252135">버틀러, 주성엔지니어링 연간 실적 (2026-10 조회)</a></li>
+<li><a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=688094">디지털투데이, 주성엔지니어링 2분기 실적 (2026-07-29)</a></li>
+<li><a href="https://stockhub.kr/stock/036930">스톡허브, 주성엔지니어링 종목 지표 (2026-10-20)</a></li>
+<li><a href="https://kr.investing.com/news/stock-market-news/article-1978508">EBN·인베스팅닷컴, 대덕전자 (2026-06-10)</a></li>
+<li><a href="https://www.smarttoday.co.kr/ko-kr/articles/112508">스마트투데이, 대덕전자 3분기 전망 (2026-10-12)</a></li>
+<li><a href="https://www.semi.org/ko/node/173876">SEMI, 장비 매출 2028년 전망 (2026-07-21)</a></li>
+<li><a href="https://www.semi.org/ko/node/173406">SEMI, 300mm 메모리 장비 투자 전망 (2026-06-30)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/XTBZLEdSRmKfgN2sxdpxij">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-ten">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="ai">AI·경제</a> / 돈으로 사는 시간</p>
+<article class="post">
+<h1>여자 열 명이면 한 달 만에 아이를 낳을 수 있을까<span class="sub">슈퍼컴퓨터 122일, 변압기 납기 128주 (2026)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 6분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="calendar"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>"늦어진 프로젝트에 사람을 더 넣으면 더 늦어진다"는 브룩스의 법칙이 AI 시대에 흔들리고 있어요.</li>
+<li>xAI는 신축 견적 18~24개월이던 슈퍼컴퓨터를 기존 공장을 사서 <b>122일</b> 만에 돌렸어요.</li>
+<li>하지만 돈으로 못 사는 줄도 있어요. 대형 변압기 납기는 <b>128주</b>, 전력망 연결은 5년이 넘게 걸려요.</li>
+<li>그래서 시간 압축은 줄 앞자리를 미리 살 수 있는 규모의 소수에게만 제대로 작동해요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>122일</b><span>xAI 콜로서스 가동까지 걸린 시간</span></div>
+<div class="kc"><b>143억 달러</b><span>메타의 스케일AI 지분 49% 인수액(보도)</span></div>
+<div class="kc"><b>7개월</b><span>AI가 해내는 일의 길이가 두 배 되는 주기</span></div>
+<div class="kc"><b>128주</b><span>대형 전력 변압기 납기(2025년 2분기)</span></div>
+</div>
+
+<h2>돈으로 산 시간 vs 돈으로 못 산 시간</h2>
+<table class="stack">
+<thead><tr><th>항목</th><th>걸린 시간</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>슈퍼컴퓨터 신축 견적</td><td class="n">18~24개월</td><td>R&amp;D World(2025-02-18)</td></tr>
+<tr><td>xAI 콜로서스 가동</td><td class="n">122일</td><td>xAI 발표, R&amp;D World</td></tr>
+<tr><td>대형 전력 변압기 납기</td><td class="n">128주</td><td>우드맥켄지, POWER Magazine(2026-01-02)</td></tr>
+<tr><td>발전기용 승압 변압기 납기</td><td class="n">144주</td><td>우드맥켄지, POWER Magazine(2026-01-02)</td></tr>
+<tr><td>전력망 연결~상업운전</td><td class="n">5년 이상</td><td>로렌스버클리국립연구소(2026-07-01)</td></tr>
+</tbody>
+</table>
+<p class="cap">숫자는 2026-10-21 원고 기준으로 확인했어요.</p>
+<div class="bars" aria-label="걸린 시간 막대 비교(개월)">
+<div class="bar"><span>전력망 연결</span><div class="tr"><i class="hi" style="width:100%"><em>60개월+</em></i></div></div>
+<div class="bar"><span>승압 변압기</span><div class="tr"><i style="width:55%"><em>약 33개월</em></i></div></div>
+<div class="bar"><span>신축 견적</span><div class="tr"><i style="width:40%"><em>최대 24개월</em></i></div></div>
+<div class="bar"><span>콜로서스</span><div class="tr"><i style="width:7%"><em>4개월</em></i></div></div>
+</div>
+<p class="cap">개월 환산은 필자 계산이에요.</p>
+
+<h2>1. 여자 아홉 명이면 한 달?</h2>
+<p>"사람 더 붙이면 다음 주까지 되죠?" 일정이 밀릴 때마다 꼭 듣는 말이에요. 그럴 때 속으로 떠올리는 문장이 있어요. "아이 하나를 낳는 데는 9개월이 걸린다. 여자를 몇 명 붙이든." 프레드 브룩스가 1975년 『맨먼스 미신』에 쓴 말이에요. 사람이 늘면 맞춰야 할 대화가 늘고, 순서대로 해야 하는 일은 쪼갤 수 없으니까요.</p>
+
+<h2>2. 돈으로 시간을 산 장면들</h2>
+<p>xAI는 2024년 멤피스의 옛 공장을 사서 엔비디아 GPU 10만 개짜리 슈퍼컴퓨터를 122일 만에 돌렸다고 밝혔어요. 이후 92일 만에 20만 개로 늘렸고요. 짓는 시간은 기존 건물을 사서 건너뛰고, 모자란 전기는 가스터빈을 들여와 메웠어요.</p>
+<p>사람도 마찬가지예요. 메타는 2025년 6월 스케일AI 지분 49%를 약 143억 달러에 사면서 창업자를 데려왔고, 구글은 2025년 7월 윈드서프에 약 24억 달러를 주고 CEO와 핵심 인력을 데려갔어요. 팀을 꾸리는 몇 년을 돈으로 건너뛴 셈이에요.</p>
+<p class="gl"><b>애크하이어</b> · 인수(acquisition)와 채용(hire)을 합친 말이에요. 회사 전체 대신 핵심 인력과 기술 사용권을 사는 거래예요.</p>
+
+<h2>3. 컴퓨팅이 곧 시간이 됐어요</h2>
+<p>AI 에이전트는 회의를 안 해요. 같은 일을 여러 개 동시에 띄워 놓고 결과만 골라도 되죠. METR은 AI가 절반 확률로 해내는 일의 길이가 지난 6년간 약 7개월마다 두 배가 됐다고 분석했어요(2025-03). 최첨단 모델 학습 연산량은 해마다 4~5배씩 늘었고요(Epoch AI). 돈이 컴퓨팅이 되고, 컴퓨팅이 다시 시간을 줄여 주는 고리예요.</p>
+
+<h2>4. 그런데 돈으로 못 사는 줄이 있어요</h2>
+<p>콜로서스가 가스터빈을 끌어온 이유는 전력망이었어요. 변압기는 2년 넘게 기다려야 하고, 발전소가 전력망에 붙기까지는 5년이 넘게 걸려요. 칩도 줄을 서요. SK하이닉스는 2026년 생산분 메모리를 이미 다 팔았다는 보도가 2025년 10월에 나왔어요.</p>
+<p>브룩스의 원래 지적도 사라지지 않았어요. 에이전트를 열 개 띄워도 결과를 검토하고 하나로 합치는 건 결국 사람이에요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"돈만 있으면 뭐든 빨라진다"</h3><p>변압기·전력망·메모리처럼 돈으로도 앞당기기 어려운 줄이 있어요.</p></div>
+<div><h3>"에이전트를 늘리면 사람은 필요 없다"</h3><p>결과를 검토하고 합치는 시간은 여전히 사람 몫이에요.</p></div>
+<div><h3>"많이 투자하면 그만큼 돌아온다"</h3><p>설비투자가 매출과 이익으로 이어지는지는 아직 확인 중이에요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>빅테크 실적에서 설비투자 전망이 또 오르는지, 그 돈이 매출로 얼마나 돌아오는지</li>
+<li>변압기 납기와 전력망 연결 대기 기간이 다음 조사에서 줄어드는지</li>
+<li>HBM 같은 메모리 공급 계약이 2027년분까지 미리 채워지는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>브룩스의 법칙이 뭔가요?</summary><p>"늦어진 소프트웨어 프로젝트에 인력을 더하면 더 늦어진다"는 말이에요. 새 사람이 적응하는 시간과 늘어나는 소통 경로 때문이에요.</p></details>
+<details><summary>설비투자(CAPEX)는요?</summary><p>건물·서버·장비처럼 여러 해 쓸 자산에 들이는 돈이에요. 빅테크에선 대부분 데이터센터와 AI 칩이에요.</p></details>
+<details><summary>HBM은요?</summary><p>D램을 수직으로 쌓아 데이터를 한꺼번에 많이 주고받게 만든 메모리예요. AI 가속기에 꼭 필요해요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.rdworldonline.com/how-xai-turned-a-factory-shell-into-an-ai-colossus-to-power-grok-3-and-beyond/">R&amp;D World, How xAI turned a factory shell into an AI Colossus (2025-02-18)</a></li>
+<li><a href="https://siliconangle.com/2025/06/12/scale-ai-ceo-alexandr-wang-departs-join-meta-securing-multibillion-investment/">SiliconANGLE, Scale AI CEO joins Meta (2025-06-12)</a></li>
+<li><a href="https://www.techrepublic.com/article/news-google-windsurf-acquihire-ai-coding/">TechRepublic, Google Spends $2.4B on Windsurf (2025-07-15)</a></li>
+<li><a href="https://platformonomics.com/?p=41900">Platformonomics, Follow the CAPEX: Q2 2026 Scoreboard (2026-07-31)</a></li>
+<li><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR, Measuring AI Ability to Complete Long Tasks (2025-03-19)</a></li>
+<li><a href="https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year">Epoch AI, Training Compute Grows 4-5x per Year (2024-05-28)</a></li>
+<li><a href="https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/">POWER Magazine, Transformers in 2026 (2026-01-02)</a></li>
+<li><a href="https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst">Berkeley Lab, interconnection backlog (2026-07-01)</a></li>
+<li><a href="https://itdaily.com/news/business/sk-hynix-hbm-2026-sold-out/">ITdaily, SK Hynix 2026 sold out (2025-10-31)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/1QCTrjwZRr2qcKtJNgwp5Q">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+<template id="tpl-tlou">
+<p class="crumb"><a href="#home">홈</a> / <a href="#home" data-cat="screen">드라마로 읽는 경제</a> / 라스트 오브 어스</p>
+<article class="post">
+<h1>라스트 오브 어스: 게임이 드라마가 되면 돈은 어디로 흐를까<span class="sub">첫 방송 다음 주 게임 판매 +238% (2023)</span></h1>
+<div class="by"><span><b>크레마노트 에디터</b> · 커피로 읽는 경제</span><span>읽는 시간 8분</span><span>업데이트 2026-10-21</span></div>
+<div class="hero-art" data-art="pad"></div>
+
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>HBO 드라마 첫 방송 다음 주, 영국에서 원작 게임 패키지 판매가 <b>238~322%</b> 늘었어요.</li>
+<li>돈은 방송사보다 <b>원작 IP를 쥔 쪽</b>으로 더 오래, 더 여러 번 흘러요.</li>
+<li>소니는 게임·음악·영화 매출이 5개 부문 합의 약 <b>65%</b>예요. 전자 회사보다 엔터테인먼트 회사에 가까워졌어요.</li>
+<li>다만 흥행은 들쭉날쭉하고 시즌 사이 공백이 길어요. 한 방이 아니라 꾸준히 터지는 횟수가 승부예요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>3,200만 명</b><span>시즌1 회당 평균 시청자(미국)</span></div>
+<div class="kc"><b>4조 6,857억 엔</b><span>소니 게임 부문 매출(2025 회계연도)</span></div>
+<div class="kc"><b>2,240만 개</b><span>2020년 3~4월 미국에서 사라진 일자리</span></div>
+<div class="kc"><b>19종</b><span>WHO 첫 '우선순위 곰팡이 병원체' 목록(2022)</span></div>
+</div>
+
+<h2>게임 원작 영화, 흥행은 들쭉날쭉</h2>
+<table class="stack">
+<thead><tr><th>작품</th><th>연도</th><th>세계 흥행</th></tr></thead>
+<tbody>
+<tr><td>슈퍼 마리오 브라더스 무비</td><td>2023</td><td class="n">약 13.6억 달러</td></tr>
+<tr><td>마인크래프트 무비</td><td>2025</td><td class="n">약 9.6억 달러</td></tr>
+<tr><td>언차티드(소니)</td><td>2022</td><td class="n">약 4.1억 달러</td></tr>
+<tr><td>그란 투리스모(소니)</td><td>2023</td><td class="n">약 1.2억 달러</td></tr>
+</tbody>
+</table>
+<p class="cap">출처: Box Office Mojo(2026-10 조회), VGC(2026-06-08). 「슈퍼 마리오 갤럭시 무비」는 2026년 6월 올해 첫 10억 달러 영화가 됐어요.</p>
+<div class="bars" aria-label="세계 흥행 비교">
+<div class="bar"><span>슈퍼 마리오</span><div class="tr"><i class="hi" style="width:100%"><em>13.6억 달러</em></i></div></div>
+<div class="bar"><span>마인크래프트</span><div class="tr"><i style="width:70.6%"><em>9.6억 달러</em></i></div></div>
+<div class="bar"><span>언차티드</span><div class="tr"><i style="width:30.1%"><em>4.1억 달러</em></i></div></div>
+<div class="bar"><span>그란 투리스모</span><div class="tr"><i style="width:8.8%"><em>1.2억 달러</em></i></div></div>
+</div>
+
+<h2>1. 새벽 두 시, 버섯 좀비 앞에서</h2>
+<p>곰팡이가 사람을 숙주로 삼아 문명이 무너진 지 20년. 밀수꾼 조엘이 열네 살 엘리를 데리고 폐허가 된 미국을 가로질러요. HBO가 2023년 1월 시즌1을, 2025년 4월 시즌2를 내보냈어요. 원작은 너티독이 만든 플레이스테이션 게임이에요. 가설은 이거예요. <b>드라마는 거대한 광고판이고, 진짜 돈은 원작 IP를 쥔 쪽, 소니로 흐른다.</b></p>
+
+<h2>2. 드라마가 게임을 다시 팔았을까요</h2>
+<p>적어도 영국 매장에서는 팔았어요. GfK 집계로 첫 방송 다음 주 PS5용 「파트 I」 패키지는 238%, PS4 리마스터드는 322% 늘었어요. 다만 증가율이라 기준이 작으면 크게 보이고, 디지털 판매가 빠져 있어서 실제로 몇 장이 더 팔렸는지는 확인되지 않았어요. 시즌2 피날레는 전편 유출과 연휴, NBA 결승이 겹쳐 당일 시청자가 370만 명에 그쳤어요. 흥행이 시즌마다 보장되진 않아요.</p>
+
+<h2>3. 소니는 왜 게임을 영상으로 만들까요</h2>
+<p>드라마 크레딧에 소니 픽처스 텔레비전과 플레이스테이션 프로덕션즈 로고가 떠요. 게임 회사가 자기 IP를 영상으로 직접 끌고 가는 구조예요. 「언차티드」, 「그란 투리스모」 영화가 나왔고, 「갓 오브 워」 시리즈와 「호라이즌 제로 던」·「헬다이버즈 2」 영화, 「고스트 오브 쓰시마」 애니메이션(2027 예정)이 준비 중이에요.</p>
+<p class="gl"><b>트랜스미디어</b> · 하나의 이야기를 게임·드라마·영화·애니메이션 등 여러 매체로 넓혀 가는 방식이에요.</p>
+<p>2025 회계연도 소니 매출은 게임 4조 6,857억 엔, 음악 2조 1,201억 엔, 영화 1조 4,993억 엔이었어요. 합치면 5개 부문 합의 약 65%예요(계산값).</p>
+
+<h2>4. 진짜 팬데믹은 경제를 어떻게 멈췄나요</h2>
+<p>현실의 2020년도 속도는 드라마만큼 빨랐어요. 미국에서 3~4월 두 달 동안 일자리 약 2,240만 개가 사라졌어요. 2분기 실질 GDP는 연율 −28.0%였고, IMF는 2020년 세계 성장률을 −3.1%로 봤어요. 사람을 조종하는 곰팡이는 허구지만, WHO는 2022년 처음으로 위험 곰팡이 19종 목록을 내며 항진균제가 4개 계열뿐이라고 지적했어요.</p>
+<p class="gl"><b>연율</b> · 한 분기 변화가 1년 내내 이어진다고 가정해 환산한 수치예요. 미국 GDP는 보통 이 방식으로 발표해요.</p>
+
+<h2>5. 그래서 무엇을 봐야 할까요</h2>
+<p>첫째, IP를 소유한 쪽이 여러 번 벌어요. 방송사는 시청자를, IP 회사는 판권·게임 판매·후속작까지 가져가요. 둘째, 흥행 편차가 커요. 셋째, 시즌 사이 공백이에요. HBO는 다음 시즌을 2027년에 내놓겠다고 밝혔어요. 반대 근거도 있어요. 소니 게임 부문 매출은 2025 회계연도에 약 0.3% 늘었고, 이 중 드라마 효과가 얼마인지는 공개 자료로 확인되지 않아요.</p>
+
+<h2>흔한 오해 3가지</h2>
+<div class="fail">
+<div><h3>"드라마가 뜨면 방송사가 다 번다"</h3><p>방송사는 시청자를 얻지만, 판권·게임·후속작은 IP를 가진 쪽이 계속 가져가요.</p></div>
+<div><h3>"게임 원작이면 흥행은 보장된다"</h3><p>같은 소니 IP여도 언차티드는 4.1억, 그란 투리스모는 1.2억 달러였어요.</p></div>
+<div><h3>"드라마 성공은 바로 실적에 찍힌다"</h3><p>소니 게임 부문 매출은 약 0.3% 늘었을 뿐이고 드라마 효과는 따로 공개되지 않아요.</p></div>
+</div>
+
+<h3>앞으로 지켜볼 것 체크리스트</h3>
+<ul class="check">
+<li>2027년 다음 시즌 공개 전후 원작 게임 판매가 다시 뛰는지</li>
+<li>소니 게임·음악·영화 부문 영업이익이 다음 회계연도에도 늘어나는지</li>
+<li>다음 게임 원작 영화·드라마가 10억 달러급으로 터지는지</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>IP가 정확히 뭔가요?</summary><p>작품의 세계관·캐릭터·이야기에 대한 권리예요. 이걸 가진 회사만 다른 형태로 만들거나 빌려줄 수 있어요.</p></details>
+<details><summary>판권료는 어떻게 받나요?</summary><p>다른 회사가 내 IP를 드라마·영화·상품에 쓰는 대가로 내는 돈이에요. 흥행이 안 돼도 받는 부분이 있어 안정적인 편이에요.</p></details>
+<details><summary>'회당 평균 시청자'는 어떻게 세나요?</summary><p>방송 당일 시청에 이후 몇 주간 다시보기까지 합친 누적 수치예요. 당일 밤 시청자와는 달라요.</p></details>
+
+<h2>함께 읽으면 좋은 글</h2>
+<div class="rel" id="rel"></div>
+<div class="share"><button type="button" id="copy">링크 복사</button></div>
+<div class="author"><div class="av" data-art="beans"></div><div><b>크레마노트 에디터</b><p>커피로 시작해 경제로 끝나는 서울의 경제 노트. 리서치와 초안 작성에 AI를 활용했고, PD가 검수·편집했습니다.</p></div></div>
+
+<h3>출처</h3>
+<ul class="src">
+<li><a href="https://www.videogameschronicle.com/news/the-last-of-us-part-1-sales-rise-more-than-230-in-the-uk-after-tv-show-debut">VGC, The Last of Us Part 1 UK sales (2023-01-23)</a></li>
+<li><a href="https://levelup.com/en/news/736267/HBOs-The-Last-of-Us-had-an-average-of-32-million-viewers-per-episode-in-the-USA">LevelUp, 32 million viewers per episode (2023-05-05)</a></li>
+<li><a href="https://tvline.com/ratings/the-last-of-us-season-2-viewers-1235435322/">TVLine, Season 2 ratings (2025-04-14)</a></li>
+<li><a href="https://www.darkhorizons.com/?p=184516">Dark Horizons, S2 Ratings (2025-05-26)</a></li>
+<li><a href="https://www.nme.com/features/tv-features/the-last-of-us-season-three-release-date-cast-plot-deaths-3863519">NME, Season three (2025-07-17)</a></li>
+<li><a href="https://www.boxofficemojo.com/title/tt1464335">Box Office Mojo, Uncharted</a></li>
+<li><a href="https://www.boxofficemojo.com/title/tt4495098">Box Office Mojo, Gran Turismo</a></li>
+<li><a href="https://www.boxofficemojo.com/title/tt3566834/">Box Office Mojo, A Minecraft Movie</a></li>
+<li><a href="https://videogameschronicle.com/news/the-super-mario-galaxy-movie-has-finally-passed-1-billion-globally-making-it-the-first-2026-film-to-do-so/">VGC, Super Mario Galaxy Movie $1 billion (2026-06-08)</a></li>
+<li><a href="https://tomsguide.com/entertainment/streaming/every-playstation-movie-and-tv-show-confirmed-at-ces-2025-the-last-of-us-season-2-update-helldivers-movie-and-more">Tom's Guide, PlayStation at CES 2025 (2025-01-07)</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm">Sony Group FY2025 실적, SEC 6-K (2026-05)</a></li>
+<li><a href="https://www.bls.gov/blog/2021/looking-back-on-the-2020-u-s-labor-market-and-economy.htm">BLS, 2020 U.S. Labor Market (2021-02-18)</a></li>
+<li><a href="https://www.who.int/news/item/25-10-2022-who-releases-first-ever-list-of-health-threatening-fungi">WHO, first-ever list of health-threatening fungi (2022-10-25)</a></li>
+</ul>
+<p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다. 전체 원고와 그래프는 <a href="https://claude.ai/artifact/DMJYdY8ijy4tf7Z5Fv1oeV">원본 원고</a>에 있어요.</p>
+</article>
+</template>
+
+
+<script>
+{
+const CATS={ai:'AI·경제',mkt:'시장',screen:'드라마로 읽는 경제',essay:'에세이',pro:'프롤로그'};
+const A='https://claude.ai/artifact/';
+/* 블로그판이 있는 글은 post: 템플릿 id, 없는 글은 url: 원고 링크. art: 썸네일 그림 */
+const NOTES=[
+ {id:'kiosk',cat:'ai',art:'kiosk',post:'tpl-kiosk',title:'키오스크로 주문하면 사장님은 얼마를 아낄까',sub:'키오스크 월 13만 원, 직원 월 216만 원 (2026)',ex:'스타벅스 주문 40%는 이미 휴대폰으로 들어와요. 서빙로봇은 40% 싸졌는데 왜 인건비는 그대로일까요. 로봇 카페 커피가 더 비싼 이유까지 숫자로 따라가 봤어요.',date:'2026-10-22'},
+ {id:'scorpion',cat:'ai',art:'drug',title:"전갈 독에 '64시간', AI가 줄인 신약의 기다림",sub:'설계 64시간, 임상은 여전히 10.5년 (2026)',ex:'AI가 전갈 독에 달라붙는 단백질을 64시간 만에 설계했어요. 신약의 10년 기다림은 정말 줄어들까요. 개발비, 임상 통과율, 바둑판의 교훈까지 따라가 봤어요.',post:'tpl-scorpion',date:'2026-10-22'},
+ {id:'agent',cat:'ai',art:'agent',title:'AI 비용도 커피값처럼 아낄 수 있을까',sub:'에이전트 하루 601달러, 개발자 일당 523달러 (2026)',ex:'커피값은 아끼라는데, AI 에이전트값은 사람 일당을 넘었어요. 돈을 많이 쓰면 정말 빨라질까요. 일자리 통계와 반대 실험까지 같이 봤어요.',post:'tpl-agent',date:'2026-10-22'},
+ {id:'dotcom',cat:'ai',art:'bubble',title:'닷컴버블과 지금, 뭐가 같고 뭐가 다를까',sub:'CAPE 41.6배, 닷컴 꼭대기의 94% (2026)',ex:'비싼 건 닮았는데, 돈 버는 구조는 다를까요. 밸류에이션, 집중도, 수익성, 자금원, 금리 다섯 가지로 2000년과 지금을 나란히 놓아 봤어요.',date:'2026-10-21',post:'tpl-dotcom'},
+ {id:'clinic',cat:'ai',art:'tooth',title:'치과·피부과의 AX, 구독 SaaS는 지고 직접 짓는 2할이 다 먹는다?',post:'tpl-clinic',sub:'외국인 환자 201만 명, 피부과 62.9% (2026)',ex:'외국인 환자가 처음 200만 명을 넘었고 그중 62.9%가 피부과였어요. 병원 AI는 구독이 이길까, 직접 짓는 쪽이 이길까. 가설을 숫자로 확인해 봤어요.',date:'2026-10-21'},
+ {id:'ten',cat:'ai',art:'calendar',title:'여자 열 명이면 한 달 만에 아이를 낳을 수 있을까',post:'tpl-ten',sub:'슈퍼컴퓨터 122일, 변압기 납기 128주 (2026)',ex:'사람을 더 넣으면 더 늦어진다는 법칙이 AI 시대에 흔들려요. 슈퍼컴퓨터는 122일 만에 돌렸지만, 변압기는 128주를 기다려야 해요.',date:'2026-10-21'},
+ {id:'investors',cat:'ai',art:'card',title:'AI에 투자하는 사람들은 왜 AI를 유료로 안 쓸까',post:'tpl-investors',sub:'ChatGPT 유료 전환율 약 5.6% (2026)',ex:'ChatGPT 주간 이용자 9억 명 중 돈을 내는 사람은 약 5.6%. AI에 투자하는 사람들은 왜 AI를 유료로 안 쓸까요. 유료 비율의 진짜 모습을 봤어요.',date:'2026-10-21'},
+ {id:'free',cat:'ai',art:'honey',title:'AI 꿀빨기는 먼저 찾는 사람 몫, 구독료는 계속 오른다',post:'tpl-free',sub:'월 20달러에서 249.99달러까지 (2026)',ex:'AI 값은 해마다 10배씩 싸지는데 요금제 천장은 계속 높아져요. 먼저 쓰는 사람의 이득은 언제까지 갈까요.',date:'2026-10-21'},
+ {id:'consult',cat:'ai',art:'laptop',title:'컨설턴트는 한 글자도 안 친다: AI 격차는 얼마나 벌어질까',post:'tpl-consult',sub:'AI 격차는 얼마나 벌어질까 (2026)',ex:'국내 기업의 AI 전사 도입은 22.4%. 회사가 막아도 직원 78%는 몰래 써요. 상위 1%와 중간값의 격차는 어디서 벌어질까요.',date:'2026-10-21'},
+ {id:'bottle',cat:'ai',art:'bottle',title:'AI 시대, 병목은 사람이다',post:'tpl-bottle',sub:'AI는 시간의 80%를 사람을 기다린다 (2026)',ex:'같은 AI를 써도 어떤 팀은 빨라지고 어떤 팀은 그대로예요. AI 회사 내부 보고서와 주니어 채용 숫자로 병목이 어디인지 찾아봤어요.',date:'2026-10-21'},
+ {id:'sea',cat:'mkt',art:'sea',title:'바다 위 데이터센터는 신무기가 될까',post:'tpl-sea',sub:"원전보다 싫은 이웃, 반대 71% (2026)",ex:"땅에서 막힌 AI 데이터센터가 바다로 가요. 조선사들의 부유식 데이터센터는 신무기가 될까요. 주가와 미국 선거까지 확인해 봤어요.",date:'2026-10-21'},
+ {id:'rates',cat:'mkt',art:'chart',title:'금리는 정말 시장을 끌어내렸을까',post:'tpl-rates',sub:"인상기 7번, 지수는 7번 모두 올랐다 (2026)",ex:"연준이 3년 만에 금리를 올렸어요. 그럼 주식은 끝물일까요. 1983년 이후 인상기 7번을 펼쳐 보니 문제는 높이가 아니라 속도였어요.",date:'2026-10-21'},
+ {id:'sobujang',cat:'mkt',art:'chip',title:'소부장은 그렇게 비싼가',post:'tpl-sobujang',sub:"올해 일곱 배 오른 종목의 PER은 1,311배 (2026)",ex:"원익IPS, 주성엔지니어링, 대덕전자를 하나씩 뜯어봤어요. 비싼지 아닌지는 지금의 PER이 아니라 2027년 이익이 정말 오느냐에 달렸어요.",date:'2026-10-21'},
+ {id:'jack',cat:'screen',art:'oil',title:'잭 라이언: 총보다 무서운 건 석유와 환율이다',post:'tpl-jack',sub:"두바이유 68달러에서 128달러로 (2026)",ex:"드라마 속 잭의 첫 무기는 총이 아니라 송금 기록이었어요. 베네수엘라, 러시아 제재, 호르무즈 해협까지 석유와 돈줄을 따라가 봤어요.",date:'2026-10-21'},
+ {id:'fallout',cat:'screen',art:'caps',title:'폴아웃: 병뚜껑이 돈이 되는 세상',post:'tpl-fallout',sub:"드라마 한 편에 게임 하루 500만 명 (2024)",ex:"병뚜껑은 왜 돈이 될까요. 포로수용소의 담배부터 게임 IP까지, 모두가 믿고 아무나 못 만드는 것이 돈이 되는 원리를 봤어요.",date:'2026-10-21'},
+ {id:'tlou',cat:'screen',art:'pad',title:'라스트 오브 어스: 게임이 드라마가 되면 돈은 어디로 흐를까',post:'tpl-tlou',sub:"첫 방송 다음 주 게임 판매 +238% (2023)",ex:"게임이 드라마가 되면 돈은 방송사보다 원작 IP를 쥔 쪽으로 흘러요. 소니의 무게중심 이동과 흥행의 들쭉날쭉함까지 봤어요.",date:'2026-10-21'},
+ {id:'rope',cat:'essay',art:'rope',title:'줄넘기를 그만두었다',post:'tpl-rope',sub:"AI가 줄을 돌려 줘도, 내려올 때는 내가 정한다 (2026)",ex:"AI에게 '이번 주엔 어떻게 할까'를 묻는 아침. 백테스트의 함정과 코스톨라니의 '개와 주인' 사이에서 판단의 근육을 생각해 봤어요.",date:'2026-10-22'},
+ {id:'prologue',cat:'pro',art:'beans',title:'프롤로그: 투자는 커피 취향 찾기',post:'tpl-prologue',sub:"자주 갈아탄 사람이 덜 마셨다",ex:"투자는 결국 내 취향을 아는 일이에요. 자주 사고판 사람의 성적표와 행동 격차 숫자로, 이 노트를 쓰는 이유를 적었어요.",date:'2026-10-22'}
+];
+/* 일러스트: [배경색, 그림] viewBox 0 0 320 200 */
+const D='#3b2417',M='#7a4a2e',C='#f6efe4',G='#c98a46',L='#2f6b4a',W='#fff';
+const ART={
+ kiosk:['#f3e3cf',`<circle cx="250" cy="40" r="70" fill="#ecd3b4"/><rect x="58" y="40" width="74" height="130" rx="10" fill="${D}"/><rect x="66" y="50" width="58" height="76" rx="4" fill="#8fc7a3"/><rect x="74" y="60" width="42" height="8" rx="2" fill="${W}"/><rect x="74" y="76" width="18" height="18" rx="3" fill="${W}" opacity=".8"/><rect x="98" y="76" width="18" height="18" rx="3" fill="${W}" opacity=".8"/><rect x="74" y="100" width="42" height="14" rx="3" fill="${G}"/><rect x="80" y="170" width="30" height="8" fill="${D}"/><path d="M190 120h70v34c0 18-14 26-35 26s-35-8-35-26z" fill="${W}"/><path d="M260 128c18 0 18 24 0 24" stroke="${W}" stroke-width="7" fill="none"/><ellipse cx="225" cy="120" rx="35" ry="7" fill="${M}"/><path d="M215 105c-6-10 6-14 0-26M232 105c-6-10 6-14 0-26" stroke="${M}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/><path d="M150 40h40l20 30" stroke="${D}" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="150" cy="40" r="9" fill="${G}"/><circle cx="190" cy="40" r="8" fill="${G}"/><path d="M204 66l14 8-6 10" stroke="${D}" stroke-width="7" fill="none" stroke-linecap="round"/>`],
+ drug:['#e6efe9',`<circle cx="70" cy="160" r="80" fill="#d3e5d9"/><g transform="rotate(-30 160 100)"><rect x="100" y="78" width="120" height="44" rx="22" fill="${W}"/><path d="M160 78h38a22 22 0 0 1 0 44h-38z" fill="${L}"/></g><circle cx="250" cy="62" r="30" fill="${W}" stroke="${D}" stroke-width="5"/><path d="M250 46v16l11 8" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="96" cy="58" r="6" fill="${G}"/><circle cx="270" cy="150" r="9" fill="${G}"/><circle cx="76" cy="130" r="4" fill="${L}"/>`],
+ agent:['#efe7f6',`<circle cx="260" cy="170" r="90" fill="#e2d6ef"/><rect x="70" y="50" width="130" height="86" rx="8" fill="${D}"/><rect x="78" y="58" width="114" height="70" rx="3" fill="#f6efe4"/><circle cx="135" cy="86" r="16" fill="#8fc7a3"/><circle cx="129" cy="84" r="3" fill="${D}"/><circle cx="141" cy="84" r="3" fill="${D}"/><rect x="104" y="108" width="62" height="6" rx="3" fill="#d8c3a5"/><path d="M56 136h158l-10 14H66z" fill="${M}"/><g fill="${G}" stroke="${D}" stroke-width="3"><ellipse cx="246" cy="128" rx="26" ry="9"/><ellipse cx="246" cy="114" rx="26" ry="9"/><ellipse cx="246" cy="100" rx="26" ry="9"/></g><text x="238" y="105" font-family="Pretendard,sans-serif" font-weight="800" font-size="14" fill="${D}">₩</text>`],
+ bubble:['#e3eef7',`<circle cx="70" cy="40" r="70" fill="#d1e3f2"/><rect x="90" y="56" width="110" height="88" rx="12" fill="#e8dfd3" stroke="${D}" stroke-width="4"/><rect x="102" y="68" width="86" height="60" rx="6" fill="#2f4a6b"/><path d="M108 116l18-14 14 8 20-22 22 10" stroke="#8fc7a3" stroke-width="4" fill="none"/><rect x="128" y="144" width="34" height="12" fill="${D}"/><rect x="108" y="156" width="74" height="8" rx="4" fill="${D}"/><circle cx="240" cy="70" r="36" fill="${W}" opacity=".7" stroke="#9bbbd6" stroke-width="3"/><circle cx="228" cy="58" r="8" fill="${W}"/><circle cx="268" cy="130" r="16" fill="${W}" opacity=".7" stroke="#9bbbd6" stroke-width="3"/><circle cx="222" cy="150" r="8" fill="${W}" opacity=".7" stroke="#9bbbd6" stroke-width="2"/>`],
+ tooth:['#fbe9e4',`<circle cx="260" cy="40" r="80" fill="#f6d9d1"/><path d="M110 50c-26 0-34 24-28 46 6 22 10 34 12 56 2 14 16 16 20 0l8-30c2-8 14-8 16 0l8 30c4 16 18 14 20 0 2-22 6-34 12-56 6-22-2-46-28-46-10 0-14 6-20 6s-10-6-20-6z" fill="${W}" stroke="${D}" stroke-width="4"/><rect x="196" y="70" width="70" height="96" rx="10" fill="${D}"/><rect x="203" y="78" width="56" height="74" rx="4" fill="#f6efe4"/><rect x="211" y="88" width="40" height="6" rx="3" fill="${M}"/><rect x="211" y="100" width="28" height="6" rx="3" fill="#d8c3a5"/><rect x="211" y="124" width="40" height="18" rx="4" fill="${L}"/><path d="M90 44l6-10M140 40l4-12" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`],
+ calendar:['#fdf0dc',`<circle cx="60" cy="170" r="80" fill="#f7e1bf"/><rect x="92" y="44" width="136" height="122" rx="12" fill="${W}" stroke="${D}" stroke-width="4"/><rect x="92" y="44" width="136" height="28" rx="12" fill="${M}"/><rect x="92" y="60" width="136" height="12" fill="${M}"/><rect x="120" y="34" width="8" height="22" rx="4" fill="${D}"/><rect x="192" y="34" width="8" height="22" rx="4" fill="${D}"/><g fill="#ecd3b4">${Array.from({length:15},(_,i)=>`<rect x="${106+(i%5)*24}" y="${84+Math.floor(i/5)*24}" width="16" height="16" rx="3"/>`).join('')}</g><circle cx="210" cy="140" r="11" fill="${G}"/><path d="M204 140l5 5 8-9" stroke="${W}" stroke-width="3" fill="none"/>`],
+ card:['#e9ecf6',`<circle cx="250" cy="170" r="90" fill="#d9def0"/><g transform="rotate(-10 150 100)"><rect x="78" y="58" width="150" height="94" rx="12" fill="${D}"/><rect x="92" y="82" width="26" height="20" rx="4" fill="${G}"/><rect x="92" y="122" width="90" height="7" rx="3" fill="#d8c3a5"/><circle cx="200" cy="78" r="9" fill="${G}" opacity=".9"/><circle cx="212" cy="78" r="9" fill="#f6efe4" opacity=".6"/></g><rect x="222" y="40" width="54" height="54" rx="8" fill="${W}" stroke="${D}" stroke-width="4"/><text x="234" y="75" font-family="Pretendard,sans-serif" font-weight="800" font-size="20" fill="${D}">AI</text><path d="M230 40v-8M249 40v-8M268 40v-8M230 94v8M249 94v8M268 94v8" stroke="${D}" stroke-width="3"/>`],
+ honey:['#fdf1d4',`<circle cx="70" cy="40" r="70" fill="#fbe3ad"/><path d="M110 80h80l6 70c2 16-10 24-24 24h-44c-14 0-26-8-24-24z" fill="#e9a93a" stroke="${D}" stroke-width="4"/><rect x="102" y="66" width="96" height="18" rx="6" fill="${M}"/><path d="M118 96c0 10 10 10 10 0" fill="#f6c45f"/><path d="M215 40l-40 80" stroke="${D}" stroke-width="6" stroke-linecap="round"/><ellipse cx="218" cy="34" rx="12" ry="16" fill="${M}" transform="rotate(25 218 34)"/><rect x="224" y="110" width="58" height="32" rx="6" fill="${W}" stroke="${D}" stroke-width="3"/><path d="M234 132l10-8 8 4 16-12" stroke="#c0432b" stroke-width="3" fill="none"/><path d="M262 116h8v8" stroke="#c0432b" stroke-width="3" fill="none"/>`],
+ laptop:['#e8f1ee',`<circle cx="260" cy="40" r="80" fill="#d4e7e0"/><rect x="80" y="46" width="160" height="100" rx="10" fill="${D}"/><rect x="90" y="56" width="140" height="80" rx="4" fill="#f6efe4"/><rect x="102" y="70" width="70" height="7" rx="3" fill="${M}"/><rect x="102" y="84" width="110" height="5" rx="2" fill="#d8c3a5"/><rect x="102" y="95" width="96" height="5" rx="2" fill="#d8c3a5"/><rect x="102" y="106" width="104" height="5" rx="2" fill="#d8c3a5"/><rect x="102" y="117" width="60" height="5" rx="2" fill="#d8c3a5"/><path d="M60 146h200l-12 16H72z" fill="${M}"/><path d="M236 70c14 0 24 8 24 18s-10 18-24 18l-8 8v-9c-10-3-16-9-16-17 0-10 10-18 24-18z" fill="${L}"/><circle cx="228" cy="88" r="3" fill="${W}"/><circle cx="238" cy="88" r="3" fill="${W}"/><circle cx="248" cy="88" r="3" fill="${W}"/>`],
+ bottle:['#f1ece4',`<circle cx="70" cy="160" r="80" fill="#e6dccd"/><path d="M146 30h28v34c26 10 36 30 36 56v40c0 10-8 16-18 16h-64c-10 0-18-6-18-16v-40c0-26 10-46 36-56z" fill="#a9d1b8" opacity=".55" stroke="${D}" stroke-width="4"/><rect x="142" y="24" width="36" height="12" rx="4" fill="${M}"/><g fill="${D}"><circle cx="160" cy="70" r="7"/><path d="M151 90q9-10 18 0z"/></g><g fill="${M}">${[[128,130],[150,140],[172,128],[192,142],[140,160],[178,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/><path d="M${x-9} ${y+20}q9-10 18 0z"/>`).join('')}</g>`],
+ sea:['#dfeef6',`<circle cx="260" cy="40" r="60" fill="#c8e1ef"/><rect x="110" y="50" width="100" height="80" rx="6" fill="${D}"/>${[0,1,2,3].map(i=>`<rect x="120" y="${60+i*17}" width="80" height="11" rx="2" fill="#4a3426"/><circle cx="190" cy="${65+i*17}" r="2.5" fill="#8fc7a3"/>`).join('')}<rect x="100" y="128" width="120" height="12" fill="${M}"/><path d="M110 140v20M210 140v20M160 140v20" stroke="${M}" stroke-width="6"/><path d="M0 150q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V200H0z" fill="#5c97bd"/><path d="M0 168q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V200H0z" fill="#3e7aa3"/>`],
+ chart:['#f6ece6',`<circle cx="60" cy="40" r="70" fill="#efdcd0"/><rect x="70" y="40" width="190" height="124" rx="12" fill="${W}" stroke="${D}" stroke-width="4"/><path d="M90 80l36 26 30-18 30 30 30 6 24 12" stroke="#c0432b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 148h150" stroke="#d8c3a5" stroke-width="3"/><circle cx="256" cy="44" r="26" fill="${G}"/><text x="244" y="53" font-family="Pretendard,sans-serif" font-weight="800" font-size="24" fill="${D}">%</text>`],
+ chip:['#e7eef0',`<circle cx="260" cy="170" r="90" fill="#d3e1e5"/><circle cx="130" cy="100" r="66" fill="#c9d3d6" stroke="${D}" stroke-width="4"/><g stroke="#9fb0b5" stroke-width="2">${[0,1,2,3,4].map(i=>`<path d="M${82+i*24} 52v96M74 ${60+i*20}h112"/>`).join('')}</g><rect x="214" y="58" width="64" height="34" rx="6" fill="${W}" stroke="${D}" stroke-width="3"/><circle cx="224" cy="75" r="4" fill="${D}"/><text x="234" y="82" font-family="Pretendard,sans-serif" font-weight="800" font-size="16" fill="${D}">₩₩₩</text><path d="M196 60l18 12" stroke="${D}" stroke-width="3"/>`],
+ oil:['#efe9dc',`<circle cx="260" cy="40" r="70" fill="#e3d9c3"/><rect x="90" y="54" width="80" height="114" rx="10" fill="${D}"/><ellipse cx="130" cy="56" rx="40" ry="10" fill="${M}"/><rect x="90" y="88" width="80" height="6" fill="${M}"/><rect x="90" y="128" width="80" height="6" fill="${M}"/><path d="M130 100c-8 10-8 16 0 16s8-6 0-16z" fill="${G}"/><circle cx="220" cy="96" r="28" fill="${G}"/><text x="210" y="106" font-family="Pretendard,sans-serif" font-weight="800" font-size="26" fill="${D}">$</text><circle cx="252" cy="140" r="22" fill="${W}" stroke="${D}" stroke-width="3"/><text x="243" y="148" font-family="Pretendard,sans-serif" font-weight="800" font-size="20" fill="${D}">₩</text><path d="M224 130l12 8" stroke="${D}" stroke-width="3"/>`],
+ caps:['#f4e6d8',`<circle cx="70" cy="170" r="80" fill="#ead2bd"/>${[[120,110],[170,96],[220,116],[146,146],[196,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="26" fill="${i%2?'#c0432b':G}"/><circle cx="${x}" cy="${y}" r="26" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="15" fill="${C}"/>`).join('')}<circle cx="250" cy="50" r="6" fill="${G}"/><circle cx="96" cy="50" r="4" fill="${M}"/>`],
+ pad:['#e4ece4',`<circle cx="260" cy="40" r="70" fill="#d0dfd0"/><rect x="74" y="36" width="172" height="100" rx="10" fill="${D}"/><rect x="84" y="46" width="152" height="80" rx="4" fill="#4f6b4f"/><path d="M84 126l40-40 30 26 26-20 56 34z" fill="#2f4a33"/><circle cx="206" cy="66" r="10" fill="#f6efe4" opacity=".8"/><path d="M118 150c-20 0-30 26-14 32 10 4 18-8 26-8h60c8 0 16 12 26 8 16-6 6-32-14-32z" fill="${M}"/><path d="M128 160v12M122 166h12" stroke="${C}" stroke-width="4"/><circle cx="196" cy="162" r="4" fill="${G}"/><circle cx="206" cy="170" r="4" fill="${G}"/>`],
+ rope:['#f8e9ee',`<circle cx="260" cy="170" r="90" fill="#f0d5de"/><path d="M90 60C90 190 230 190 230 60" stroke="${M}" stroke-width="5" fill="none"/><rect x="80" y="34" width="20" height="40" rx="8" fill="${G}"/><rect x="220" y="34" width="20" height="40" rx="8" fill="${G}"/><path d="M60 170h40M220 170h40" stroke="#d8c3a5" stroke-width="4" stroke-linecap="round"/>`],
+ beans:['#f3e3cf',`<circle cx="60" cy="40" r="80" fill="#ecd3b4"/>${[[120,90,-20],[180,70,15],[220,130,-35],[150,140,30],[90,150,10]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="22" ry="30" fill="${M}"/><path d="M${x} ${y-26}c-8 12 8 40 0 52" stroke="${D}" stroke-width="4" fill="none"/></g>`).join('')}`]
+};
+const art=k=>{const[bg,g]=ART[k]||ART.beans;return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>${g}</svg>`};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href=n=>n.post?'#post-'+n.id:esc(n.url);
+const meta=n=>`<div class="meta"><span class="c">${CATS[n.cat]}</span>${n.date?'<span>· '+n.date+'</span>':''}<span class="tag ${n.post?'ok':''}">${n.post?'블로그판':'원고'}</span></div>`;
+const card=n=>`<a class="card" href="${href(n)}"><div class="img">${art(n.art)}</div>${meta(n)}<h3>${esc(n.title)}</h3>${n.ex?`<p>${esc(n.ex)}</p>`:''}</a>`;
+let cur='all';
+const render=()=>{
+ $('cats').innerHTML=[['all','전체'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');
+ const l=NOTES.filter(n=>cur==='all'||n.cat===cur);
+ const f=l.find(n=>n.post);
+ $('feat').innerHTML=f?`<a class="feat" href="${href(f)}"><div class="img">${art(f.art)}</div><div><span class="badge">대표 글</span><h2>${esc(f.title)}${f.sub?`<span class="sub">${esc(f.sub)}</span>`:''}</h2><p>${esc(f.ex)}</p>${meta(f)}</div></a>`:'';
+ const rest=l.filter(n=>n!==f);
+ $('secName').textContent=cur==='all'?'전체 글':CATS[cur];
+ $('count').textContent=l.length+'편';
+ $('list').innerHTML=rest.map(card).join('');
+};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render()}});
+$('fcats').innerHTML=Object.entries(CATS).map(([k,v])=>`<a href="#home" data-cat="${k}">${v}</a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){cur=a.dataset.cat;render()}});
+render();
+const show=()=>{
+ const h=location.hash.slice(1)||'home';
+ const n=h.startsWith('post-')&&NOTES.find(x=>'post-'+x.id===h&&x.post);
+ const v=n?'post':h==='about'?'about':'home';
+ for(const x of ['home','post','about'])$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('nav a.t').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v));
+ if(n){
+  $('post').replaceChildren($(n.post).content.cloneNode(true));
+  $('post').querySelectorAll('[data-art]').forEach(el=>el.innerHTML=art(el.dataset.art));
+  const rel=NOTES.filter(x=>x.cat===n.cat&&x.id!==n.id).slice(0,3);
+  $('rel').innerHTML=rel.map(x=>`<a href="${href(x)}"><div class="img">${art(x.art)}</div><span class="meta"><span class="c">${CATS[x.cat]}</span></span><b>${esc(x.title)}</b></a>`).join('');
+  $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='복사했어요'}catch{e.target.textContent='복사할 수 없어요'}});
+ }
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
