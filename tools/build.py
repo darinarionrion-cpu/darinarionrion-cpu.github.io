@@ -42,6 +42,22 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "invest", "id": "hynix-forecast", "art": "desk", "date": "2026-12-15",
+     "title": "SK하이닉스·삼성전자 내일 주가 예상판: 밤사이 미국 반도체로 미리 계산",
+     "sub": "SOX·마이크론·환율 계산기 · 채점표 · 야간선물",
+     "ex": "전날 밤 미국 반도체지수와 마이크론, 원달러 환율로 하이닉스·삼성전자 다음 날 값을 계산하고 매일 채점해요. 계산기와 코스피200 야간선물 보는 법도 있어요."},
+    {"sec": "invest", "id": "econ-calendar", "art": "desk", "date": "2026-12-15",
+     "title": "12월 셋째 주부터 한 달, 경제일정과 공모주 청약 일정 한눈에 보기",
+     "sub": "중앙은행 주간 · 마이크론 실적 · 연말 휴장 · 공모주",
+     "ex": "영국·유럽·일본 금리 결정, 마이크론 실적, 미국 PCE·고용·물가, 1월 연준까지 날짜별로, 공모주 청약 일정과 주관사까지 정리했어요."},
+    {"sec": "invest", "id": "rates-10y", "art": "desk", "date": "2026-12-15",
+     "title": "한미 기준금리·미국 국채·원달러 환율 10년 그래프로 보기",
+     "sub": "2016~2026 연말 숫자 · 최근 5년 국채 금리",
+     "ex": "미국 기준금리 0.25%에서 5.50%까지, 한국 기준금리와 금리 차, 미국 10년물, 원달러 환율을 10년 그래프와 표로 봐요."},
+    {"sec": "invest", "id": "oxford-2027", "art": "desk", "date": "2026-12-15",
+     "title": "옥스퍼드 이코노믹스 2027 전망 총정리: AI 거품 아니다, 그런데 꺾이면 반도체가 먼저",
+     "sub": "세계 3.0% · 미국 2.5% · 중국 4.6% · AI 하방 시나리오",
+     "ex": "옥스퍼드 이코노믹스 최근 보고서 6편을 정리했어요. 2027 성장률, AI 전망, AI가 꺾일 때 먼저 맞는 산업, 한국에 주는 뜻까지."},
     {"sec": "invest", "id": "desk-2026-12-15", "art": "desk", "date": "2026-12-15", "raw": "invest-desk-2026-12-15.html",
      "title": "12월 15일 투자 데스크: 코스피 −3.46%, 미국 금리 2년, 2027 섹터 글감 6개",
      "sub": "시장 숫자 5개 · 금리 차트 · 전망 채점 · KDI 10줄",
@@ -85,6 +101,17 @@ LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="3
         '<path d="M11 17.5c3-3.2 7-3.2 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
 
 EXTRA_CSS = """
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);font-weight:600}
+.calc input{font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.vote{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.vote button{font:inherit;font-weight:700;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.vote button:hover{border-color:var(--gold)}
+.chart{margin:16px 0 6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.chart svg{width:100%;height:auto;display:block}
+.chart .lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:6px}
+.chart .lg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media(max-width:640px){.calc{grid-template-columns:1fr}}
 :root{--brand:light-dark(#1d2b4f,#9fb4e6);--gold:#c49a3c;--leaf:light-dark(#2f6b4a,#8fc7a3);
 --soft:light-dark(#f6f4ef,#1b1d24);--line:light-dark(#e8e4da,#2c2f38);--ink:light-dark(#151823,#eef0f5);
 --sub:light-dark(#545a66,#b8bdc9);--faint:light-dark(#8a8f99,#8a8f99);--bg:light-dark(#ffffff,#111318)}
