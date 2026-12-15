@@ -88,7 +88,16 @@ def forecast():
             hist.append(dict(d=k, us=u, prev=prev, pred=prev * math.exp(p), act=S[tgt][k], pp=(math.exp(p) - 1) * 100,
                              ap=(math.exp(y) - 1) * 100, sox=(math.exp(x[1]) - 1) * 100, mu=(math.exp(x[2]) - 1) * 100, fx=(math.exp(x[3]) - 1) * 100))
         l60 = res[-60:]
-        out[tgt] = dict(b=[float(v) for v in b], last=S[tgt][dates[-1]], lastd=dates[-1], hist=hist,
+        nxt = None
+        u_last = us[-1]
+        if u_last in R["MU"] and u_last > hist[-1]["us"] and u_last >= dates[-1]:
+            f = fx[-1]
+            fr = math.log(S["DEXKOUS"][f] / S["DEXKOUS"][fx[-2]])
+            xv = np.array([1, R["SOX"][u_last], R["MU"][u_last], fr])
+            pr = float(xv @ b)
+            nxt = dict(us=u_last, base=S[tgt][dates[-1]], pp=(math.exp(pr) - 1) * 100, pred=S[tgt][dates[-1]] * math.exp(pr),
+                       sox=(math.exp(xv[1]) - 1) * 100, mu=(math.exp(xv[2]) - 1) * 100, fx=(math.exp(fr) - 1) * 100)
+        out[tgt] = dict(b=[float(v) for v in b], last=S[tgt][dates[-1]], lastd=dates[-1], hist=hist, nxt=nxt,
                         hit60=np.mean([np.sign(p) == np.sign(y) for _, _, p, y, _ in l60]) * 100,
                         mae60=np.mean([abs(math.exp(p) - math.exp(y)) for _, _, p, y, _ in l60]) * 100,
                         n=len(res))
@@ -117,6 +126,15 @@ const key='pu-vote-'+%s;const show=()=>{const v=localStorage.getItem(key);$('vot
 document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(key,b.dataset.vote);show()}));show();})();
 </script>""" % (json.dumps(cfg), json.dumps(H["lastd"]))
 
+    if H["nxt"]:
+        hn, sn = H["nxt"], SE["nxt"]
+        nextblock = (f'<h2>다음 장 예상 ({kd(hn["us"])} 밤 미국 장 반영)</h2><div class="cards">'
+                     f'<div class="kc"><b>{hn["pp"]:+.2f}%</b><span>SK하이닉스 예상 {fmt(hn["pred"])}원 (전날 {fmt(hn["base"])}원)</span></div>'
+                     f'<div class="kc"><b>{sn["pp"]:+.2f}%</b><span>삼성전자 예상 {fmt(sn["pred"])}원 (전날 {fmt(sn["base"])}원)</span></div>'
+                     f'<div class="kc"><b>{hn["sox"]:+.2f}%</b><span>SOX 반도체지수</span></div><div class="kc"><b>{hn["mu"]:+.2f}%</b><span>마이크론</span></div></div>'
+                     '<p class="cap">한국 장이 끝나면(오후 4시쯤) 실제 값과 맞춰 아래 채점표에 들어가요.</p>')
+    else:
+        nextblock = '<p class="cap">다음 장 예상은 오늘 밤 미국 장이 끝난 뒤(한국 시간 아침 6시 40분쯤) 자동으로 올라와요.</p>'
     body = top("하이닉스 내일 아침 예상판", "SK하이닉스·삼성전자 내일 주가 예상판: 밤사이 미국 반도체로 미리 계산",
                f"{kd(H['lastd'])} 장 마감 기준 · 미국 반도체(SOX), 마이크론, 원달러 환율로 계산", "desk", 6, H["lastd"]) + f"""
 <div class="sum">
@@ -129,6 +147,7 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',(
 </ul>
 </div>
 
+{nextblock}
 <h2>지난 장 채점</h2>
 <div class="cards">
 <div class="kc"><b>{fmt(h0['act'])}원</b><span>하이닉스 {kd(h0['d'])} 종가 ({h0['ap']:+.2f}%), 예상 {h0['pp']:+.2f}%</span></div>
@@ -136,7 +155,6 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',(
 <div class="kc"><b>{H['hit60']:.0f}%</b><span>하이닉스 방향 적중률, 최근 60거래일</span></div>
 <div class="kc"><b>{SE['hit60']:.0f}%</b><span>삼성전자 방향 적중률, 최근 60거래일</span></div>
 </div>
-<p class="cap">다음 예상은 오늘 밤 미국 장이 끝난 뒤(한국 시간 아침 6시) 숫자로 새로 계산해요. 그 전에는 아래 계산기에 숫자를 넣어 보세요.</p>
 
 <h2>1. 내일 아침 계산기</h2>
 <p>미국 장이 끝나면 네이버 증권이나 인베스팅닷컴에서 SOX와 마이크론 등락률, 원달러 환율 변화를 보고 넣어 보세요. 기본값은 {kd(h0['us'])} 밤 미국 숫자예요.</p>
@@ -187,7 +205,7 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',(
 
 <h2>자주 묻는 질문</h2>
 <details><summary>왜 SOX와 마이크론인가요?</summary><p>하이닉스와 삼성전자는 메모리 반도체 회사라, 미국 반도체 전체(SOX)와 같은 메모리 회사인 마이크론의 움직임을 가장 많이 따라가요.</p></details>
-<details><summary>실시간으로 바뀌나요?</summary><p>아니요. 이 판은 미국 장이 끝난 뒤 하루 한 번 숫자를 새로 넣어요. 실시간 값은 증권사 앱에서 보세요.</p></details>
+<details><summary>실시간으로 바뀌나요?</summary><p>아니요. 평일 아침 6시 40분쯤(미국 장 마감 뒤)과 오후 4시 10분쯤(한국 장 마감 뒤) 하루 두 번 자동으로 새로 계산해요. 실시간 값은 증권사 앱에서 보세요.</p></details>
 <details><summary>코스피 예상은 없나요?</summary><p>코스피는 미국에 상장된 한국 ETF(EWY)와 환율로 계산하는 판을 다음에 붙일 예정이에요.</p></details>
 """ + tail([
         "공개 일봉 시세: 필라델피아 반도체지수, Micron(MU), SK하이닉스(000660), 삼성전자(005930), 원달러 환율 (" + H["lastd"] + " 기준)",

@@ -26,6 +26,9 @@ META = {
 }
 
 
+SHORT = {"korea-outlook-2027", "us-outlook-2027", "ust10y-2027", "us-2027-slowdown", "krw-2027"}
+
+
 def clean(s):
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = s.replace("슈프림 경제", "Plus Ultra").replace("슈프림경제", "Plus Ultra")
@@ -83,6 +86,8 @@ def md(s):
             continue
         if st.startswith("### "):
             flush(); out.append(f"<h3>{inline(st[4:])}</h3>"); i += 1; continue
+        if re.match(r"^#+\s*\**(자료|출처)\s*:", st):
+            flush(); out.append(f'<p class="cap">{inline(st.lstrip("#").strip().strip("*"))}</p>'); i += 1; continue
         if st.startswith("## ") or st.startswith("# "):
             flush(); out.append(f"<h2>{inline(st.lstrip('#').strip())}</h2>"); i += 1; continue
         if st.startswith(">"):
@@ -101,10 +106,17 @@ def main():
     for pid, (date, art, sub) in META.items():
         s = clean((SRC / f"{pid}.md").read_text())
         title, body = md(s)
+        if pid in SHORT:
+            keep, n = [], 0
+            for b in body:
+                if n >= 1500 and b.startswith("<h2>"):
+                    break
+                keep.append(b); n += len(re.sub("<[^>]+>", "", b))
+            body = keep + ['<p class="cap">요약판이에요. 기관별 전망 숫자와 핵심 판단만 추렸어요.</p>']
         title = title.replace(" : ", ": ")
         first = next((re.sub("<[^>]+>", "", b) for b in body if b.startswith("<p>") and len(b) > 60), "")
         ex = first[:140].rstrip() + ("…" if len(first) > 140 else "")
-        mins = max(3, round(len(s) / 900))
+        mins = max(3, round(sum(len(b) for b in body) / 900))
         html_ = (f'<p class="crumb"><a href="/">홈</a> / <a href="/econ/">경제 이슈</a> / {e(sub)}</p>\n<article class="post">\n'
                  f'<h1>{e(title)}<span class="sub">{e(sub)}</span></h1>\n'
                  f'<div class="by"><span><b>Plus Ultra 에디터</b> · 경제 이슈</span><span>읽는 시간 {mins}분</span><span>작성 {date}</span></div>\n'

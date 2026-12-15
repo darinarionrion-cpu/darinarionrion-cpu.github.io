@@ -143,7 +143,8 @@ body{background:var(--bg)}
 .logo{gap:10px}
 .logo b{font-weight:800;letter-spacing:-.02em}
 nav{gap:2px}
-nav a.t{white-space:nowrap}
+nav a.t{white-space:nowrap;flex:none}
+nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
 background:radial-gradient(900px 380px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%),
@@ -209,6 +210,8 @@ def head(path, title, desc, img=None, extra=""):
 def header(cur=""):
     links = "".join(
         f'<a class="t" href="/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}</a>' for k, v in SECTIONS.items())
+    # 여행 바로 뒤에 '여행쿠폰함' 메뉴
+    links = links.replace('>여행</a>', '>여행</a><a class="t cp" href="/travel/coupons/">🎟 여행쿠폰함</a>', 1)
     return f"""<header><div class="wrap"><nav>
 <a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
 <div class="navs">{links}</div>
@@ -218,6 +221,7 @@ def header(cur=""):
 
 def footer():
     cats = "".join(f'<a href="/{k}/">{v[0]}</a>' for k, v in SECTIONS.items())
+    cats = cats.replace('>여행</a>', '>여행</a><a href="/travel/coupons/">여행쿠폰함</a>', 1)
     return f"""<footer><div class="wrap">
 <div class="g">
 <div><h4>{LOGO.replace('class="mark"', 'class="mark"')}{SITE['name']}</h4>{e(SITE['line'])}.<br>리서치와 초안에 AI를 활용했고, 사람이 직접 확인·편집했습니다.</div>
