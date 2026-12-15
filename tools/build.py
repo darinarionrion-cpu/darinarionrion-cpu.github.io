@@ -40,6 +40,7 @@ SECTIONS = {
 
 # 투자 하위 칸. key → (이름, 설명, 글 id 목록 — 경제 이슈 글도 같이 묶어요)
 INVEST_SUBS = {
+    "board": ("오늘의 지표판", "시장 숫자와 경제 지표를 카드 한 장씩.", ["markets"]),
     "kr-stocks": ("국내주식", "하이닉스·삼성전자 예상판과 국내 종목 데스크.", ["hynix-forecast", "desk-2026-12-15"]),
     "us-stocks": ("해외주식", "미국 증시와 거래 제도, 투자자 이야기.", ["us-stocks-23h", "buffett-96", "us-2027-slowdown"]),
     "kr-indicators": ("국내지표", "금리·환율·수출을 10년 숫자로.", ["rates-10y", "export-2026-11", "won-dollar-1320", "krw-2027"]),
@@ -71,6 +72,10 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "invest", "id": "markets", "art": "desk", "date": "2026-12-15", "raw": "markets-board.html", "crumb": "오늘의 지표판", "nofont": True,
+     "title": "오늘의 지표판: 코스피·환율·미국 증시·금리·물가를 한 장에",
+     "sub": "평일 아침·오후 자동 갱신 · 4계절 판 · 돈줄 · 금리 vs 성장",
+     "ex": "코스피·하이닉스·환율부터 미국 증시, 유가·금·국채, 미국 물가·고용까지 카드 한 장씩. 지금 경제가 4계절 중 어디쯤인지도 같이 봐요."},
     {"sec": "invest", "id": "macro-chain", "art": "desk", "date": "2026-12-15",
      "title": "물가·금리·반도체를 한 줄로 잇는 지표 6개, 10년 그래프로 보기",
      "sub": "CPI 전월비 · 끈적한 물가 · 장단기 금리차 · 스프레드 · 신규주문",
@@ -465,10 +470,10 @@ def build():
 
     for x in [i for i in items if i.get("raw")]:
         d = (SRC / x["raw"]).read_text()
-        body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a> / <a href="/{x["sec"]}/">{SECTIONS[x["sec"]][0]}</a> / {e(x["date"])} 투자 데스크</p>'
-                f'{d}<p class="disc" style="max-width:none">이 페이지는 {e(x["date"])} 기준 스냅숏이에요. 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p></main>')
+        body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a> / <a href="/{x["sec"]}/">{SECTIONS[x["sec"]][0]}</a> / {e(x.get("crumb") or x["date"] + " 투자 데스크")}</p>'
+                f'{d}<p class="disc" style="max-width:none">{"" if x.get("nofont") else "이 페이지는 " + e(x["date"]) + " 기준 스냅숏이에요. "}정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p></main>')
         fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap">\n'
-        write(x["url"], head(x["url"], f"{x['title']} · {SITE['name']}", x["ex"], extra=fonts) + header(x["sec"]) + body + footer())
+        write(x["url"], head(x["url"], f"{x['title']} · {SITE['name']}", x["ex"], extra="" if x.get("nofont") else fonts) + header(x["sec"]) + body + footer())
         pages.append((x["url"], x["date"]))
 
     for x in [i for i in items if i.get("own") and not i.get("raw")]:
