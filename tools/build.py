@@ -296,6 +296,10 @@ footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
 """
 
 
+import hashlib
+CSSV = hashlib.md5(EXTRA_CSS.encode()).hexdigest()[:8]
+
+
 def head(path, title, desc, img=None, extra=""):
     url = SITE["url"] + path
     og = f'<meta property="og:image" content="{SITE["url"]}{img}">\n<meta name="twitter:card" content="summary_large_image">\n' if img else ""
@@ -313,7 +317,7 @@ def head(path, title, desc, img=None, extra=""):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 {extra}</head>
 <body>
 """
