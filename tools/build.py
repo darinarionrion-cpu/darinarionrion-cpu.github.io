@@ -337,10 +337,48 @@ def build():
         items.append({"sec": "notes", "url": f"/notes/{n['id']}/", "title": n["title"], "sub": n.get("sub", ""),
                       "ex": n.get("ex", ""), "art": n["art"], "date": n.get("date", ""), "cat": CATS[n["cat"]], "note": n})
 
+    PAL = [("#1d2b4f", "#c49a3c", "#ffffff"), ("#e8f3ef", "#0f766e", "#12312b"), ("#fbf1e4", "#b45309", "#3b2410"),
+           ("#eef1fb", "#2f62d6", "#18223f"), ("#fdecec", "#d23c3c", "#3a1414"), ("#f3effa", "#6d4bd1", "#241a3d")]
+
+    def keynum(x):
+        if x.get("own") and not x.get("raw"):
+            f = SRC / "posts" / f"{x['id']}.html"
+            if f.exists():
+                m = re.search(r'<div class="kc"><b>(.*?)</b>', f.read_text())
+                if m:
+                    return re.sub("<[^>]+>", "", m.group(1))
+        m = re.search(r"[-+]?[0-9][0-9,.]*\s?(?:%p|%|원|억 달러|조 원|조|만 원|억|개|편|년|세|배|잔|알|분기|일)?", x["title"])
+        return m.group(0).strip() if m else ""
+
+    def typo(x):
+        h = sum(map(ord, x.get("id", x["title"]))) % len(PAL)
+        bg, ac, ink = PAL[h]
+        num = keynum(x)[:12]
+        lab = (x.get("sub") or x.get("cat") or "").split("·")[0].strip()[:18]
+        words, lines, cur = x["title"].replace(":", " ").split(), [], ""
+        for w in words:
+            if len(cur) + len(w) > 15:
+                lines.append(cur); cur = w
+            else:
+                cur = (cur + " " + w).strip()
+            if len(lines) == 2:
+                break
+        if len(lines) < 2 and cur:
+            lines.append(cur)
+        fs = 64 if len(num) <= 6 else 50 if len(num) <= 9 else 40
+        t = "".join(f'<text x="28" y="{168 + i * 26}" font-size="19" font-weight="700" fill="{ink}" opacity=".85">{e(l)}</text>' for i, l in enumerate(lines[:2]))
+        return (f'<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{e(x["title"])}">'
+                f'<rect width="400" height="250" fill="{bg}"/><circle cx="350" cy="40" r="90" fill="{ac}" opacity=".12"/>'
+                f'<rect x="28" y="28" width="{min(300, 16 + len(lab) * 14)}" height="28" rx="14" fill="{ac}" opacity=".16"/>'
+                f'<text x="42" y="47" font-size="14" font-weight="700" fill="{ac}">{e(lab)}</text>'
+                f'<text x="26" y="{128 if num else 0}" font-size="{fs}" font-weight="800" fill="{ac}" letter-spacing="-2">{e(num)}</text>{t}</svg>')
+
     def thumb(x):
         if x.get("img"):
             return f'<img src="{x["img"]}" alt="" loading="lazy">'
-        return art(x["art"])
+        if x.get("note"):
+            return art(x["art"])
+        return typo(x)
 
     def meta(x):
         return f'<div class="meta"><span class="c">{e(x["cat"])}</span>{"<span>· " + x["date"] + "</span>" if x.get("date") else ""}</div>'

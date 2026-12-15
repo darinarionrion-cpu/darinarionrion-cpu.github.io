@@ -18,6 +18,10 @@ META = {
     "ust10y-2027": ("2026-12-08", "desk", "2027 전망 · 미국 국채금리"),
     "us-2027-slowdown": ("2026-11-24", "desk", "2027 전망 · 미국 경제와 증시"),
     "krw-2027": ("2026-11-14", "desk", "2027 전망 · 원달러 환율"),
+    "election": ("2026-11-07", "desk", "크레마노트 긴 글 · AI와 선거"),
+    "latte": ("2026-11-02", "beans", "크레마노트 긴 글 · AI와 취향"),
+    "ai-money": ("2026-11-01", "desk", "크레마노트 긴 글 · AI는 돈을 벌까"),
+    "big-hands": ("2026-11-23", "desk", "크레마노트 긴 글 · 반도체 급락"),
     "export-2026-11": ("2026-12-15", "desk", "수출 · 반도체"),
     "won-dollar-1320": ("2026-12-15", "desk", "환율"),
     "us-stocks-23h": ("2026-12-15", "desk", "미국 주식"),
@@ -27,6 +31,39 @@ META = {
 
 
 SHORT = {"korea-outlook-2027", "us-outlook-2027", "ust10y-2027", "us-2027-slowdown", "krw-2027"}
+
+
+DROP = re.compile(r"대리나|누가 했나|각주|다른 안|뺀 그림|사실 대조|레퍼|점검")
+
+
+def strip_draft(s):
+    """작업 원고(긴 글)에서 작업용 메모·각주·내부 칸을 걷어내요."""
+    lines = s.split("\n")
+    start = next((i for i, l in enumerate(lines) if l.startswith("# ")), 0)
+    out, skip, inmeta = [], None, False
+    for l in lines[start:]:
+        m = re.match(r"(#+) ", l)
+        if m:
+            lv = len(m.group(1))
+            if skip is not None and lv <= skip:
+                skip = None
+            if skip is None and lv > 1 and DROP.search(l):
+                skip = lv
+                continue
+        if skip is not None:
+            continue
+        if l.startswith("> **") or (inmeta and l.startswith(">")):
+            inmeta = True
+            continue
+        inmeta = False
+        if re.match(r"\s*—\s*(ED|MA|NV|DS|AC)-\d", l) or l.strip() == "---" or re.match(r"\s*\[\^\d+\]:", l) or re.match(r"\s*\[?그림\s*\d+", l):
+            continue
+        out.append(re.sub(r"\[\^\d+\]", "", l))
+    t = "\n".join(out)
+    return t.replace("# [크레마노트] ", "# ", 1)
+
+
+LONG = {"election", "latte", "ai-money", "big-hands"}
 
 
 def clean(s):
@@ -105,6 +142,8 @@ def main():
     idx = []
     for pid, (date, art, sub) in META.items():
         s = clean((SRC / f"{pid}.md").read_text())
+        if pid in LONG:
+            s = strip_draft(s)
         title, body = md(s)
         if pid in SHORT:
             keep, n = [], 0
