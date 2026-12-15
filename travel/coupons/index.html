@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행쿠폰함: 여기어때·클룩·Trip.com 할인코드, 직접 써 본 곳만 · Plus Ultra</title>
+<meta name="description" content="여기어때 매월 1일 쿠폰팩, 클룩·Trip.com·마이리얼트립에서 직접 묵고 타 본 곳만 골라 할인코드와 후기를 한 장에 모았어요.">
+<link rel="canonical" href="https://darinarionrion-cpu.github.io/travel/coupons/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:image" content="https://darinarionrion-cpu.github.io/travel/kumamoto/img/takachiho.jpg">
+<meta name="claude:search" content="숙소, 항공권, 렌터카, 레저 예약에 쓰는 할인코드와 쿠폰을 모아 보여주는 여행 쿠폰 사이트입니다. 카테고리와 검색으로 쿠폰을 찾고, 코드 보기를 눌러 복사한 뒤 예약 결제 단계에 입력합니다. 절취선이 있는 티켓 모양 카드와 주황색 배너로 꾸몄고, 사용법과 자주 묻는 질문이 이어집니다. 쿠폰 모음, 프로모션 코드, 할인코드 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel shopping: cheerful, quick to scan, trustworthy
+   IDEA a paper discount ticket with a tear-off stub — every coupon is a ticket you rip off
+   PICTURE a big illustrated ticket stack in the hero; the coupon list itself is ticket cards
+   COLOUR tangerine #ff6a1f field, ink #1b1411, sea teal #0b8a83 support, sunny #ffd23f accent
+   TYPE Black Han Sans display + Noto Sans KR text
+   LAYOUT hero band: title+search left, ticket art right; then filters + ticket list; phone stacks title, ticket, list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16100d);--ink:light-dark(#1b1411,#f6ede7);--mute:light-dark(#6d5f57,#b9aaa0);
+--or:#ff6a1f;--or2:light-dark(#ffe6d6,#3a2014);--sea:light-dark(#0b8a83,#3cc7bd);--sun:#ffd23f;
+--card:light-dark(#fff,#221813);--line:light-dark(#ecdcd1,#3d2c23);--paper:light-dark(#fff8f2,#1d1510)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+h1,h2,.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--or);color:#1b1411;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;font-weight:700}
+nav ul a{text-decoration:none;padding:8px 2px;display:inline-block}
+nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+/* hero */
+.hero{background:var(--or);color:#1b1411;padding-top:clamp(16px,3vw,40px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,56px);margin:0 0 14px}
+.hero p{font-size:17px;max-width:34em;margin:0 0 22px;font-weight:500}
+.srch{display:flex;background:#fff;border-radius:14px;border:3px solid #1b1411;overflow:hidden;max-width:520px}
+.srch input{flex:1;border:0;font:16px "Noto Sans KR",sans-serif;padding:14px 16px;color:#1b1411;background:#fff}
+.srch input:focus{outline:none}
+.srch button{border:0;background:#1b1411;color:#fff;padding:0 22px;font-weight:700;min-height:48px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0 clamp(28px,4vw,56px)}
+.stats b{display:block;font-family:"Black Han Sans",sans-serif;font-size:32px;line-height:1;font-weight:400}
+.stats span{font-size:14px;font-weight:500}
+.art{align-self:stretch;min-height:300px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-weight:500;opacity:.7;margin-left:4px}
+.bar select{margin-left:auto;font:16px "Noto Sans KR",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:-8px 0 18px}
+/* tickets */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:var(--card);border:2px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.tk .main{padding:18px 20px 16px}
+.tk .stub{border-left:2px dashed var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px;text-align:center;gap:8px}
+.tk::before,.tk::after{content:"";position:absolute;right:139px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tk::before{top:-13px}.tk::after{bottom:-13px}
+.off{font-family:"Black Han Sans",sans-serif;font-size:clamp(30px,4vw,38px);line-height:1;color:var(--or)}
+.off small{font-size:15px;display:block;color:var(--mute);font-family:"Noto Sans KR",sans-serif;font-weight:700;margin-top:4px}
+.store{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.dot{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+.tk h3{font-size:18px;margin:0 0 6px;line-height:1.35}
+.cond{font-size:14px;color:var(--mute);margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--or2);white-space:nowrap}
+.tag.hot{background:var(--sun);color:#1b1411}
+.tag.sea{background:color-mix(in srgb,var(--sea) 18%,transparent);color:var(--sea)}
+.reveal{border:0;background:var(--or);color:#1b1411;font-weight:900;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.reveal:hover{filter:brightness(1.06)}
+.code{font:700 15px ui-monospace,Menlo,monospace;border:2px dashed var(--or);border-radius:8px;padding:8px 6px;width:100%;overflow-wrap:anywhere;background:var(--card)}
+.copy{border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px;min-height:44px;width:100%;font-weight:700}
+.stub a{font-size:13px;color:var(--sea);font-weight:700}
+.fb{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.fb button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:4px 10px;min-height:32px;font-size:13px}
+.fb button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--mute)}
+/* how */
+.how{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px}
+.step svg{width:100%;height:110px;display:block;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.tips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.tips ul{margin:0;padding-left:20px}
+.tips li{margin-bottom:8px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:32px}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--or)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mute)}
+/* data editor */
+.ed textarea{width:100%;min-height:180px;font:14px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--card);color:var(--ink)}
+.ed .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ed button{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
+.ed .msg{font-size:14px;color:var(--sea);align-self:center}
+/* footer */
+footer{background:#1b1411;color:#f6ede7}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h4{margin:0 0 8px;font-size:15px}
+footer p,footer li{font-size:14px;color:#cdbfb5;margin:0 0 6px}
+footer ul{list-style:none;padding:0;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}.float{animation:none!important}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.float{animation:bob 5s ease-in-out infinite;transform-origin:center}
+@media(max-width:900px){.faq .wrap,.tips{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{min-height:240px;order:2}.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}.step svg{height:90px;margin:0}.bar select{margin-left:0}}
+@media(max-width:600px){nav{position:static}nav ul{margin-left:0;width:100%;gap:2px 14px;font-size:15px}.tk{grid-template-columns:minmax(0,1fr) 118px}.tk::before,.tk::after{right:107px}.tk .main{padding:16px 14px 14px}footer .wrap{grid-template-columns:minmax(0,1fr)}.stats{gap:20px}}
+.letter .issue{font-size:14px;font-weight:700;color:var(--or);margin:0 0 6px}
+.deal{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.deal h3{margin:0 0 8px;font-size:20px}.deal ul{margin:8px 0 10px;padding-left:20px}.deal li{margin-bottom:4px}
+.deal .due{display:inline-block;background:var(--sun);color:#1b1411;font-weight:900;border-radius:6px;padding:2px 8px;font-size:13px}
+.deal .go{display:inline-block;margin-top:6px;font-weight:900;color:var(--sea)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.nt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;display:block}
+.nt small{color:var(--or);font-weight:700}.nt h3{margin:6px 0;font-size:18px;line-height:1.35}.nt p{margin:0;color:var(--mute);font-size:14px}
+.book{margin-top:18px;border:2px dashed var(--or);border-radius:16px;padding:16px 18px;background:var(--paper)}
+.book p{margin:0 0 8px;font-size:13px;color:var(--mute)}.book a{font-weight:900;margin-right:16px;color:var(--sea)}
+.ftc{font-size:13px;color:var(--mute);margin:0 0 4px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.jump a{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;background:var(--card)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mo{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.mo h3{margin:0 0 10px;font-size:19px}.mo ul{margin:0;padding-left:18px}.mo li{margin-bottom:8px;font-size:15px}
+.mo .ftc{margin-top:10px}
+.kuma{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.kuma figure{margin:0}.kuma img{display:block;width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+.kuma figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.kd{display:grid;gap:10px}
+.kd div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.kd b{color:var(--or)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.fact{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.fact .big{font-family:"Black Han Sans",sans-serif;font-size:30px;line-height:1.1;color:var(--or)}
+.fact h3{margin:6px 0 4px;font-size:17px}.fact p{margin:0;font-size:14px;color:var(--mute)}
+.kh{font-size:21px;margin:30px 0 10px}
+.sum{margin:0 0 16px;padding-left:20px;font-weight:500}.sum li{margin-bottom:4px}
+.check{list-style:none;padding:0;margin:0}.check li{padding:6px 0 6px 30px;position:relative}.check li::before{content:"☐";position:absolute;left:4px;color:var(--or);font-weight:900}
+.kd.price div{grid-template-columns:9em minmax(0,1fr)}
+@media(max-width:600px){.kd.price div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.months,.kuma{grid-template-columns:minmax(0,1fr)}}
+/* shop: 롱블랙식 교과서 칸 */
+.lb{font-family:Pretendard,"Noto Sans KR",sans-serif;background:light-dark(#fff,#111);color:light-dark(#191919,#eee);padding:0 0 clamp(40px,5vw,72px)}
+.lb-strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1f2230;color:#fff;font-weight:700;font-size:15px;padding:12px max(5vw,16px)}
+.lb-strip span:last-child{font-weight:500;opacity:.8}
+.lb-wrap{max-width:1200px;margin:0 auto;padding:clamp(24px,3vw,40px) max(5vw,16px) 0}
+.lb-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#141414;color:#fff;min-height:380px}
+.lb-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.lb-mosaic div{padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.lb-mosaic small,.lb-cover small{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.8}
+.lb-mosaic b{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(20px,2.4vw,30px);line-height:1.2;letter-spacing:-.02em}
+.lb-panel{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:10px}
+.lb-kicker{margin:0;color:#ff6a1f;font-weight:800;letter-spacing:.14em;font-size:14px}
+.lb-sub{margin:0;font-size:14px;opacity:.7}
+.lb-clock{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid #444;padding-bottom:16px;margin-bottom:6px}
+.lb-clock div{display:flex;flex-direction:column}
+.lb-clock b{font-size:clamp(34px,4vw,52px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.lb-clock span{font-size:12px;opacity:.65;margin-top:6px}
+.lb-clock i{font-style:normal;font-size:36px;font-weight:200;opacity:.6;padding-bottom:22px}
+.lb-panel h2{font-family:Pretendard,"Noto Sans KR",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.35;margin:6px 0 0;letter-spacing:-.01em}
+.lb-panel p:last-child{margin:0;font-size:16px;line-height:1.65;opacity:.85}
+.lb-row{margin-top:clamp(40px,5vw,64px)}
+.lb-row h2{font-family:Pretendard,"Noto Sans KR",sans-serif;font-weight:700;font-size:26px;line-height:34px;letter-spacing:-.01em;margin:0 0 20px}
+.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.lb-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}
+.lb-cover{width:180px;height:135px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.lb-cover b{font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.lb-cover i{font-style:normal;font-size:11px;font-weight:700;opacity:.7}
+.lb-txt h3{font-size:20px;line-height:28px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.lb-txt>p{margin:0 0 8px;font-size:17px;line-height:26px;color:light-dark(#333,#ccc)}
+.lb-meta{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.lb-meta b{font-size:15px}.lb-meta span:last-child{color:light-dark(#777,#999)}
+.lb-bean{width:12px;height:16px;border-radius:50%;background:#e8532c;transform:rotate(30deg);position:relative}
+.lb-bean::after{content:"";position:absolute;left:5px;top:2px;width:2px;height:12px;border-radius:2px;background:light-dark(#fff,#111)}
+.lb details{margin-top:8px;font-size:14px;color:light-dark(#555,#bbb);border:0;padding:0}
+.lb{word-break:keep-all}
+.lb summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:inline-flex;gap:6px}
+.lb summary::after{content:"+";color:#e8532c;font-size:16px;line-height:1}
+.lb details[open] summary::after{content:"−"}
+.lb details p{margin:6px 0 0;color:inherit}.lb details a{color:inherit;text-underline-offset:3px}
+.lb-toc ol{list-style:none;counter-reset:t;margin:0;padding:0;border-top:2px solid light-dark(#191919,#eee)}
+.lb-toc li{counter-increment:t;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.8fr);gap:12px;padding:14px 0;border-bottom:1px solid light-dark(#e7e7e7,#333);align-items:baseline}
+.lb-toc li::before{content:counter(t,decimal-leading-zero);font-weight:300;font-size:22px;color:#e8532c}
+.lb-toc li b{font-size:17px}.lb-toc li span{font-size:14px;color:light-dark(#777,#999)}
+.lb-cta{display:block;margin-top:28px;background:#191919;color:#fff;text-align:center;font-weight:700;padding:16px;min-height:52px}
+.lb-fine{font-size:13px;color:light-dark(#777,#999);margin:12px 0 0}
+@media(max-width:900px){.lb-hero{grid-template-columns:minmax(0,1fr)}.lb-mosaic{min-height:260px}.lb-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.lb-card{grid-template-columns:120px minmax(0,1fr);gap:14px}.lb-cover{width:120px;height:90px;padding:8px 10px}.lb-cover b{font-size:14px}.lb-txt h3{font-size:17px;line-height:24px}.lb-txt>p{font-size:15px;line-height:22px}.lb-toc li{grid-template-columns:40px minmax(0,1fr)}.lb-toc li span{grid-column:2}}
+/* 사이트 전체 롱블랙식 (12/13) */
+body{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,.disp,.off,.fact .big,.stats b{font-family:Pretendard,"Noto Sans KR",sans-serif!important;font-weight:700!important;letter-spacing:-.02em}
+h2{font-size:26px;line-height:34px}
+nav{background:#1f2230;color:#fff;padding:14px max(5vw,16px)}
+nav ul a{color:#fff;font-weight:600;font-size:15px}
+.logo{font-family:"Noto Serif KR",serif;font-weight:900;font-size:22px;color:#fff;letter-spacing:-.02em}
+.logo svg path:first-child{fill:#ff6a1f}
+.hero{background:#141414;color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.25;color:#fff}
+.hero p{color:#cfcfcf;font-weight:400}
+.srch{border:0;border-radius:0}.srch button{background:#ff6a1f;color:#141414}
+.stats span{color:#aaa}.stats b{color:#fff}
+.art{background:#ff6a1f;min-height:320px}
+.band:not(.hero){background:#fff}
+.how,.faq,#kumamoto,#remind,.ed,#letter{background:#fff!important}
+#remind,#kumamoto{border-top:1px solid #e7e7e7}
+.tk,.deal,.mo,.nt,.step,.fact,.kd div,.book,.empty,.chip,.jump a,.bar select,.reveal,.code,.copy,.kuma img{border-radius:0!important}
+.tk,.deal,.mo,.nt,.step,.fact,.kd div{border:1px solid #e7e7e7;background:#fff;box-shadow:none}
+.tk::before,.tk::after{display:none}
+.tk .stub{border-left:1px dashed #d9d9d9;background:#fafafa}
+.off{color:#141414}.off small{color:#888}
+.reveal{background:#141414;color:#fff;font-weight:700}
+.chip{border:1px solid #e7e7e7}.chip[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.tag{border-radius:0;background:#f3f3f3}.tag.hot{background:#ff6a1f;color:#141414}
+.deal .due{border-radius:0;background:#141414;color:#fff;font-weight:700}
+.deal .go,.book a,.stub a{color:#e8532c}
+.letter .issue,.nt small,.kd b,.fact .big{color:#e8532c}
+.book{border:1px solid #e7e7e7;background:#fafafa}
+.jump a{border:1px solid #e7e7e7}
+summary::after{color:#e8532c}
+details{border-bottom:1px solid #e7e7e7}
+footer{background:#141414}
+.lb-strip{background:#ff6a1f;color:#141414}
+</style>
+</head>
+<body><div style="background:#1d2b4f;color:#fff;font:600 14px/1.2 Pretendard,system-ui,sans-serif;padding:10px 16px"><a href="/" style="color:#fff;text-decoration:none">← Plus Ultra</a> · <a href="/travel/" style="color:#c49a3c;text-decoration:none">여행</a></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="여행쿠폰함 홈"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 8h24v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z" fill="#1b1411"/><path d="M18 9v12" stroke="#ff6a1f" stroke-width="2" stroke-dasharray="2 2"/><circle cx="10" cy="15" r="3" fill="#ffd23f"/></svg>여행쿠폰함</a>
+    <ul>
+      <li><a href="#letter">레터</a></li>
+      <li><a href="#coupons">할인코드</a></li>
+      <li><a href="#notes">여행 노트</a></li>
+      <li><a href="#kumamoto">구마모토</a></li>
+      <li><a href="#remind">리마인더</a></li>
+      <li><a href="#shop">교과서</a></li>
+      <li><a href="#how">사용법</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>쿠폰 받고,<br>직접 써 본 곳에만 쓰기</h1>
+      <p>예약 전에 한 번만 들러 주세요. 여기어때·클룩·Trip.com·마이리얼트립에서 직접 묵고 타 본 것만 골라, 챙길 날짜와 같이 한 장에 모았어요.</p>
+      <form class="srch" id="sf" role="search">
+        <input id="q" type="search" placeholder="예: 가평, 교토, 쿠폰팩" aria-label="쿠폰 검색">
+        <button type="submit">검색</button>
+      </form>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff2e8"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11a39a"/><stop offset="1" stop-color="#0b7a74"/></linearGradient>
+          <path id="tkt" d="M0 0h300v52a18 18 0 0 0 0 36v52H0V88a18 18 0 0 0 0-36z"/>
+        </defs>
+        <ellipse cx="270" cy="350" rx="230" ry="12" fill="#1b1411" opacity=".18"/>
+        <!-- suitcase -->
+        <g transform="translate(330 150)">
+          <rect x="40" y="-28" width="70" height="34" rx="14" fill="none" stroke="#1b1411" stroke-width="10"/>
+          <rect x="0" y="0" width="150" height="196" rx="22" fill="url(#g2)"/>
+          <rect x="0" y="0" width="34" height="196" rx="16" fill="#0a6b66"/>
+          <rect x="30" y="0" width="12" height="196" fill="#ffd23f"/><rect x="108" y="0" width="12" height="196" fill="#ffd23f"/>
+          <rect x="8" y="6" width="134" height="6" rx="3" fill="#fff" opacity=".35"/>
+          <circle cx="30" cy="204" r="9" fill="#1b1411"/><circle cx="120" cy="204" r="9" fill="#1b1411"/>
+        </g>
+        <!-- back ticket -->
+        <g transform="translate(70 70) rotate(-9)">
+          <use href="#tkt" fill="#ffd23f" stroke="#1b1411" stroke-width="4"/>
+          <path d="M210 8v124" stroke="#1b1411" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="24" y="58" font-family="Black Han Sans" font-size="30" fill="#1b1411">여기어때</text>
+          <text x="24" y="104" font-family="Black Han Sans" font-size="40" fill="#1b1411">매월 1일</text>
+        </g>
+        <!-- front ticket -->
+        <g class="float">
+          <g transform="translate(40 150) rotate(4)">
+            <rect x="6" y="10" width="300" height="140" rx="6" fill="#1b1411" opacity=".25"/>
+            <use href="#tkt" fill="url(#g1)" stroke="#1b1411" stroke-width="4"/>
+            <rect x="0" y="0" width="300" height="30" fill="#1b1411" clip-path="inset(0 round 2px)"/>
+            <text x="18" y="21" font-family="Noto Sans KR" font-weight="900" font-size="14" fill="#fff">숙소 할인쿠폰</text>
+            <path d="M210 34v102" stroke="#ff6a1f" stroke-width="3" stroke-dasharray="6 6"/>
+            <text x="20" y="98" font-family="Black Han Sans" font-size="54" fill="#ff6a1f">쿠폰팩</text>
+            <text x="22" y="128" font-family="Noto Sans KR" font-weight="700" font-size="14" fill="#6d5f57">국내·해외 숙소</text>
+            <g transform="translate(228 48)">
+              <rect width="56" height="56" rx="6" fill="#ffe6d6"/>
+              <path d="M10 40l18-22 18 22z" fill="#ff6a1f"/><circle cx="40" cy="16" r="6" fill="#ffd23f"/>
+            </g>
+            <text x="256" y="128" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="13" fill="#1b1411">12월</text>
+          </g>
+        </g>
+        <!-- sparkles -->
+        <g fill="#fff"><path d="M60 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M470 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="coupons">
+  <div class="wrap">
+    <h2>지금 쓸 수 있는 할인코드</h2>
+    <div class="bar" id="bar" role="group" aria-label="카테고리"></div>
+    <p class="note" id="note">여기어때 마케팅 파트너 활동, 세시간전(클룩·Trip.com·마이리얼트립 상품) 제휴 활동의 일환으로, 링크를 통해 구매 시 일정액의 수수료를 받을 수 있습니다. 쿠폰과 값은 각 예약 화면이 기준이에요.</p>
+    <div class="list" id="list" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band letter" id="letter">
+  <div class="wrap">
+    <div class="jump"><a href="#letter">여기어때</a><a href="#letter-3h">세시간전 (클룩·Trip.com)</a><a href="#letter-mrt">마이리얼트립</a></div>
+    <p class="issue">여기어때 레터 #1 · 2026년 12월</p>
+    <h2>12월 쿠폰팩, 직접 묵은 숙소 2곳에 바로 쓰기</h2>
+    <div class="deal">
+      <span class="due">매월 1일 새로 나옴</span>
+      <h3>여기어때 파트너 통합 쿠폰팩</h3>
+      <ul>
+        <li>대상: 국내 모든 숙소와 해외 호텔</li>
+        <li>쿠폰별 금액·조건·적용 숙소는 달마다 바뀌어요. 받기 전에 여기어때 화면에서 확인하세요.</li>
+        <li>순서: 쿠폰팩 먼저 받기 → 숙소 고르기 → 결제 화면에서 쿠폰 고르기</li>
+      </ul>
+      <a class="go" href="https://yeogi.onelink.me/SECZ/tsultx3h" target="_blank" rel="noopener sponsored">쿠폰팩 바로가기 →</a>
+    </div>
+    <div class="deal">
+      <span class="due">국내 · 직접 묵음</span>
+      <h3>가평 풀빌라 채운간</h3>
+      <ul><li>남이섬·자라섬·춘천을 묶은 1박 2일 코스 숙소</li><li>코스와 사진은 아래 여행 노트에 있어요.</li></ul>
+      <a class="go" href="https://yeogi.onelink.me/SECZ/al77vbey" target="_blank" rel="noopener sponsored">채운간 바로가기 →</a>
+    </div>
+    <div class="deal">
+      <span class="due">교토 · 직접 묵음</span>
+      <h3>포포인츠 플렉스 바이 쉐라톤 교토 오이케</h3>
+      <ul><li>해외 호텔에도 쿠폰팩이 붙는지 결제 화면에서 꼭 확인하세요.</li></ul>
+      <a class="go" href="https://yeogi.onelink.me/SECZ/jkkrkb31" target="_blank" rel="noopener sponsored">포포인츠 바로가기 →</a>
+    </div>
+    <p class="ftc">여기어때 마케팅 파트너 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+
+    <p class="issue" id="letter-3h" style="margin-top:36px">세시간전 레터 #1 · 2026년 12월 · 클룩 · Trip.com</p>
+    <h2>직접 타 본 교통권 4개, 직접 묵은 유럽 호텔 3곳</h2>
+    <div class="deal">
+      <span class="due">12월 할인 코드 [확인 필요]</span>
+      <h3>클룩·Trip.com 이번 달 행사</h3>
+      <ul><li>12월 프로모션 코드와 할인 금액은 세시간전 스튜디오에 로그인해야 보여서 아직 못 봤어요. 확인되면 이 칸에 날짜와 같이 적어요.</li></ul>
+    </div>
+    <div class="deal">
+      <span class="due">교토 · 직접 사용</span>
+      <h3>교토 교통권 3종 (클룩)</h3>
+      <ul>
+        <li>교토 시내 지하철 &amp; 버스 1일권: ehyeon 교토 맛집·빵집 글 여러 편을 이 패스로 다닌 동선이에요.</li>
+        <li>JR 하루카 간사이공항 특급열차: 공항에서 교토역까지.</li>
+        <li>에이잔 전철 1일 패스 '에에킷푸' &amp; 구라마 온천 세트: 데마치야나기역에서 기후네·구라마까지.</li>
+      </ul>
+      <a class="go" href="https://3ha.in/r/811860" target="_blank" rel="noopener sponsored">1일권 →</a>
+      <a class="go" href="https://3ha.in/r/811861" target="_blank" rel="noopener sponsored" style="margin-left:14px">하루카 →</a>
+      <a class="go" href="https://3ha.in/r/811859" target="_blank" rel="noopener sponsored" style="margin-left:14px">에에킷푸 →</a>
+    </div>
+    <div class="deal">
+      <span class="due">대만 · 직접 탐 (2026년 7월)</span>
+      <h3>소류구 ↔ 핑둥(둥강) 왕복 페리 (클룩)</h3>
+      <ul><li>소류구 1박·2박 코스 글에 탄 배 그대로예요.</li></ul>
+      <a class="go" href="https://3ha.in/r/694132" target="_blank" rel="noopener sponsored">페리 바로가기 →</a>
+    </div>
+    <div class="deal">
+      <span class="due">스페인·포르투갈 · 직접 묵음 (2023년 4~5월)</span>
+      <h3>18일 동선에서 묵은 호텔 3곳 (Trip.com)</h3>
+      <ul>
+        <li>바르셀로나 Via Sants Hotel, Tapestry Collection by Hilton</li>
+        <li>그라나다 Hotel Dauro Premier</li>
+        <li>포르투 Renaissance Porto Lapa Hotel</li>
+      </ul>
+      <a class="go" href="https://3ha.in/r/827203" target="_blank" rel="noopener sponsored">바르셀로나 →</a>
+      <a class="go" href="https://3ha.in/r/827204" target="_blank" rel="noopener sponsored" style="margin-left:14px">그라나다 →</a>
+      <a class="go" href="https://3ha.in/r/827209" target="_blank" rel="noopener sponsored" style="margin-left:14px">포르투 →</a>
+    </div>
+    <p class="ftc">이 칸의 링크는 세시간전 제휴 활동의 일환으로, 링크를 통해 클룩·Trip.com에서 구매하면 일정액의 수수료를 받을 수 있습니다.</p>
+
+    <p class="issue" id="letter-mrt" style="margin-top:36px">마이리얼트립 레터 #1 · 2026년 12월</p>
+    <h2>같은 코스로 다녀온 한국어 당일투어 1개</h2>
+    <div class="deal">
+      <span class="due">스페인 · 같은 코스로 다녀옴</span>
+      <h3>[몬세라트 &amp; 시체스] 산과 바다 당일투어, 시내 중심 출발</h3>
+      <ul><li>산 미겔 십자가까지 걸어간 하루 코스 글과 같은 길이에요.</li><li>12월 출발 일정과 값은 예약 화면에서 [확인 필요].</li></ul>
+      <a class="go" href="https://3ha.in/r/827158" target="_blank" rel="noopener sponsored">투어 바로가기 →</a>
+    </div>
+    <p class="ftc">이 칸의 링크는 세시간전을 거친 마이리얼트립 제휴 링크로, 구매 시 일정액의 수수료를 받을 수 있습니다. 마이리얼트립 파트너센터에서 직접 만든 링크는 아직 없어요.</p>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>떠나기 전 읽는 여행 노트</h2>
+    <div class="notes">
+      <a class="nt" href="https://blog.naver.com/ehyeon/224472154125" target="_blank" rel="noopener"><small>가평 · 1박 2일</small><h3>가평 풀빌라 채운간 후기, 남이섬·자라섬·춘천 코스</h3><p>숙소 후기와 주변 코스, 여기어때 쿠폰 쓰는 법까지</p></a>
+      <a class="nt" href="https://blog.naver.com/ehyeon/224467449541" target="_blank" rel="noopener"><small>교토 · 니조성</small><h3>교토 호텔 THE MITSUI KYOTO 가든바, 니조성 옆 정원 산책</h3><p>니조성 근처 정원 산책 코스</p></a>
+      <a class="nt" href="https://blog.naver.com/ehyeon/224463305812" target="_blank" rel="noopener"><small>교토 · 기후네</small><h3>에이잔 전철 타고 기후네신사 가는 길, 데마치야나기역부터 요금 시간 정리</h3><p>에에킷푸 1일 패스로 간 길</p></a>
+      <a class="nt" href="https://blog.naver.com/ehyeon/224453538198" target="_blank" rel="noopener"><small>스페인·포르투갈 · 18일</small><h3>스페인 포르투갈 여행 코스, 카나리아 섬까지 끼운 18일 동선 총정리</h3><p>묵은 호텔 3곳이 이 동선에 있어요</p></a>
+      <a class="nt" href="https://blog.naver.com/ehyeon/224453540602" target="_blank" rel="noopener"><small>스페인 · 당일치기</small><h3>몬세라트 시체스 당일치기, 산 미겔 십자가까지 걸어간 하루 코스</h3><p>마이리얼트립 당일투어와 같은 코스</p></a>
+    </div>
+    <div class="book">
+      <p>여기어때 마케팅 파트너 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+      <a href="https://yeogi.onelink.me/SECZ/tsultx3h" target="_blank" rel="noopener sponsored">쿠폰팩 받기 ↗</a><a href="https://yeogi.onelink.me/SECZ/al77vbey" target="_blank" rel="noopener sponsored">국내 숙소 ↗</a><a href="https://yeogi.onelink.me/SECZ/jkkrkb31" target="_blank" rel="noopener sponsored">교토 호텔 ↗</a>
+    </div>
+    <div class="book">
+      <p>세시간전 제휴 활동의 일환으로, 링크를 통해 클룩·Trip.com·마이리얼트립에서 구매하면 일정액의 수수료를 받을 수 있습니다.</p>
+      <a href="https://3ha.in/r/811859" target="_blank" rel="noopener sponsored">에에킷푸 ↗</a><a href="https://3ha.in/r/827203" target="_blank" rel="noopener sponsored">바르셀로나 호텔 ↗</a><a href="https://3ha.in/r/827158" target="_blank" rel="noopener sponsored">몬세라트 투어 ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kumamoto" style="background:var(--paper)">
+  <div class="wrap">
+    <p class="ftc">여기어때 마케팅 파트너 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    <p class="issue" style="font-size:14px;font-weight:700;color:var(--or);margin:6px 0">여행 노트 · 2026년 12월 4일~8일</p>
+    <h2>구마모토 4박 5일 · 렌터카 3일 27,390엔, 협곡 보트 5,100엔 (2026)</h2>
+    <ul class="sum">
+      <li>셋이 렌터카로 아소 → 다카치호 협곡 → 시내를 돌고, 마지막 이틀은 차 없이 쇼핑</li>
+      <li>12월 주말 협곡 보트는 완전 예약제. 12/5 오전 11시 7분에 이미 매진</li>
+      <li>아소는 시내보다 훨씬 추워요. 12월 평년 최저 -1.4도</li>
+      <li>잔 곳: 휴카무라 미나미아소 → 마쓰야 벳칸 → 도미인</li>
+    </ul>
+    <div class="book" style="margin-top:0">
+      <p><b>예약 바로가기</b> · 구마모토 숙소 3곳 링크는 아직 없어요 [확인 필요]. 예약 전에 쿠폰팩부터 받아 두세요.</p>
+      <a href="https://yeogi.onelink.me/SECZ/tsultx3h" target="_blank" rel="noopener sponsored">여기어때 쿠폰팩 받기 ↗</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="big">4박 5일</div><h3>일정</h3><p>렌터카 3일 + 시내 2일</p></div>
+      <div class="fact"><div class="big">294km</div><h3>3일 동안 달린 거리</h3><p>닛폰렌터카 구마모토 공항, 다른 지점 반납</p></div>
+      <div class="fact"><div class="big">11시 7분</div><h3>협곡 보트 매진 시각</h3><p>12월 5일 토요일</p></div>
+      <div class="fact"><div class="big">-1.4도</div><h3>아소 12월 평년 최저</h3><p>시내는 3.4도 (일본 기상청)</p></div>
+    </div>
+
+    <h3 class="kh">1. 날마다 다닌 길</h3>
+    <div class="kuma">
+      <figure><img src="/travel/kumamoto/img/takachiho.jpg" alt="다카치호 협곡의 초록 물과 절벽"><figcaption>12월 5일 다카치호 협곡</figcaption></figure>
+      <div class="kd">
+        <div><b>1일 12/4</b><span>공항에서 렌터카 → 아소 점심 → 다이칸보 → 아소 신사 → 휴카무라 미나미아소에서 잠</span></div>
+        <div><b>2일 12/5</b><span>다카치호 협곡 → 쓰준교 큰 쿠마몬 → 스이젠지, 마쓰야 벳칸에서 잠</span></div>
+        <div><b>3일 12/6</b><span>미스미 서항 → 17시 20분 렌터카 반납, 도미인에서 잠</span></div>
+        <div><b>4일 12/7</b><span>구마모토성 → 시내 쇼핑 → 밤 전차</span></div>
+        <div><b>5일 12/8</b><span>남은 쇼핑 → 공항 (탄 편 [확인 필요])</span></div>
+      </div>
+    </div>
+    <h3 class="kh">2. 차로 갈까, 버스로 갈까</h3>
+    <p>다카치호 버스는 구마모토역 9시 11분 출발 하루 한 대, 예약제예요. 다이칸보 버스는 토, 일, 공휴일만 하루 두 번이에요. 12월엔 협곡 셔틀버스도 없어요. 하루에 아소와 협곡을 같이 보려면 차가 편해요.</p>
+    <h3 class="kh">3. 숙소는 쓰임이 달라요</h3>
+    <p>휴카무라 미나미아소는 산을 보며 쉬는 날(노천탕 11:30~24:00, 5:30~9:00). 마쓰야 벳칸은 시내에 짐을 두는 날(체크인 16시, 체크아웃 11시, 1층에 저녁 식당 소로). 스이젠지엔 전용 주차장이 없어서 차가 있으면 숙소에 두고 걸어요.</p>
+
+    <h3 class="kh">가격표 (영수증, 메뉴판, 공식 안내에서 읽은 값)</h3>
+    <div class="kd price">
+      <div><b>렌터카</b><span>3일 27,390엔, 셋이 나눔 (보상 둘, 다른 지점 반납 2,000엔 포함)</span></div>
+      <div><b>기름 정산</b><span>점포에서 채우면 휘발유 1L 210엔, 경유 196엔</span></div>
+      <div><b>협곡 보트</b><span>30분 5,100엔 (12/4~6 요금표, 한 배 3명)</span></div>
+      <div><b>협곡 주차</b><span>500~1,000엔, 제5 다구치노 주차장 무료</span></div>
+      <div><b>스이젠지</b><span>16세 이상 500엔</span></div>
+      <div><b>구마모토성</b><span>어른 800엔</span></div>
+      <div><b>휴카무라 당일 온천</b><span>800엔 (11:30~15:00)</span></div>
+      <div><b>유야 스이젠</b><span>평일 150분 3,000엔, 숙박객 2,750엔</span></div>
+      <div><b>아소 점심</b><span>올모 코피아 원플레이트 1,969엔</span></div>
+      <div><b>저녁 소로</b><span>셋이 14,930엔</span></div>
+      <div><b>쿠마몬 키홀더</b><span>660엔 (세금 포함)</span></div>
+      <div><b>숙박비</b><span>[확인 필요]</span></div>
+    </div>
+
+    <h3 class="kh">막힌 것, 막힐 뻔한 것</h3>
+    <div class="facts" style="margin-top:8px">
+      <div class="fact"><h3>보트 매진</h3><p>12/5 토요일 오전 11시 7분에 이미 매진. 12월 토일은 완전 예약제라 당일에 가면 못 타요. 그래도 폭포 길은 걸을 수 있어요.</p></div>
+      <div class="fact"><h3>비 오는 날</h3><p>12/6 구마모토에 비 144.5mm. 다음 날 12/7은 물이 불어 보트가 쉬었어요.</p></div>
+      <div class="fact"><h3>끝난 밤 행사</h3><p>스이젠지 밤 조명 행사는 12/6까지였어요. 날짜가 해마다 달라요.</p></div>
+    </div>
+
+    <h3 class="kh">가기 전 체크리스트</h3>
+    <ul class="check">
+      <li>협곡 보트: 2주 전 오전 9시부터 2일 전 9시까지 예약</li>
+      <li>렌터카: 반납 전 근처 주유소 값과 점포 정산값(210엔) 비교</li>
+      <li>아소 가는 날: 겉옷 하나 더</li>
+      <li>스이젠지: 주차장 없음, 숙소에 차 두기</li>
+      <li>쇼핑: 다이코쿠 면세 쿠폰 챙기기</li>
+    </ul>
+
+    <h3 class="kh">자주 묻는 질문</h3>
+    <details><summary>차 없이도 갈 수 있나요?</summary><p>시내, 스이젠지, 쓰준교는 버스로 돼요. 다카치호는 하루 한 대 예약제 버스, 다이칸보는 주말과 공휴일만 하루 두 번이라 차가 편해요.</p></details>
+    <details><summary>12월 날씨는 어땠나요?</summary><p>평년 12월 구마모토는 평균 8.0도, 아소는 3.8도예요. 올해 12/4~7은 낮 최고가 20도를 넘어 따뜻했고, 6일엔 비가 많이 왔어요.</p></details>
+    <details><summary>협곡 셔틀버스가 있나요?</summary><p>2026년은 5월부터 11월까지만 다녀서 12월엔 없어요. 다카치호 버스센터에서 협곡까지 약 2km, 걸어서 30분 안이에요.</p></details>
+    <details><summary>숙소는 어디서 예약했나요?</summary><p>[확인 필요] 예약한 곳과 낸 값을 받으면 여기에 적고 그 숙소 링크를 붙여요.</p></details>
+
+    <h3 class="kh">관련 할인코드</h3>
+    <div class="book" style="margin-top:8px">
+      <p>여기어때 파트너 통합 쿠폰팩(매월 1일 새로 나옴) · 다이코쿠 드러그 면세 쿠폰(1만 엔 13%, 3만 엔 15%, 5만 엔 22%, 일부 상품 제외, 가게에서 받는 종이 쿠폰)</p>
+      <a href="https://yeogi.onelink.me/SECZ/tsultx3h" target="_blank" rel="noopener sponsored">쿠폰팩 받기 ↗</a><a href="#coupons">할인코드 전체 보기 ↓</a>
+    </div>
+    <p class="ftc" style="margin-top:12px">시간과 값은 다카치호 관광협회, 스이젠지 공식, 일본 기상청, 산코버스, 구마모토현 관광연맹 안내와 직접 찍은 사진, 영수증에서 읽었어요(2026년 12월 8~9일 확인). 가기 전날 다시 확인하세요.</p>
+  </div>
+</section>
+
+<section class="band" id="remind" style="background:var(--or2)">
+  <div class="wrap">
+    <h2>12월 이번 달 모음</h2>
+    <p style="margin:0 0 14px;color:var(--mute)">회사마다 한 장. 날짜와 금액은 확인된 것만 적고, 못 본 건 [확인 필요]로 둬요.</p>
+    <div class="months">
+      <div class="mo"><h3>여기어때</h3><ul>
+        <li><b>매월 1일</b> 파트너 통합 쿠폰팩 새로 나옴</li>
+        <li><b>월·목 오전 10시</b> 국내 숙소 오픈런 특가</li>
+        <li><b>금 오전 10시</b> 해외 숙소 오픈런 특가</li>
+        <li>12월 쿠폰 금액 [확인 필요] (11월 파트너 안내 기준)</li></ul>
+        <p class="ftc">여기어때 마케팅 파트너 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p></div>
+      <div class="mo"><h3>세시간전 · 클룩 · Trip.com</h3><ul>
+        <li>12월 프로모션 코드·할인 금액 [확인 필요] (스튜디오 로그인 필요)</li>
+        <li>써 본 교통권 4개: 교토 1일권, 하루카, 에에킷푸, 소류구 페리</li>
+        <li>묵은 호텔 3곳: 바르셀로나, 그라나다, 포르투</li></ul>
+        <p class="ftc">세시간전 제휴 활동의 일환으로, 링크를 통해 구매 시 일정액의 수수료를 받을 수 있습니다.</p></div>
+      <div class="mo"><h3>마이리얼트립</h3><ul>
+        <li>12월 행사·쿠폰 [확인 필요]</li>
+        <li>써 본 투어 1개: 몬세라트 &amp; 시체스 당일투어</li>
+        <li>한국어 투어·액티비티 글에 붙여요. 호텔은 여기어때나 Trip.com 쪽으로</li></ul>
+        <p class="ftc">세시간전을 거친 마이리얼트립 제휴 링크로, 구매 시 일정액의 수수료를 받을 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="lb">
+  <div class="lb-strip"><span>PD노트 교과서 · 12월 오픈 준비</span><span>가격은 아직 안이에요</span></div>
+  <div class="lb-wrap">
+    <div class="lb-hero">
+      <div class="lb-mosaic" aria-hidden="true">
+        <div style="background:#ff6a1f;color:#141414"><small>05 · 본편</small><b>AI 직원 교과서</b></div>
+        <div style="background:#1d2a4a;color:#fff"><small>06 · Ver 1</small><b>Claude Code 교과서</b></div>
+        <div style="background:#9fe3d0;color:#141414"><small>01 · 입구 글</small><b>Muse 한국판</b></div>
+        <div style="background:#2f5d50;color:#fff"><small>03 · 여행</small><b>구마모토 3박 4일</b></div>
+      </div>
+      <div class="lb-panel">
+        <p class="lb-kicker">THIS MONTH</p>
+        <p class="lb-sub">지금 돌아가는 우리 작업실</p>
+        <div class="lb-clock"><div><b>04</b><span>블로그</span></div><i>:</i><div><b>11</b><span>하루 발행</span></div><i>:</i><div><b>03:00</b><span>새벽 무인 예약</span></div></div>
+        <h2>AI 직원과 일하는 1인 PD,<br>직접 해 본 것만 팝니다</h2>
+        <p>일본 note 유료 글 402개에서 잘 팔린 10개를 한 권씩 따라 만들어요. 다른 점은 하나, 우리 맥에서 실제로 돌아간 화면과 숫자를 그대로 보여 줘요.</p>
+      </div>
+    </div>
+    <div class="lb-row">
+      <h2>먼저 만들 세 권</h2>
+      <div class="lb-grid">
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#9fe3d0;color:#141414" aria-hidden="true"><small>01 · 입구 글</small><b>Muse 한국판</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>Muse 한국판, 직접 해 본 6가지</h3>
+            <p>한국어 자료가 빈 지금, 맥에서 실제로 시킨 화면 6가지</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>무료</b><span>따라 한 글 좋아요 2,509</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/makari_5108010/n/n38696b11623c" target="_blank" rel="noopener">Meta Muse活用法6選</a> (Makari, 무료)</p><p>1번째로 만들어요. Muse 글 2편이 이미 예약돼 있어 1주면 나와요. 돈 대신 사람을 모으는 입구예요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#141414;color:#fff" aria-hidden="true"><small>02 · 기록</small><b>AI 직원과 블로그 4개</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>AI 직원과 블로그 4개, 첫 달 기록</h3>
+            <p>0원이던 달까지 숨기지 않은 수익표와 맥 방 기록</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>3,900원</b><span>따라 한 글 좋아요 1,788</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/pakucha/n/nf21a37911945" target="_blank" rel="noopener">note副業を1年間やったら年1,000万円</a> (ぱくちゃ, 980엔)</p><p>2번째로 만들어요. 재료가 다 맥에 있어 묶기만 하면 돼요. 싼 입문 글로 본편에 사람을 보내요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#2f5d50;color:#fff" aria-hidden="true"><small>03 · 여행</small><b>구마모토 3박 4일</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>구마모토 3박 4일, 영수증으로 다시 쓴 여행</h3>
+            <p>이미 만든 17쪽 여행 안내 PDF에 영수증·쿠폰·실제 링크를 더한 한 권</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>9,900원</b><span>따라 한 글 좋아요 1,075</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/aoi_trabelgraphy/n/nb06b791b0faf" target="_blank" rel="noopener">年間365日旅をしている旅人の航空券を安く予約する方法</a> (あおい, 39,800엔)</p><p>3번째로 만들어요. 17쪽 안내 PDF와 이 사이트 구마모토 칸 재료가 이미 있어요. 쿠폰함 손님과 딱 맞아요.</p></details>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="lb-row">
+      <h2>AI 직원 교과서 시리즈</h2>
+      <div class="lb-grid">
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#e9b949;color:#141414" aria-hidden="true"><small>04 · 세트</small><b>블로그 AI 팀 세트</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>블로그 AI 팀 세트</h3>
+            <p>매일 새벽 3시에 실제로 돌아가는 초안뽑기·뺄것표·하루발행 묶음</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>39,000원</b><span>따라 한 글 좋아요 414 · 430부</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/yakiimo_blog/n/n7f7d65d0c600" target="_blank" rel="noopener">ブログAIチームセット Skills版</a> (やきいも, 34,980엔)</p><p>4번째로 만들어요. 도구는 이미 돌고 있어요. 설명서와 빈칸 양식만 붙이면 돼요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#ff6a1f;color:#141414" aria-hidden="true"><small>05 · 본편</small><b>AI 직원 교과서</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>AI 직원 교과서: Claude Code로 1인 회사</h3>
+            <p>블로그 4개를 굴리는 1인 PD의 실제 방, 예약 글, 수익표</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>29,000원</b><span>따라 한 글 좋아요 576 · 460부</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/kuroe_claude/n/na9626baced4e" target="_blank" rel="noopener">Claude Codeで1人会社を作る完全ロードマップ｜AI社員構築の教科書</a> (クロエ, 9,800엔)</p><p>5번째로 만들어요. 가장 큰 상품이에요. 2·4번으로 모인 사람에게 팔아요. 목차 초안은 아래에 있어요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#1d2a4a;color:#fff" aria-hidden="true"><small>06 · Ver 1</small><b>비개발자를 위한 Claude Code 교과서</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>비개발자를 위한 Claude Code 교과서</h3>
+            <p>코드를 못 쓰는 PD가 쓰는 법만. 고칠 때마다 판 번호를 올려요</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>9,900원</b><span>따라 한 글 좋아요 1,534 · 60부</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/potemushi/n/ne0c3c98a4505" target="_blank" rel="noopener">Claude Codeの教科書 Ver6</a> (ぽてむし, 1,400엔)</p><p>6번째로 만들어요. 5번을 쓰면 저절로 생기는 앞부분이에요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#3d7ee0;color:#fff" aria-hidden="true"><small>07 · 다음 단계</small><b>Claude Code × Muse 같이 쓰기</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>Claude Code × Muse 같이 쓰기</h3>
+            <p>두 AI를 블로그 운영에 매일 나눠 쓰는 실제 분업표</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>9,900원</b><span>따라 한 글 좋아요 888</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/kajiken0630/n/n10403755e8a7" target="_blank" rel="noopener">Claude Code と Muse を連動・併用</a> (梶谷健人, 4,980엔)</p><p>7번째로 만들어요. 1번 무료 글을 읽은 사람이 바로 살 다음 단계예요.</p></details>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="lb-row">
+      <h2>SNS·짠테크·경제</h2>
+      <div class="lb-grid">
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#5b3a6b;color:#fff" aria-hidden="true"><small>08 · SNS</small><b>스레드 × 블로그 × AI 완전공략</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>스레드 × 블로그 × AI 완전공략</h3>
+            <p>스레드로 돈 번 사람 115명을 뜯어본 표와 우리 흐름</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>19,000원</b><span>따라 한 글 좋아요 1,071 · 1,200부</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/abaaa_25/n/nca4e6eea96b6" target="_blank" rel="noopener">note×Threads×AI完全攻略</a> (あばー, 7,590엔)</p><p>8번째로 만들어요. 우리 스레드 숫자가 아직 없어 뒤로 뒀어요. 첫 숫자가 나오면 올려요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#efe7da;color:#141414" aria-hidden="true"><small>09 · 짠테크</small><b>카드·포인트로 여행비 줄이는 지도</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>카드·포인트로 여행비 줄이는 지도</h3>
+            <p>구마모토 갈 때 쓴 카드 혜택 기록에서 시작하는 한국판</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>19,000원</b><span>따라 한 글 좋아요 434</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/masakun48/n/n5dfa89277bb8" target="_blank" rel="noopener">年間20万マイルをポイ活で貯める方法</a> (マサのマイル研究所, 40,000엔)</p><p>9번째로 만들어요. 카드혜택 기록(12/4~12/8)이 맥에 있어요. 숫자가 더 쌓이면 만들어요.</p></details>
+          </div>
+        </article>
+        <article class="lb-card">
+          <div class="lb-cover" style="background:#c9d3e6;color:#141414" aria-hidden="true"><small>10 · 월간</small><b>박사님이 보는 지표</b><i>PD노트</i></div>
+          <div class="lb-txt">
+            <h3>박사님이 보는 지표, 월간 노트</h3>
+            <p>경제지표 원전을 쉽게 푼 달마다 한 호. 종목 추천은 넣지 않아요</p>
+            <div class="lb-meta"><span class="lb-bean" aria-hidden="true"></span><b>월 4,900원</b><span>따라 한 글 좋아요 1,431</span></div>
+            <details><summary>따라 한 글 · 만들 순서</summary><p><a href="https://note.com/utbuffett/n/n696d682e1152" target="_blank" rel="noopener">相場予測note 月号</a> (東大ぱふぇっと, 7,980엔/월)</p><p>10번째로 만들어요. 종목을 팔면 유사투자자문이라 뺐어요. 박사님 동의가 먼저라 맨 뒤예요.</p></details>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="lb-row lb-toc">
+      <h2>5번 「AI 직원 교과서」 목차 초안</h2>
+      <ol>
+        <li><b>왜 1인 PD에게 AI 직원이 필요한가</b><span>블로그 4개, 하루 11편 발행표</span></li>
+        <li><b>준비물: 맥 한 대, Claude Code, 폴더 하나</b><span>블로그캘린더 폴더 구조</span></li>
+        <li><b>첫 직원 뽑기: 할 일을 한 장으로 넘기는 법</b><span>넘김메모 실제 양식</span></li>
+        <li><b>직원 조직도: 본부장·작가·편집·제휴 담당</b><span>직원 명부와 사번 실제 배치</span></li>
+        <li><b>글 공장: 키워드 → 상위 1·2위 섞기 → 초안</b><span>초안뽑기·뺄것표</span></li>
+        <li><b>새벽 3시 무인 발행</b><span>하루발행 설정과 실패했던 날</span></li>
+        <li><b>돈 붙이기: 애드포스트·여기어때·세시간전</b><span>블로그별 수익표, 0원 달 포함</span></li>
+        <li><b>AI가 틀릴 때: 지어내지 않게 하는 규칙</b><span>[확인 필요] 표시 규칙</span></li>
+        <li><b>입구 만들기: 스레드·브런치·쿠폰함</b><span>이 사이트 자체</span></li>
+        <li><b>업데이트 약속</b><span>판 번호(Ver) 올리는 법</span></li>
+      </ol>
+      <span class="lb-cta" role="note">판매 준비 중 · 결제는 외부 판매 링크로 열어요</span>
+      <p class="lb-fine">흐름: 브런치 무료 연재 → 이 교과서 칸 → 외부 결제 링크. 판매 부수는 실제로 팔린 뒤에만 적어요. '좋아요'는 우리가 따라 한 일본 note 글의 숫자예요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>할인코드, 이렇게 쓰세요</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="20" width="140" height="70" rx="8" fill="#fff" stroke="#1b1411" stroke-width="3"/><path d="M120 24v62" stroke="#ff6a1f" stroke-width="3" stroke-dasharray="5 5"/><text x="44" y="64" font-family="Black Han Sans" font-size="28" fill="#ff6a1f">10%</text><rect x="128" y="44" width="34" height="20" rx="4" fill="#ff6a1f"/></svg>
+        <div><h3>쿠폰 고르기</h3><p>카테고리와 검색으로 원하는 쿠폰을 찾고 사용 조건과 마감일을 먼저 확인하세요.</p></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="40" y="30" width="120" height="40" rx="6" fill="#fff8f2" stroke="#ff6a1f" stroke-width="3" stroke-dasharray="6 4"/><text x="100" y="57" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#1b1411">STAY20</text><rect x="70" y="78" width="60" height="22" rx="5" fill="#1b1411"/><text x="100" y="94" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="12" fill="#fff">복사</text></svg>
+        <div><h3>코드 복사</h3><p>‘코드 보기’를 누르면 코드가 열리고, ‘복사’ 버튼 한 번으로 클립보드에 담깁니다.</p></div>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="45" y="8" width="110" height="96" rx="14" fill="#1b1411"/><rect x="53" y="20" width="94" height="72" rx="4" fill="#fff"/><rect x="60" y="30" width="80" height="12" rx="3" fill="#ffe6d6"/><rect x="60" y="48" width="56" height="12" rx="3" fill="#fff8f2" stroke="#ff6a1f" stroke-width="2"/><rect x="120" y="48" width="20" height="12" rx="3" fill="#0b8a83"/><rect x="60" y="70" width="80" height="14" rx="4" fill="#ff6a1f"/></svg>
+        <div><h3>결제 단계에 입력</h3><p>예약 앱의 결제 화면 ‘쿠폰·프로모션 코드’ 칸에 붙여 넣고 적용 금액을 확인하세요.</p></div>
+      </div>
+    </div>
+    <div class="tips">
+      <div>
+        <h3 class="disp" style="font-size:24px;margin:0 0 10px">할인을 겹쳐 받는 요령</h3>
+        <ul>
+          <li>할인코드와 카드사 청구할인은 대부분 함께 적용됩니다. 결제 수단 혜택을 마지막에 확인하세요.</li>
+          <li>앱 첫 예약 쿠폰은 회원가입 직후에만 발급되는 경우가 많습니다. 가입 전에 조건을 읽어 두세요.</li>
+          <li>주중·연박 쿠폰은 같은 숙소라도 날짜를 하루 옮기면 적용되기도 합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="disp" style="font-size:24px;margin:0 0 10px">코드가 안 될 때</h3>
+        <ul>
+          <li>최소 결제 금액, 적용 지역, 대상 숙소 유형을 다시 확인하세요.</li>
+          <li>코드 앞뒤에 공백이 들어가면 인식되지 않습니다.</li>
+          <li>선착순 쿠폰은 마감일 전에 수량이 소진될 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div><h2>자주 묻는 질문</h2><p style="color:var(--mute)">쿠폰 사용 전 많이 묻는 내용을 정리했습니다.</p></div>
+    <div>
+      <details open><summary>할인코드와 쿠폰은 무엇이 다른가요?</summary><p>할인코드는 결제 화면에 직접 입력하는 문자열이고, 쿠폰은 앱의 쿠폰함에 내려받아 선택하는 방식입니다. 이 사이트에서는 코드형은 ‘코드 보기’, 다운로드형은 ‘쿠폰 받기’ 버튼으로 구분합니다.</p></details>
+      <details><summary>여러 쿠폰을 한 번에 쓸 수 있나요?</summary><p>보통 예약 1건에 쿠폰 1장만 적용됩니다. 다만 카드사 할인, 포인트 적립은 별도로 겹쳐 받을 수 있는 경우가 많습니다.</p></details>
+      <details><summary>예약을 취소하면 쿠폰은 돌아오나요?</summary><p>유효기간이 남아 있으면 재발급되는 경우가 많지만, 기간이 지났거나 선착순 쿠폰이면 소멸될 수 있습니다. 각 서비스의 취소 규정을 확인하세요.</p></details>
+      <details><summary>마감일 표시는 어떻게 계산하나요?</summary><p>오늘 날짜 기준으로 남은 일수를 D-day로 보여 줍니다. 7일 이하로 남은 쿠폰에는 ‘마감 임박’ 표시가 붙습니다.</p></details>
+      <details><summary>코드가 작동했는지 표시는 어디에 저장되나요?</summary><p>‘작동했어요’ 표시는 지금 쓰는 브라우저에만 저장되고 다른 사람에게는 보이지 않습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band ed" style="background:var(--paper)">
+  <div class="wrap">
+    <details>
+      <summary>쿠폰 데이터 편집 (운영자용)</summary>
+      <p>아래 JSON을 고쳐서 ‘적용’을 누르면 목록이 바뀝니다. 필드: store, cat(숙소·교통·렌터카·레저), title, off, unit, cond, code(없으면 다운로드형), url, days(오늘부터 남은 일수, 마감 없는 상품은 null), hot.</p>
+      <textarea id="json" spellcheck="false" aria-label="쿠폰 JSON"></textarea>
+      <div class="row"><button id="apply" type="button">적용</button><button id="reset" type="button">예시로 되돌리기</button><button id="cpjson" type="button">JSON 복사</button><span class="msg" id="msg"></span></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:#fff">여행쿠폰함</a><p style="margin-top:10px">여행 예약 할인코드를 모아 소개하는 정보 사이트입니다. 각 쿠폰의 발급과 사용 조건은 해당 예약 서비스의 정책을 따릅니다.</p></div>
+    <div><h4>바로가기</h4><ul><li><a href="#coupons">할인코드</a></li><li><a href="#how">사용법</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
+    <div><h4>문의</h4><ul><li>여기어때 마케팅 파트너 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</li><li>© 2026 여행쿠폰함</li></ul></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SAMPLE=[
+ {store:"여기어때",cat:"숙소",title:"여기어때 파트너 통합 쿠폰팩 (국내·해외 숙소)",off:"쿠폰팩",unit:"매월 1일 새로",cond:"국내 모든 숙소·해외 호텔에 쓰는 쿠폰 묶음. 쿠폰별 금액·조건은 매월 바뀌니 받기 전 확인",code:"",url:"https://yeogi.onelink.me/SECZ/tsultx3h",days:21,hot:true},
+ {store:"여기어때",cat:"숙소",title:"가평 풀빌라 채운간 (남이섬·자라섬 1박2일)",off:"직접 묵음",unit:"후기 있음",cond:"쿠폰팩을 먼저 받은 뒤 이 숙소에 적용하면 됩니다. 후기: blog.naver.com/ehyeon/224472154125",code:"",url:"https://yeogi.onelink.me/SECZ/al77vbey",days:21},
+ {store:"여기어때",cat:"숙소",title:"포포인츠 플렉스 바이 쉐라톤 교토 오이케",off:"직접 묵음",unit:"교토 호텔",cond:"해외 호텔도 같은 쿠폰팩이 적용되는지 결제 화면에서 확인하세요",code:"",url:"https://yeogi.onelink.me/SECZ/jkkrkb31",days:21},
+ {store:"클룩",cat:"교통",title:"교토 시내 지하철 & 버스 1일권",off:"직접 씀",unit:"교토 교통권",cond:"세시간전 제휴 링크. 교토 맛집·빵집 글 여러 편을 이 패스로 다녔어요",code:"",url:"https://3ha.in/r/811860",days:null},
+ {store:"클룩",cat:"교통",title:"JR 하루카 간사이공항 특급열차",off:"직접 씀",unit:"공항 → 교토",cond:"세시간전 제휴 링크",code:"",url:"https://3ha.in/r/811861",days:null},
+ {store:"클룩",cat:"교통",title:"에이잔 전철 1일 패스 '에에킷푸' & 구라마 온천 세트",off:"직접 씀",unit:"기후네·구라마",cond:"세시간전 제휴 링크. 후기: blog.naver.com/ehyeon/224463305812",code:"",url:"https://3ha.in/r/811859",days:null},
+ {store:"클룩",cat:"교통",title:"대만 소류구 ↔ 핑둥(둥강) 왕복 페리",off:"직접 탐",unit:"2026년 7월",cond:"세시간전 제휴 링크. 소류구 1박·2박 코스 글에서 탄 배",code:"",url:"https://3ha.in/r/694132",days:null},
+ {store:"Trip.com",cat:"숙소",title:"바르셀로나 Via Sants Hotel, Tapestry Collection by Hilton",off:"직접 묵음",unit:"2023년 4월",cond:"세시간전 제휴 링크. 스페인·포르투갈 18일 동선 글",code:"",url:"https://3ha.in/r/827203",days:null},
+ {store:"Trip.com",cat:"숙소",title:"그라나다 Hotel Dauro Premier",off:"직접 묵음",unit:"2023년 4월",cond:"세시간전 제휴 링크",code:"",url:"https://3ha.in/r/827204",days:null},
+ {store:"Trip.com",cat:"숙소",title:"포르투 Renaissance Porto Lapa Hotel",off:"직접 묵음",unit:"2023년 5월",cond:"세시간전 제휴 링크",code:"",url:"https://3ha.in/r/827209",days:null},
+ {store:"마이리얼트립",cat:"레저",title:"[몬세라트 & 시체스] 산과 바다 당일투어, 시내 중심 출발",off:"다녀옴",unit:"같은 코스",cond:"세시간전을 거친 마이리얼트립 제휴 링크. 후기: blog.naver.com/ehyeon/224453540602",code:"",url:"https://3ha.in/r/827158",days:null}
+];
+const COLORS={"숙소":"#ff6a1f","교통":"#2f6bdb","렌터카":"#0b8a83","레저":"#c2399a"};
+const CATS=["전체","숙소","교통","렌터카","레저"];
+const ON=c=>c.days==null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let data=SAMPLE;
+let cat=store.get("tc_cat","전체"),sort="soon",q="";
+const shown=new Set();let votes=store.get("tc_votes",{});
+const today=new Date();today.setHours(0,0,0,0);
+const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
+const until=n=>{const d=new Date(today);d.setDate(d.getDate()+Number(n||0));return d};
+const key=c=>c.store+"|"+c.title;
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)};
+
+function renderBar(){
+  const live=data.filter(c=>ON(c)||c.days>=0);
+  $("bar").innerHTML=CATS.map(c=>{const n=c==="전체"?live.length:live.filter(x=>x.cat===c).length;
+    return `<button class="chip" type="button" data-c="${c}" aria-pressed="${c===cat}">${c}<small>${n}</small></button>`}).join("")+
+    `<select id="sort" aria-label="정렬"><option value="soon">마감 임박순</option><option value="pct">할인율 높은순</option><option value="won">할인 금액 높은순</option></select>`;
+  $("sort").value=sort;
+  const pct=live.filter(c=>c.unit==="%").map(c=>+String(c.off).replace(/,/g,""));
+  const soon=live.filter(c=>!ON(c)&&c.days<=7).length;
+  $("stats").innerHTML=`<div><b>매월 1일</b><span>쿠폰팩 새로 나옴</span></div><div><b>${live.filter(c=>/^직접|다녀옴/.test(c.off)).length}개</b><span>직접 써 본 곳</span></div><div><b>#1</b><span>12월 레터</span></div>`;
+}
+function num(c){return +String(c.off).replace(/,/g,"")||0}
+function renderList(){
+  let list=data.filter(c=>(cat==="전체"||c.cat===cat));
+  if(q){const t=q.toLowerCase();list=list.filter(c=>[c.store,c.title,c.cond,c.cat].join(" ").toLowerCase().includes(t))}
+  list=list.slice().sort((a,b)=>{
+    const da=ON(a)?999:a.days,db=ON(b)?999:b.days;
+    if((da<0)!==(db<0))return da<0?1:-1;
+    if(sort==="pct")return (b.unit==="%")-(a.unit==="%")||num(b)-num(a);
+    if(sort==="won")return (b.unit==="원")-(a.unit==="원")||num(b)-num(a);
+    return da-db});
+  if(!list.length){$("list").innerHTML=`<div class="empty">‘${esc(q)}’에 맞는 쿠폰이 없어요. 다른 단어로 찾아보거나 ‘전체’를 눌러 보세요.</div>`;return}
+  $("list").innerHTML=list.map(c=>{
+    const k=esc(key(c)),exp=!ON(c)&&c.days<0,col=COLORS[c.cat]||"#1b1411";
+    const dd=ON(c)?"":exp?"기간 종료":c.days===0?"오늘 마감":`D-${c.days}`;
+    const v=votes[key(c)];
+    let stub;
+    if(exp) stub=`<div class="off" style="color:var(--mute)">${esc(c.off)}<small>${esc(c.unit)}${/^[0-9,]+$/.test(c.off)?" 할인":""}</small></div><span class="tag">종료</span>`;
+    else if(c.code&&shown.has(key(c))) stub=`<div class="code">${esc(c.code)}</div><button class="copy" type="button" data-copy="${esc(c.code)}">복사</button><a href="${esc(c.url||"#")}" target="_blank" rel="noopener sponsored">예약하러 가기</a>`;
+    else stub=`<div class="off">${esc(c.off)}<small>${esc(c.unit)}${/^[0-9,]+$/.test(c.off)?" 할인":""}</small></div><button class="reveal" type="button" data-k="${k}" ${c.code?"":`data-url="${esc(c.url||"#")}"`}>${c.code?"코드 보기":"쿠폰 받기"}</button>`;
+    return `<article class="tk" style="${exp?"opacity:.55":""}">
+      <div class="main">
+        <div class="store"><span class="dot" style="background:${col}">${esc(String(c.store).slice(0,1))}</span>${esc(c.store)} · ${esc(c.cat)}</div>
+        <h3>${esc(c.title)}</h3>
+        <p class="cond">${esc(c.cond)}</p>
+        <div class="meta">
+          ${!exp&&!ON(c)&&c.days<=7?'<span class="tag hot">마감 임박</span>':""}
+          ${c.hot&&!exp?'<span class="tag">인기</span>':""}
+          <span class="tag sea">${c.code?"코드 입력형":"다운로드형"}</span>
+          <span class="tag">${ON(c)?"상시 상품 · 값은 예약 화면에서":dd+" · "+fmt(until(c.days))+"까지"}</span>
+        </div>
+        ${exp?"":`<div class="fb">이 쿠폰 작동했나요?
+          <button type="button" data-v="y" data-k="${k}" aria-pressed="${v==="y"}">작동했어요</button>
+          <button type="button" data-v="n" data-k="${k}" aria-pressed="${v==="n"}">안 돼요</button></div>`}
+      </div>
+      <div class="stub">${stub}</div>
+    </article>`}).join("");
+}
+function render(){renderBar();renderList()}
+
+$("bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;store.set("tc_cat",cat);render()});
+$("bar").addEventListener("change",e=>{if(e.target.id==="sort"){sort=e.target.value;renderList()}});
+$("sf").addEventListener("submit",e=>{e.preventDefault();q=$("q").value.trim();renderList();$("coupons").scrollIntoView()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim();renderList()});
+$("list").addEventListener("click",async e=>{
+  const r=e.target.closest(".reveal");
+  if(r){if(r.dataset.url!==undefined){if(r.dataset.url==="#"||!r.dataset.url){toast("예시 쿠폰이라 연결된 페이지가 없어요");return}toast("쿠폰 받기 페이지로 이동합니다");const a=document.createElement("a");a.href=r.dataset.url;a.target="_blank";a.rel="noopener sponsored";a.click();return}
+    shown.add(r.dataset.k.replace(/&amp;/g,"&"));renderList();return}
+  const c=e.target.closest(".copy");
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent="복사됨";toast(`‘${c.dataset.copy}’ 복사 완료`)}catch(err){toast("복사가 막혔어요. 코드를 길게 눌러 복사하세요")}return}
+  const v=e.target.closest("[data-v]");
+  if(v){const k=v.dataset.k;votes[k]=votes[k]===v.dataset.v?undefined:v.dataset.v;store.set("tc_votes",votes);renderList();toast("의견 고마워요")}
+});
+// editor
+const fill=()=>{$("json").value="[\n"+data.map(c=>"  "+JSON.stringify(c)).join(",\n")+"\n]"};
+$("apply").addEventListener("click",()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d))throw 0;data=d.map(c=>({...c,days:c.days==null||c.days===""?null:Number(c.days)||0}));store.set("tc_data",data);render();$("msg").textContent=`${data.length}개 쿠폰을 적용했어요`}catch(err){$("msg").textContent="JSON 형식이 올바르지 않아요"}});
+$("reset").addEventListener("click",()=>{data=SAMPLE;store.set("tc_data",null);fill();render();$("msg").textContent="예시 데이터로 되돌렸어요"});
+$("cpjson").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("json").value);$("msg").textContent="JSON을 복사했어요"}catch(err){$("msg").textContent="복사가 막혔어요"}});
+fill();render();
+}
+</script>
+<!--작성자띠--><style>
+.credit{--cr-line:var(--line,#e4e2db);--cr-sub:var(--sub,#66716e);--cr-mint:var(--mint,#3dd6b9);
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:24px auto 0;max-width:1040px;
+  padding:12px max(16px,env(safe-area-inset-left,0px));border-top:2px solid var(--cr-mint);font-size:13px;color:inherit}
+.credit .cr-role{display:flex;align-items:center;gap:6px;min-width:0}
+.credit .cr-role > b{font-size:11px;letter-spacing:.06em;color:var(--cr-sub);font-weight:500}
+.credit .cr-p{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.credit .cr-face{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none}
+.credit .cr-emo{display:inline-grid;place-items:center;font-size:14px;background:var(--badge,#eeede8)}
+.credit small{color:var(--cr-sub)}
+.credit .cr-reads ol{margin:0;padding-left:18px;color:var(--cr-sub);font-size:12px}
+</style><footer class="credit" data-credit="주전·본부장"><span class="cr-role"><b>주전</b><span class="cr-p"><span class="cr-face cr-emo" title="사진 확인 필요">?</span>AC-19 여기어때RA</span><span class="cr-p"><span class="cr-face cr-emo" title="사진 확인 필요">?</span>AC-18 세시간전RA</span><span class="cr-p"><span class="cr-face cr-emo" title="사진 확인 필요">?</span>AC-20 마이리얼트립RA</span></span><span class="cr-role"><b>검수</b><span class="cr-p"><span class="cr-face cr-emo" title="사진 확인 필요">🛩️</span>AC-01 팻 플린</span></span><span class="cr-role"><b>본부장</b><span class="cr-p"><span class="cr-face cr-emo" title="사진 확인 필요">💯</span>AC-00 알렉스 호르모지</span></span><span class="cr-role"><b>RA</b><small>여기어때RA · 세시간전RA · 마이리얼트립RA · 여행비서RA</small></span><span class="cr-role cr-reads"><b>읽은 자료</b><ol><li>제휴링크_목록.md & 회계부/제휴성과/성과.json</li><li>구마모토_초안_1208/사실표.md & 4박5일 알찬 구마모토 기획</li><li>여행쿠폰함/세사이트_뜯어보기.md</li></ol></span><span class="cr-role"><b>방</b><small>블로그</small></span></footer><!--/작성자띠--></body>
+</html>

@@ -38,6 +38,10 @@ EXTRA = [
      "sub": "렌터카 한 대로 닷새, 웹 매거진 33장",
      "ex": "아소 칼데라 아래 마을에서 성곽 도시까지. 다이칸보 전망대, 다카치호 협곡, 스이젠지 단풍, 숙소와 길까지 한 권으로 엮었어요.",
      "img": "/travel/kumamoto/img/daikanbo_wide.jpg", "date": "2026-12-15", "feat": True},
+    {"sec": "travel", "url": "/travel/coupons/", "title": "여행쿠폰함: 여기어때·클룩·Trip.com 할인코드, 직접 써 본 곳만",
+     "sub": "12월 쿠폰팩 · 교통권 · 호텔 · 구마모토 4박 5일 후기",
+     "ex": "여기어때 매월 1일 쿠폰팩, 클룩·Trip.com·마이리얼트립에서 직접 묵고 타 본 곳만 골라 할인코드와 후기를 한 장에 모았어요.",
+     "img": "/travel/kumamoto/img/takachiho.jpg", "date": "2026-12-13"},
 ]
 
 
@@ -78,6 +82,7 @@ POSTS = [
 ]
 
 POSTS += json.loads((SRC / "essays" / "index.json").read_text())
+POSTS += json.loads((SRC / "kumamoto-index.json").read_text())
 
 HOUSE = ('<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e7ebf4"/>'
          '<circle cx="262" cy="44" r="78" fill="#d6ddee"/><path d="M70 110l60-48 60 48v62H70z" fill="#fff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/>'
@@ -112,6 +117,13 @@ LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="3
         '<path d="M11 17.5c3-3.2 7-3.2 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
 
 EXTRA_CSS = """
+.ph{margin:18px 0}.ph img{width:100%;border-radius:14px;display:block}.ph figcaption{font-size:13px;color:var(--faint);margin-top:6px}
+.ph.hero img{aspect-ratio:16/10;object-fit:cover}
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phgrid .ph{margin:0}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.series a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--sub);text-decoration:none;font-size:13px}
+.series a b{display:block;color:var(--ink);font-size:15px;margin-top:4px}.series a.nx{text-align:right}
+.series a:hover{border-color:var(--gold)}
 .calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);font-weight:600}
 .calc input{font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -399,6 +411,18 @@ def build():
                 '<div class="sub">렌터카로 닷새, 웹 매거진 33장 · 좌우 화살표로 넘겨 보세요</div></div>', km, count=1)
     write("/travel/kumamoto/", km)
     pages.append(("/travel/kumamoto/", "2026-12-15"))
+
+    # 여행쿠폰함: 원본 페이지 + 사이트로 돌아가는 띠
+    cp = (SRC / "coupons.html").read_text()
+    cp = cp.replace('src="img/kuma_d2.jpg"', 'src="/travel/kumamoto/img/takachiho.jpg"').replace("라니아 사진", "직접 찍은 사진")
+    x = next(i for i in EXTRA if i["url"] == "/travel/coupons/")
+    cp = re.sub(r"<title>[^<]*</title>", f'<title>{e(x["title"])} · {SITE["name"]}</title>\n<meta name="description" content="{e(x["ex"])}">'
+                f'\n<link rel="canonical" href="{SITE["url"]}/travel/coupons/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+                f'<meta property="og:image" content="{SITE["url"]}{x["img"]}">', cp, count=1)
+    cp = re.sub(r"(<body[^>]*>)", r'\1<div style="background:#1d2b4f;color:#fff;font:600 14px/1.2 Pretendard,system-ui,sans-serif;padding:10px 16px">'
+                r'<a href="/" style="color:#fff;text-decoration:none">← Plus Ultra</a> · <a href="/travel/" style="color:#c49a3c;text-decoration:none">여행</a></div>', cp, count=1)
+    write("/travel/coupons/", cp)
+    pages.append(("/travel/coupons/", "2026-12-13"))
 
     # 404, robots, sitemap
     write("/404.html", head("/404.html", f"페이지를 찾을 수 없어요 · {SITE['name']}", "없는 페이지") + header() +

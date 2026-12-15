@@ -122,6 +122,13 @@ footer .cp{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;col
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--faint);font-weight:400}}
 @media(prefers-reduced-motion:reduce){.card .img{transition:none}}
 
+.ph{margin:18px 0}.ph img{width:100%;border-radius:14px;display:block}.ph figcaption{font-size:13px;color:var(--faint);margin-top:6px}
+.ph.hero img{aspect-ratio:16/10;object-fit:cover}
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phgrid .ph{margin:0}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.series a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--sub);text-decoration:none;font-size:13px}
+.series a b{display:block;color:var(--ink);font-size:15px;margin-top:4px}.series a.nx{text-align:right}
+.series a:hover{border-color:var(--gold)}
 .calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);font-weight:600}
 .calc input{font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
