@@ -22,7 +22,7 @@
 <section class="hero"><div class="wrap">
 <span class="eyebrow">Plus Ultra · 더 멀리</span>
 <h1>더 멀리 가고, <em>더 잘 사는</em> 노마드의 기록</h1>
-<p>펠리페 2세의 표어 '플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
+<p>'플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
 <div class="chips"><a href="/travel/">여행<span>31</span></a><a href="/notes/">경제 노트<span>18</span></a><a href="/econ/">경제 이슈<span>11</span></a><a href="/invest/">투자<span>6</span></a><a href="/realestate/">부동산<span>1</span></a><a href="/en/">English<span>1</span></a></div>
 </div></section>
 <main class="wrap sec">
@@ -34,5 +34,11 @@
 </div>
 <div class="cp">© 2026 Plus Ultra · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
 </div></footer>
+<script>document.addEventListener('copy',function(ev){var t=String(window.getSelection());if(t.length<40||!ev.clipboardData)return;
+var u=location.href.split('#')[0];ev.clipboardData.setData('text/plain',t+'
+
+출처: Plus Ultra '+u);
+ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/
+/g,'<br>')+'<br><br>출처: <a href="'+u+'">Plus Ultra</a> '+u);ev.preventDefault();});</script>
 </body>
 </html>

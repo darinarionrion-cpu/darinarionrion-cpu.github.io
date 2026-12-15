@@ -32,6 +32,16 @@ SECTIONS = {
     "en": ("English", "Tasting Notes from Seoul, the English edition."),
 }
 
+# 투자 하위 칸. key → (이름, 설명, 글 id 목록 — 경제 이슈 글도 같이 묶어요)
+INVEST_SUBS = {
+    "kr-stocks": ("국내주식", "하이닉스·삼성전자 예상판과 국내 종목 데스크.", ["hynix-forecast", "desk-2026-12-15"]),
+    "us-stocks": ("해외주식", "미국 증시와 거래 제도, 투자자 이야기.", ["us-stocks-23h", "buffett-96", "us-2027-slowdown"]),
+    "kr-indicators": ("국내지표", "금리·환율·수출을 10년 숫자로.", ["rates-10y", "export-2026-11", "won-dollar-1320", "krw-2027"]),
+    "global-indicators": ("해외지표", "미국 물가·금리차·스프레드·반도체 사이클.", ["macro-chain", "ust10y-2027"]),
+    "calendar": ("일정·공모주", "한 달 경제일정과 공모주 청약.", ["econ-calendar"]),
+    "outlook": ("전망·보고서", "옥스퍼드·국책연구원 보고서와 2027년 전망.", ["oxford-2027", "korea-outlook-2027", "us-outlook-2027", "taiwan-kiep"]),
+}
+
 # 크레마노트 밖의 글·페이지. 홈 카드와 목록에 쓰여요.
 EXTRA = [
     {"sec": "travel", "url": "/travel/kumamoto/", "title": "불의 산, 물의 정원 구마모토",
@@ -144,6 +154,9 @@ body{background:var(--bg)}
 .logo b{font-weight:800;letter-spacing:-.02em}
 nav{gap:2px}
 nav a.t{white-space:nowrap;flex:none}
+
+.chart{position:relative}.chart::after{content:'Plus Ultra';position:absolute;right:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d2b4f;opacity:.35;pointer-events:none}
+.chips.subc{margin-top:-6px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
 nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -230,6 +243,9 @@ def footer():
 </div>
 <div class="cp">© 2026 {SITE['name']} · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
 </div></footer>
+<script>document.addEventListener('copy',function(ev){{var t=String(window.getSelection());if(t.length<40||!ev.clipboardData)return;
+var u=location.href.split('#')[0];ev.clipboardData.setData('text/plain',t+'\n\n출처: Plus Ultra '+u);
+ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<br><br>출처: <a href="'+u+'">Plus Ultra</a> '+u);ev.preventDefault();}});</script>
 </body>
 </html>
 """
@@ -296,7 +312,7 @@ def build():
     body = [header(), f"""<section class="hero"><div class="wrap">
 <span class="eyebrow">Plus Ultra · 더 멀리</span>
 <h1>더 멀리 가고, <em>더 잘 사는</em> 노마드의 기록</h1>
-<p>펠리페 2세의 표어 '플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
+<p>'플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
 {chips()}
 </div></section>
 <main class="wrap sec">
@@ -327,6 +343,30 @@ def build():
               f'<main class="wrap"><div class="pagehead"><h1>{name}</h1><p>{e(line)}</p></div>{chips(k)}'
               f'<div class="secT"><h2>{len(lst)}편</h2><span></span></div>{grid}</main>' + footer())
         pages.append((f"/{k}/", TODAY))
+
+    # 투자 하위 칸 페이지
+    byurl = {x["url"]: x for x in items}
+
+    def subchips(cur=""):
+        return '<div class="chips subc"><a href="/invest/"' + (" aria-current=page" if not cur else "") + '>전체</a>' + "".join(
+            f'<a href="/invest/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}<span>{len(v[2])}</span></a>' for k, v in INVEST_SUBS.items()) + "</div>"
+
+    def find(pid):
+        return next((x for x in items if x.get("id") == pid), None)
+
+    for k, (name, line, ids) in INVEST_SUBS.items():
+        lst = [x for x in (find(i) for i in ids) if x]
+        grid = '<div class="grid">' + "".join(card(x) for x in lst) + "</div>"
+        write(f"/invest/{k}/", head(f"/invest/{k}/", f"{name} · 투자 · {SITE['name']}", line) + header("invest") +
+              f'<main class="wrap"><p class="crumb"><a href="/">홈</a> / <a href="/invest/">투자</a> / {name}</p>'
+              f'<div class="pagehead"><h1>{name}</h1><p>{e(line)}</p></div>{subchips(k)}'
+              f'<div class="secT"><h2>{len(lst)}편</h2><span></span></div>{grid}</main>' + footer())
+        pages.append((f"/invest/{k}/", TODAY))
+    # 투자 첫 화면에 하위 칸 줄 끼우기
+    ip = ROOT / "invest" / "index.html"
+    t = ip.read_text()
+    t = t.replace('<div class="secT">', subchips() + '<div class="secT">', 1)
+    ip.write_text(t)
 
     # 크레마노트 글 페이지
     copy_js = ("<script>document.getElementById('copy')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href);"
