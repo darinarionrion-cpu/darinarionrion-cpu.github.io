@@ -294,6 +294,7 @@ def header(cur=""):
         f'<a class="t" href="/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}</a>' for k, v in SECTIONS.items())
     # 여행 바로 뒤에 '여행쿠폰함' 메뉴
     links = links.replace('>여행</a>', '>여행</a><a class="t cp" href="/travel/coupons/">🎟 여행쿠폰함</a>', 1)
+    links = f'<a class="t cp" href="/invest/markets/"{" aria-current=page" if cur == "dash" else ""}>📊 대시보드</a>' + links
     return f"""<header><div class="wrap"><nav>
 <a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
 <div class="navs">{links}<a class="t subbtn" href="/subscribe/"{" aria-current=page" if cur == "subscribe" else ""}>{SUB['trial']}일 무료 체험</a></div>

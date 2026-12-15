@@ -226,6 +226,7 @@ def build():
     stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     css = """<style>
 .mb{--r:#d23c3c;--b:#2f62d6}
+.mb .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.mb .tabs a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}.mb .tabs a.on{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
 .mb .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:8px 0 6px}
 .mb h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.04em;margin:0}
 .mb .lead{color:var(--sub);margin:6px 0 0}
@@ -266,6 +267,7 @@ def build():
 </style>"""
     out = f"""{css}
 <div class="mb">
+<nav class="tabs"><a class="on" href="/invest/markets/">오늘의 지표판</a><a href="/invest/desk-2026-12-15/">투자 데스크 · 차트·채점판·글감 타임라인</a><a href="/invest/hynix-forecast/">하이닉스 내일 예상판</a><a href="/invest/econ-calendar/">경제일정·공모주</a></nav>
 <div class="hd"><div><h1>오늘의 지표판</h1><p class="lead">시장 숫자와 미국 경제 지표를 한 장에. 빨강은 오름, 파랑은 내림이에요.</p></div>
 <span class="live">● 평일 아침 6:40 · 오후 4:10 자동 갱신 · 마지막 {stamp} KST</span></div>
 <h2><span class="no">1</span>한국 시장 <small>코스피 · 반도체 · 환율</small></h2><div class="g">{kr}</div>
