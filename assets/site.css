@@ -164,4 +164,8 @@ background-image:radial-gradient(color-mix(in srgb,var(--brand) 18%,transparent)
 .prose p,.prose li{color:var(--sub)}
 .logo b{white-space:nowrap}
 @media(max-width:640px){nav{flex-wrap:wrap;height:auto;padding:10px 0 4px;row-gap:4px}.navs{width:100%;margin:0 -12px}.navs a.t{font-size:14.5px;padding:8px 12px}}
+.desk{font-family:"Noto Sans KR",Pretendard,sans-serif;color:#1F2A24;background:#F4F5F2;border-radius:20px;padding:28px 28px 40px;display:flex;flex-direction:column;gap:20px;margin-bottom:8px}
+.desk h2{letter-spacing:-.01em}
+@media(max-width:900px){.desk>section{grid-template-columns:minmax(0,1fr)!important}.desk>section[aria-label]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.desk{padding:18px 14px;border-radius:14px}.desk section[aria-label]>div>div:first-child{flex-direction:column;gap:2px}}
 footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}

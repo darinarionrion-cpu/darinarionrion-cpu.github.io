@@ -42,6 +42,10 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "invest", "id": "desk-2026-12-15", "art": "desk", "date": "2026-12-15", "raw": "invest-desk-2026-12-15.html",
+     "title": "12월 15일 투자 데스크: 코스피 −3.46%, 미국 금리 2년, 2027 섹터 글감 6개",
+     "sub": "시장 숫자 5개 · 금리 차트 · 전망 채점 · KDI 10줄",
+     "ex": "코스피·코스닥·나스닥·금·은 숫자, 미국 기준금리와 국채 2년·10년 2년 차트, 반도체부터 로봇까지 2027 섹터 글감 6개와 채점일, KDI 경제동향 12월호 10줄 요약을 한 판에 모았어요."},
     {"sec": "realestate", "id": "us-housing-macro", "art": "house", "date": "2026-12-15",
      "title": "미국 집값은 금리로 읽는다: 거시경제로 보는 부동산 사이트 15곳",
      "sub": "모기지 7.23%, 거래 349만 건, 16년 만의 최저 (2026-12)",
@@ -56,6 +60,14 @@ HOUSE = ('<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-h
          '<path d="M226 152l14-14 12 8 20-26" stroke="#c49a3c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
          '<text x="226" y="122" font-family="Pretendard,sans-serif" font-weight="800" font-size="17" fill="#fff">%</text>'
          '<path d="M40 172h250" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round"/></svg>')
+
+
+DESK = ('<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e6f0ec"/>'
+        '<circle cx="60" cy="170" r="80" fill="#d3e6df"/><rect x="56" y="42" width="208" height="122" rx="12" fill="#fff" stroke="#1d2b4f" stroke-width="4"/>'
+        '<path d="M56 70h208" stroke="#e2e5df" stroke-width="3"/><circle cx="72" cy="56" r="4" fill="#c49a3c"/><circle cx="86" cy="56" r="4" fill="#0f766e"/>'
+        '<path d="M74 140l28-22 22 10 26-34 26 14 28-30 26 8" stroke="#0f766e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M74 148h172" stroke="#1d2b4f" stroke-width="3"/><rect x="226" y="22" width="60" height="34" rx="8" fill="#1d2b4f"/>'
+        '<text x="238" y="45" font-family="Pretendard,sans-serif" font-weight="800" font-size="15" fill="#c49a3c">4.25</text></svg>')
 
 
 def node_extract():
@@ -115,6 +127,10 @@ background-image:radial-gradient(color-mix(in srgb,var(--brand) 18%,transparent)
 .prose p,.prose li{color:var(--sub)}
 .logo b{white-space:nowrap}
 @media(max-width:640px){nav{flex-wrap:wrap;height:auto;padding:10px 0 4px;row-gap:4px}.navs{width:100%;margin:0 -12px}.navs a.t{font-size:14.5px;padding:8px 12px}}
+.desk{font-family:"Noto Sans KR",Pretendard,sans-serif;color:#1F2A24;background:#F4F5F2;border-radius:20px;padding:28px 28px 40px;display:flex;flex-direction:column;gap:20px;margin-bottom:8px}
+.desk h2{letter-spacing:-.01em}
+@media(max-width:900px){.desk>section{grid-template-columns:minmax(0,1fr)!important}.desk>section[aria-label]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.desk{padding:18px 14px;border-radius:14px}.desk section[aria-label]>div>div:first-child{flex-direction:column;gap:2px}}
 footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
 """
 
@@ -177,6 +193,7 @@ def build():
     d = node_extract()
     CATS, NOTES, ART = d["CATS"], d["NOTES"], d["ART"]
     ART["house"] = HOUSE
+    ART["desk"] = DESK
     src = (SRC / "crema-ko.html").read_text()
     css = src[src.find("<style>") + 7:src.find("</style>")]
     (ROOT / "assets").mkdir(exist_ok=True)
@@ -280,7 +297,15 @@ def build():
               f'<main class="wrap narrow" id="post">{t}</main>\n' + copy_js + footer())
         pages.append((x["url"], n.get("date") or TODAY))
 
-    for x in [i for i in items if i.get("own")]:
+    for x in [i for i in items if i.get("raw")]:
+        d = (SRC / x["raw"]).read_text()
+        body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a> / <a href="/{x["sec"]}/">{SECTIONS[x["sec"]][0]}</a> / {e(x["date"])} 투자 데스크</p>'
+                f'{d}<p class="disc" style="max-width:none">이 페이지는 {e(x["date"])} 기준 스냅숏이에요. 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p></main>')
+        fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap">\n'
+        write(x["url"], head(x["url"], f"{x['title']} · {SITE['name']}", x["ex"], extra=fonts) + header(x["sec"]) + body + footer())
+        pages.append((x["url"], x["date"]))
+
+    for x in [i for i in items if i.get("own") and not i.get("raw")]:
         t = (SRC / "posts" / f"{x['id']}.html").read_text()
         t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + art(m.group(2)) + "</div>", t)
         rel = [i for i in items if i is not x and (i["sec"] == x["sec"] or i["sec"] == "notes" and i["note"]["cat"] == "mkt")][:3]
