@@ -28,6 +28,18 @@ TICKERS = {  # 우리 id: (야후 기호, 파일)
     "DJI": ("%5EDJI", "markets_series.json"),
     "EWY": ("EWY", "markets_series.json"),
     "US10Y_Y": ("%5ETNX", "markets_series.json"),
+    "KPI200": ("%5EKS200", "markets_series.json"),
+    "KTB3Y": ("KR3YT=RR", "markets_series.json"),
+    "KTB10Y": ("KR10YT=RR", "markets_series.json"),
+    "JPYKRW": ("JPYKRW=X", "markets_series.json"),
+    "K_SEMCO": ("009150.KS", "markets_series.json"),
+    "K_HANMI": ("042700.KS", "markets_series.json"),
+    "K_HYUNDAI": ("005380.KS", "markets_series.json"),
+    "K_LGES": ("373220.KS", "markets_series.json"),
+    "K_SAMBIO": ("207940.KS", "markets_series.json"),
+    "K_HANWHA": ("012450.KS", "markets_series.json"),
+    "K_DOOSAN": ("034020.KS", "markets_series.json"),
+    "K_NAVER": ("035420.KS", "markets_series.json"),
 }
 # FRED(미국 연준 경제자료) 월·분기 지표 → tools/data/macro/<id>.csv 통째로 새로 받기
 FRED_IDS = ["CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "UNRATE", "PAYEMS", "A191RL1Q225SBEA",
@@ -156,7 +168,7 @@ def stooq(sym):
 
 
 CNBC = {"SOX": ".SOX", "MU": "MU", "DEXKOUS": "KRW=", "SP500": ".SPX", "NASDAQCOM": ".IXIC", "DJI": ".DJI",
-        "VIXCLS": ".VIX", "GOLD": "@GC.1", "DCOILWTICO": "@CL.1", "DXY": ".DXY", "EWY": "EWY"}
+        "VIXCLS": ".VIX", "GOLD": "@GC.1", "DCOILWTICO": "@CL.1", "DXY": ".DXY", "EWY": "EWY", "KTB3Y": "KR3YT=RR", "KTB10Y": "KR10YT=RR", "JPYKRW": "JPYKRW="}
 _cnbc = None
 
 
@@ -176,7 +188,9 @@ def cnbc(sid):
     return {d: v} if len(d) == 10 else {}
 
 
-NAVER = {"HYNIX": "000660", "SEC": "005930", "KOSPI": "KOSPI", "KOSDAQ": "KOSDAQ"}
+NAVER = {"HYNIX": "000660", "SEC": "005930", "KOSPI": "KOSPI", "KOSDAQ": "KOSDAQ", "KPI200": "KPI200",
+         "K_SEMCO": "009150", "K_HANMI": "042700", "K_HYUNDAI": "005380", "K_LGES": "373220", "K_SAMBIO": "207940",
+         "K_HANWHA": "012450", "K_DOOSAN": "034020", "K_NAVER": "035420"}
 STOOQ = {"SOX": "^sox", "MU": "mu.us", "DEXKOUS": "usdkrw", "SP500": "^spx", "NASDAQCOM": "^ndq", "DJI": "^dji",
          "EWY": "ewy.us", "GOLD": "gc.f", "DCOILWTICO": "cl.f", "DXY": "dx.f", "VIXCLS": "^vix"}
 
@@ -214,7 +228,7 @@ def main():
             continue
         # 장중 값이 섞이지 않도록 오늘 날짜(해당 시장 기준)는 장 마감 뒤에만 반영:
         # 야후는 마감 전엔 오늘 칸을 현재가로 채우므로, 한국 종목은 15:40 KST 전이면 오늘 칸을 뺌.
-        if sym.endswith(".KS") or sym in ("%5EKS11", "%5EKQ11"):
+        if sym.endswith(".KS") or sym in ("%5EKS11", "%5EKQ11", "%5EKS200"):
             now_kst = datetime.now(timezone(timedelta(hours=9)))
             if now_kst.hour * 60 + now_kst.minute < 15 * 60 + 40:
                 got.pop(now_kst.date().isoformat(), None)

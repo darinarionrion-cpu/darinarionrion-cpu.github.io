@@ -130,15 +130,22 @@ def build():
     fedt = fred("DFEDTARU")
 
     # ── 1. 시장 카드
-    kr = "".join([card("코스피", "KOSPI", dec=2, src="Yahoo Finance"), card("코스닥", "KOSDAQ", dec=2, src="Yahoo Finance"),
+    kr = "".join([card("코스피", "KOSPI", dec=2, src="시세"), card("코스닥", "KOSDAQ", dec=2, src="시세"),
                   card("SK하이닉스", "HYNIX", unit="원", dec=0, src="KRX 종가"), card("삼성전자", "SEC", unit="원", dec=0, src="KRX 종가"),
-                  card("원/달러", "DEXKOUS", unit="원", dec=2, src="Yahoo Finance"),
-                  card("한국 ETF (EWY)", "EWY", pre="$", dec=2, src="뉴욕 상장 · Yahoo Finance", tag="밤사이 한국")])
-    us = "".join([card("S&P 500", "SP500", src="Yahoo Finance"), card("나스닥", "NASDAQCOM", src="Yahoo Finance"),
-                  card("다우", "DJI", src="Yahoo Finance"), card("필라델피아 반도체", "SOX", src="Yahoo Finance"),
-                  card("마이크론", "MU", pre="$", src="Yahoo Finance"), card("VIX 공포지수", "VIXCLS", src="Yahoo Finance")])
-    cm = "".join([card("WTI 원유", "DCOILWTICO", pre="$", src="Yahoo Finance"), card("금", "GOLD", pre="$", src="Yahoo Finance"),
-                  card("달러인덱스", "DXY", src="Yahoo Finance"), card("미국채 10년", "DGS10", unit="%", src="FRED", pct=False),
+                  card("원/달러", "DEXKOUS", unit="원", dec=2, src="시세"),
+                  card("한국 ETF (EWY)", "EWY", pre="$", dec=2, src="뉴욕 상장", tag="밤사이 한국"),
+                  card("코스피200", "KPI200", src="네이버 금융"),
+                  card("국고채 3년", "KTB3Y", unit="%", dec=3, src="CNBC", pct=False),
+                  card("국고채 10년", "KTB10Y", unit="%", dec=3, src="CNBC", pct=False),
+                  card("원/엔 (100엔)", "JPYKRW", unit="원", dec=2, src="CNBC")])
+    big = "".join(card(n, k, unit="원", dec=0, src="KRX 종가") for n, k in [
+        ("삼성전기", "K_SEMCO"), ("한미반도체", "K_HANMI"), ("현대차", "K_HYUNDAI"), ("LG에너지솔루션", "K_LGES"),
+        ("삼성바이오로직스", "K_SAMBIO"), ("한화에어로스페이스", "K_HANWHA"), ("두산에너빌리티", "K_DOOSAN"), ("NAVER", "K_NAVER")])
+    us = "".join([card("S&P 500", "SP500", src="시세"), card("나스닥", "NASDAQCOM", src="시세"),
+                  card("다우", "DJI", src="시세"), card("필라델피아 반도체", "SOX", src="시세"),
+                  card("마이크론", "MU", pre="$", src="시세"), card("VIX 공포지수", "VIXCLS", src="시세")])
+    cm = "".join([card("WTI 원유", "DCOILWTICO", pre="$", src="시세"), card("금", "GOLD", pre="$", src="시세"),
+                  card("달러인덱스", "DXY", src="시세"), card("미국채 10년", "DGS10", unit="%", src="FRED", pct=False),
                   card("미국채 2년", "DGS2", unit="%", src="FRED", pct=False),
                   card("하이일드 스프레드", "BAMLH0A0HYM2", unit="%", src="FRED · 높을수록 불안", pct=False)])
 
@@ -262,12 +269,13 @@ def build():
 <div class="hd"><div><h1>오늘의 지표판</h1><p class="lead">시장 숫자와 미국 경제 지표를 한 장에. 빨강은 오름, 파랑은 내림이에요.</p></div>
 <span class="live">● 평일 아침 6:40 · 오후 4:10 자동 갱신 · 마지막 {stamp} KST</span></div>
 <h2><span class="no">1</span>한국 시장 <small>코스피 · 반도체 · 환율</small></h2><div class="g">{kr}</div>
+<h2><span class="no">1-2</span>한국 대형주 <small>반도체 · 자동차 · 2차전지 · 바이오 · 방산 · 원전 · 인터넷</small></h2><div class="g">{big}</div>
 <h2><span class="no">2</span>미국 시장 <small>밤사이 뉴욕</small></h2><div class="g">{us}</div>
 <h2><span class="no">3</span>원자재 · 금리 · 신용 <small>돈의 값</small></h2><div class="g">{cm}</div>
 <h2><span class="no">4</span>물가 <small>4계절 판의 세로축</small></h2><div class="g">{infl}</div>
 <h2><span class="no">5</span>성장 · 고용 <small>4계절 판의 가로축</small></h2><div class="g">{grow}</div>
 <h2><span class="no">6</span>세 장의 판 <small>지금 경제는 어디쯤</small></h2><div class="pns">{four}{money}{rg}</div>
-<p class="note">작은 그래프는 최근 60거래일이에요. 기준 날짜가 지표마다 달라요(한국 장은 오후, 미국 장은 다음 날 아침에 갱신). 숫자 출처: Yahoo Finance, FRED(미국 세인트루이스 연준), BLS, BEA.
+<p class="note">작은 그래프는 최근 60거래일이에요. 기준 날짜가 지표마다 달라요(한국 장은 오후, 미국 장은 다음 날 아침에 갱신). 숫자 출처: 시세, FRED(미국 세인트루이스 연준), BLS, BEA.
 <br><a href="/invest/hynix-forecast/">하이닉스·삼성 내일 예상판 →</a> · <a href="/invest/rates-10y/">금리 10년 →</a> · <a href="/invest/macro-chain/">지표 6개 10년 그래프 →</a></p>
 </div>"""
     (ROOT / "src" / "markets-board.html").write_text(out)
