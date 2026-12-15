@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>디자인 시안 3가지 · Plus Ultra</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&family=Gowun+Dodum&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:#eee}
+.lab{max-width:1100px;margin:0 auto;padding:28px 20px 8px;font-weight:800;font-size:22px}.lab small{display:block;font-weight:500;font-size:14px;color:#555;margin-top:4px}
+.sw{display:flex;gap:6px;margin-top:8px}.sw i{width:34px;height:34px;border-radius:8px;border:1px solid #0002;display:inline-block}
+.d{max-width:1100px;margin:10px auto 40px;overflow:hidden;border-radius:14px;box-shadow:0 10px 30px #0002}
+.d img{display:block;width:100%;height:100%;object-fit:cover}
+/* A 블랙 에디션 */
+.A{background:#0b0b0c;color:#f2f2f2}
+.A .bar{background:#c49a3c;color:#0b0b0c;font-weight:800;font-size:13px;text-align:center;padding:8px}
+.A .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid #222}
+.A .lg{font-weight:900;letter-spacing:.18em;font-size:18px}.A .nv{display:flex;gap:22px;font-size:14px;color:#aaa}.A .nv b{color:#fff}
+.A .hero{display:grid;grid-template-columns:1.3fr 1fr;min-height:380px}
+.A .hero .t{padding:40px 36px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.A .k{font-size:12px;letter-spacing:.2em;color:#c49a3c;font-weight:800}
+.A h1{font-size:44px;line-height:1.12;margin:0;font-weight:900;letter-spacing:-.04em}
+.A .t p{color:#aaa;margin:0}
+.A .shelf{padding:30px 28px}.A .shelf h2{font-size:20px;margin:0 0 16px}.A .shelf h2 span{color:#c49a3c}
+.A .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.A .c .im{aspect-ratio:3/4;border-radius:6px;overflow:hidden;position:relative}
+.A .c .im b{position:absolute;left:12px;bottom:10px;font-size:20px;font-weight:900;text-shadow:0 2px 8px #000}
+.A .c p{font-size:13px;color:#aaa;margin:8px 0 0}
+.A .num{aspect-ratio:3/4;border-radius:6px;background:#141416;border:1px solid #2a2a2d;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.A .num b{font-size:46px;color:#ff4d3d;font-weight:900;letter-spacing:-.03em}.A .num small{color:#888}
+.A .ch{padding:6px 28px 36px;border-top:1px solid #222}.A .ch h3{font-size:13px;letter-spacing:.2em;color:#c49a3c;margin:26px 0 6px}.A .ch h4{font-size:26px;margin:0}
+/* B 페이퍼 저널 */
+.B{background:#fff1e5;color:#33302e}
+.B .bar{background:#33302e;color:#fff1e5;font-size:13px;text-align:center;padding:8px}
+.B .hd{text-align:center;padding:22px 28px 10px;border-bottom:3px double #33302e}
+.B .lg{font-family:'Noto Serif KR',serif;font-weight:900;font-size:38px;letter-spacing:-.02em}
+.B .nv{display:flex;justify-content:center;gap:24px;font-size:14px;padding:10px 0;border-bottom:1px solid #ccc1b7}
+.B .hero{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;padding:28px}
+.B .k{font-size:13px;color:#990f3d;font-weight:800}
+.B h1{font-family:'Noto Serif KR',serif;font-size:38px;line-height:1.2;margin:8px 0}
+.B .t p{font-size:17px;line-height:1.7;color:#4d4845}
+.B .im{aspect-ratio:16/10}
+.B .shelf{padding:0 28px 28px}.B .shelf h2{font-family:'Noto Serif KR',serif;font-size:20px;border-top:4px solid #33302e;padding-top:10px}
+.B .row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.B .c{border-top:1px solid #ccc1b7;padding-top:10px}.B .c .im{aspect-ratio:4/3;margin-bottom:8px}.B .c b{font-family:'Noto Serif KR',serif;font-size:17px;display:block}.B .c p{font-size:13px;color:#66605c;margin:6px 0 0}
+.B .num b{font-family:'Noto Serif KR',serif;font-size:44px;color:#0d7680;display:block}
+.B .ch{padding:0 28px 30px}.B .ch h3{color:#990f3d;font-size:14px;margin:0}.B .ch h4{font-family:'Noto Serif KR',serif;font-size:26px;margin:4px 0}
+/* C 노트 & 손글씨 */
+.C{background:#fbf8f1;color:#3a3430}
+.C .bar{background:#fbf8f1;color:#d9342b;font-size:13px;text-align:center;padding:10px;border-bottom:1px dashed #e0d6c6}
+.C .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+.C .lg{font-family:'Gowun Dodum',sans-serif;font-size:24px}.C .lg:before{content:"●";color:#d9342b;margin-right:6px}
+.C .nv{display:flex;gap:18px;font-size:14px}.C .nv span{padding:6px 12px;border-radius:99px;background:#fff;border:1px solid #eadfcd}
+.C .hero{margin:6px 30px;background:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;border:1px solid #efe6d6}
+.C .k{font-family:'Gowun Dodum';color:#d9342b;font-size:15px}
+.C h1{font-family:'Gowun Dodum',sans-serif;font-size:34px;line-height:1.35;margin:8px 0;font-weight:400}
+.C .t p{line-height:1.9;color:#6b625a}
+.C .im{border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+.C .shelf{padding:26px 30px}.C .shelf h2{font-family:'Gowun Dodum';font-weight:400;font-size:22px}.C .shelf h2:after{content:"";display:block;width:40px;height:3px;background:#d9342b;border-radius:3px;margin-top:6px}
+.C .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.C .c{background:#fff;border-radius:16px;padding:10px;border:1px solid #efe6d6}.C .c .im{aspect-ratio:4/3;border-radius:12px}.C .c b{display:block;margin:8px 4px 0;font-size:15px}.C .c p{margin:4px;font-size:13px;color:#8a7f74}
+.C .num{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.C .num b{font-family:'Gowun Dodum';font-size:44px;color:#d9342b}
+.C .ch{padding:0 30px 30px}.C .ch h3{font-family:'Gowun Dodum';color:#d9342b;margin:0;font-weight:400}.C .ch h4{font-family:'Gowun Dodum';font-weight:400;font-size:26px;margin:4px 0}
+@media(max-width:720px){.A .hero,.B .hero,.C .hero{grid-template-columns:1fr}.A .row,.B .row,.C .row{grid-template-columns:1fr 1fr}.A .nv,.B .nv,.C .nv{display:none}.A h1{font-size:32px}}
+</style></head><body>
+
+<div class="lab">지금 사이트 키 컬러 5개<small>남색 #1d2b4f · 금색 #c49a3c · 잉크 #151823 · 종이 #f6f4ef · 선 #e8e4da (바탕 흰색)</small>
+<div class="sw"><i style="background:#1d2b4f"></i><i style="background:#c49a3c"></i><i style="background:#151823"></i><i style="background:#f6f4ef"></i><i style="background:#e8e4da"></i></div></div>
+
+<div class="lab">A. 블랙 에디션<small>롱블랙·뉴스픽스처럼 검정 바탕 + 금색 하나 + 숫자만 빨강. 사진 크게, 제목 굵게. 엣지 제일 셈.</small>
+<div class="sw"><i style="background:#0b0b0c"></i><i style="background:#c49a3c"></i><i style="background:#ff4d3d"></i><i style="background:#f2f2f2"></i><i style="background:#141416"></i></div></div>
+<div class="d A">
+<div class="bar">7일 무료 체험 · 일요일 저녁 주간 리포트 →</div>
+<div class="hd"><span class="lg">PLUS ULTRA</span><span class="nv"><b>여행</b><span>경제</span><span>투자</span><span>지표판</span><span>료칸</span></span></div>
+<div class="hero"><div class="im"><img src="/travel/kumamoto/img/daikanbo_wide.jpg" alt=""></div>
+<div class="t"><span class="k">THE LONG READ · 구마모토</span><h1>불의 산,<br>물의 정원</h1><p>렌터카 한 대로 닷새, 294km. 아소 칼데라에서 성곽 도시까지.</p></div></div>
+<div class="shelf"><h2>퇴근 뒤 <span>혼자 읽고 싶은</span> 당신께</h2><div class="row">
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/takachiho.jpg" alt=""><b>다카치호</b></div><p>물이 오래 걸어 낸 길</p></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/n0675.jpg" alt=""><b>마쓰야 벳칸</b></div><p>스이젠지 옆 료칸의 밤</p></div>
+<div class="num"><small>SK하이닉스 내일 예상</small><b>1,150,000</b><small>밤사이 SOX·마이크론으로 계산</small></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/p17.jpg" alt=""><b>온천 마을 8곳</b></div><p>구로카와 입탕 수첩</p></div>
+</div></div>
+<div class="ch"><h3>CHAPTER 1.</h3><h4>원두 31만 알을 갈았더니 17잔이 나왔대요</h4></div>
+</div>
+
+<div class="lab">B. 페이퍼 저널<small>FT·기내지(모닝캄)처럼 연어색 종이 + 명조 제목 + 자주색·청록 포인트. 격조 있는 잡지 느낌.</small>
+<div class="sw"><i style="background:#fff1e5"></i><i style="background:#33302e"></i><i style="background:#990f3d"></i><i style="background:#0d7680"></i><i style="background:#ccc1b7"></i></div></div>
+<div class="d B">
+<div class="bar">일요일 저녁, 한 주의 숫자를 메일로 · 7일 무료</div>
+<div class="hd"><div class="lg">Plus Ultra</div></div>
+<div class="nv"><span>여행</span><span>경제 노트</span><span>경제 이슈</span><span>투자</span><span>지표판</span><span>료칸·온천</span></div>
+<div class="hero"><div class="t"><span class="k">커버스토리 · 구마모토</span><h1>불의 산, 물의 정원 구마모토</h1><p>아소 칼데라 아래 마을에서 성곽 도시까지. 닷새 동안 294km를 달리며 본 풍경과 그 뒤의 숫자들.</p></div>
+<div class="im"><img src="/travel/kumamoto/img/daikanbo_wide.jpg" alt=""></div></div>
+<div class="shelf"><h2>이번 호</h2><div class="row">
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/takachiho.jpg" alt=""></div><b>물이 오래 걸어 낸 길</b><p>다카치호 협곡</p></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/n0675.jpg" alt=""></div><b>스이젠지 옆 료칸의 밤</b><p>마쓰야 벳칸</p></div>
+<div class="c num"><b>3.0%</b><p>옥스퍼드가 본 2027 세계 성장</p></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/p17.jpg" alt=""></div><b>온천 마을 여덟 곳</b><p>구로카와 입탕 수첩</p></div>
+</div></div>
+<div class="ch"><h3>제1장</h3><h4>원두 31만 알을 갈았더니 17잔이 나왔대요</h4></div>
+</div>
+
+<div class="lab">C. 노트 & 손글씨<small>호보니치처럼 따뜻한 미색 + 빨간 점 하나 + 둥근 카드, 손글씨 느낌 제목. 편하게 오래 읽히는 쪽.</small>
+<div class="sw"><i style="background:#fbf8f1"></i><i style="background:#d9342b"></i><i style="background:#3a3430"></i><i style="background:#ffffff"></i><i style="background:#eadfcd"></i></div></div>
+<div class="d C">
+<div class="bar">✎ 일요일 저녁, 한 주 숫자 편지 · 7일 무료로 받아 보기</div>
+<div class="hd"><span class="lg">플루스 울트라</span><span class="nv"><span>여행</span><span>경제</span><span>투자</span><span>료칸</span></span></div>
+<div class="hero"><div class="t"><span class="k">오늘의 한 편</span><h1>불의 산, 물의 정원<br>구마모토 닷새</h1><p>렌터카 한 대로 294km. 아소 칼데라 아래 마을에서 성곽 도시까지, 천천히 적어 둔 여행 노트예요.</p></div>
+<div class="im"><img src="/travel/kumamoto/img/daikanbo_wide.jpg" alt=""></div></div>
+<div class="shelf"><h2>이번 주에 읽기 좋은 것</h2><div class="row">
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/takachiho.jpg" alt=""></div><b>물이 오래 걸어 낸 길</b><p>다카치호 협곡</p></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/n0675.jpg" alt=""></div><b>료칸의 밤</b><p>마쓰야 벳칸</p></div>
+<div class="c num"><b>18곳</b><p>구마모토 사우나 도장 깨기</p></div>
+<div class="c"><div class="im"><img src="/travel/kumamoto/img/p17.jpg" alt=""></div><b>온천 마을 여덟 곳</b><p>구로카와 입탕 수첩</p></div>
+</div></div>
+<div class="ch"><h3>첫 번째 이야기</h3><h4>원두 31만 알을 갈았더니 17잔이 나왔대요</h4></div>
+</div>
+</body></html>
