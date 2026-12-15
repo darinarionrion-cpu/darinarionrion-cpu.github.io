@@ -177,6 +177,34 @@ LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="3
         '<path d="M11 17.5c3-3.2 7-3.2 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
 
 EXTRA_CSS = """
+/* ── 블랙 에디션 (12/15): 검정 바탕 + 주제별 색 ── */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f1f1f3;--sub:#a9a9b0;--faint:#7c7c84;--line:#26262b;--soft:#141417;--leafbg:#141417;--acc:#c49a3c;--gold:var(--acc);--brand:#f1f1f3;--red:#ff4d3d}
+body[data-sec=travel]{--acc:#19c39a}body[data-sec=econ]{--acc:#e0457b}body[data-sec=invest]{--acc:#ff7a1a}body[data-sec=re]{--acc:#c6f432}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,.logo b,.feat h2,.card h3,.secT h2,.pagehead h1,.post h1,.mb h1,.mb h2,.pn h3{font-family:Paperlogy,Pretendard,sans-serif;font-weight:800;letter-spacing:-.02em}
+.kc b,.mb .mc .v,.mb .mc .ch,.nums b,.n,td.r,.calc input{font-family:"IBM Plex Mono",Pretendard,monospace;letter-spacing:-.02em}
+.kc b{color:var(--acc)}
+blockquote,.q,.post blockquote{font-family:"Noto Serif KR",serif;font-weight:500;border-left:3px solid var(--acc);padding-left:16px;color:#e6e6ea}
+.eyebrow,.badge,.meta .c,.k,.sub .c{font-family:Paperlogy,sans-serif;letter-spacing:.18em;color:var(--acc)}
+header{background:#0b0b0c;border-bottom:1px solid var(--line)}
+.logo b{color:#fff}.navs a.t{color:#bdbdc4}.navs a.t[aria-current]{color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+nav a.t.cp{color:var(--acc)}.subbtn{background:var(--acc)!important;color:#0b0b0c!important}
+a{color:inherit}.post a,.prose a{color:var(--acc)}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent),#0b0b0c!important}
+.hero em,.hero h1 em{background:none!important;color:var(--acc)!important;font-style:normal}
+.sub,.post h1 .sub{color:var(--acc)!important}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:12px}
+.card,.feat,.rel a{background:transparent}.card .img,.feat .img,.rel .img{border-radius:8px;background:#141417}
+.chips a{background:#141417;border-color:var(--line);color:#ddd}.chips a[aria-current]{background:var(--acc)!important;color:#0b0b0c!important;border-color:var(--acc)}
+.sum,.disc,.empty,.bars,.aff-d{background:#141417!important;color:var(--sub)}
+.mb .mc,.mb .pn,.chart,.aff,.calc input{background:#121215!important;border-color:var(--line)!important;color:var(--ink)}
+.mb .tabs a.on{background:var(--acc)!important;color:#0b0b0c!important;border-color:var(--acc)!important}
+.mb .q{background:#141417;border-color:var(--line);color:#888}.mb .q.on{background:color-mix(in srgb,var(--acc) 18%,#141417);color:#fff}
+.mb .live{background:#141417;border-color:var(--line);color:var(--acc)}
+table th{background:#141417;color:#ddd}table td{border-color:var(--line)}
+footer{background:#08080a!important;border-top:1px solid var(--line)}
+.chart svg text{fill:#a9a9b0}.chart::after{color:#fff}
+
 .navs a.subbtn{background:var(--gold);color:#fff;border-radius:999px;font-weight:700;margin-left:6px}
 .navs a.subbtn:hover{filter:brightness(1.05)}
 @media(max-width:640px){nav{position:relative}.navs a.t.subbtn{position:absolute;right:0;top:12px;font-size:13px;padding:7px 12px;margin:0}}
@@ -283,6 +311,8 @@ def head(path, title, desc, img=None, extra=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 {og}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {extra}</head>
 <body>
@@ -334,7 +364,12 @@ ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;'
 """
 
 
+SEC_OF = [("/travel/", "travel"), ("/notes/", "econ"), ("/econ/", "econ"), ("/invest/", "invest"), ("/realestate/", "re")]
+
+
 def write(path, text):
+    sec = next((v for k, v in SEC_OF if path.startswith(k)), "home")
+    text = text.replace("<body>", f'<body data-sec="{sec}">', 1)
     p = ROOT / path.lstrip("/")
     if path.endswith("/"):
         p = p / "index.html"
@@ -368,8 +403,7 @@ def build():
         items.append({"sec": "notes", "url": f"/notes/{n['id']}/", "title": n["title"], "sub": n.get("sub", ""),
                       "ex": n.get("ex", ""), "art": n["art"], "date": n.get("date", ""), "cat": CATS[n["cat"]], "note": n})
 
-    PAL = [("#1d2b4f", "#c49a3c", "#ffffff"), ("#e8f3ef", "#0f766e", "#12312b"), ("#fbf1e4", "#b45309", "#3b2410"),
-           ("#eef1fb", "#2f62d6", "#18223f"), ("#fdecec", "#d23c3c", "#3a1414"), ("#f3effa", "#6d4bd1", "#241a3d")]
+    SECACC = {"travel": "#19c39a", "notes": "#e0457b", "econ": "#e0457b", "invest": "#ff7a1a", "realestate": "#c6f432"}
 
     def keynum(x):
         if x.get("own") and not x.get("raw"):
@@ -382,8 +416,7 @@ def build():
         return m.group(0).strip() if m else ""
 
     def typo(x):
-        h = sum(map(ord, x.get("id", x["title"]))) % len(PAL)
-        bg, ac, ink = PAL[h]
+        bg, ac, ink = "#141417", SECACC.get(x["sec"], "#c49a3c"), "#f1f1f3"
         num = keynum(x)[:12]
         lab = (x.get("sub") or x.get("cat") or "").split("·")[0].strip()[:18]
         words, lines, cur = x["title"].replace(":", " ").split(), [], ""
@@ -402,7 +435,7 @@ def build():
                 f'<rect width="400" height="250" fill="{bg}"/><circle cx="350" cy="40" r="90" fill="{ac}" opacity=".12"/>'
                 f'<rect x="28" y="28" width="{min(300, 16 + len(lab) * 14)}" height="28" rx="14" fill="{ac}" opacity=".16"/>'
                 f'<text x="42" y="47" font-size="14" font-weight="700" fill="{ac}">{e(lab)}</text>'
-                f'<text x="26" y="{128 if num else 0}" font-size="{fs}" font-weight="800" fill="{ac}" letter-spacing="-2">{e(num)}</text>{t}</svg>')
+                f'<text x="26" y="{128 if num else 0}" font-size="{fs}" font-weight="700" fill="{ac}" letter-spacing="-2" font-family="IBM Plex Mono,monospace">{e(num)}</text>{t}</svg>')
 
     def thumb(x):
         if x.get("img"):
@@ -555,7 +588,7 @@ def build():
         if box:
             t = t.replace('<h2>함께 읽으면 좋은 글</h2>', box + '\n<h2>함께 읽으면 좋은 글</h2>', 1)
             t = re.sub(r'(<div class="by">.*?</div>)', lambda m: m.group(1) + DISCLOSE, t, count=1, flags=re.S)
-        t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + art(m.group(2)) + "</div>", t)
+        t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + (typo(x) if "hero-art" in m.group(1) else art(m.group(2))) + "</div>", t)
         rel = [i for i in items if i is not x and (i["sec"] == x["sec"] or i["sec"] == "notes" and i["note"]["cat"] == "mkt")][:3]
         t = t.replace('<div class="rel" id="rel"></div>', '<div class="rel" id="rel">' + "".join(
             f'<a href="{r["url"]}"><div class="img">{thumb(r)}</div><span class="meta"><span class="c">{e(r["cat"])}</span></span><b>{e(r["title"])}</b></a>' for r in rel) + "</div>")
