@@ -521,7 +521,7 @@ def oxford():
 
 
 
-# ───────────────────────── 5. 이은택식 지표 그래프 ─────────────────────────
+# ───────────────────────── 5. 전문가 지표 6개 그래프 ─────────────────────────
 def fred(name):
     d = {}
     for line in (DATA / "macro" / f"{name}.csv").read_text().splitlines()[1:]:
@@ -613,11 +613,11 @@ def macro():
     c6 = chart([("Baa 회사채 − 10년물 %p", "#b91c1c", baa)], start="2016-10", end="2026-12", label="회사채 스프레드 10년", ldec=1)
     lc, lk, ls, lsx, lsp, lb, lo, lhy = last(cm), last(ck), last(sticky), last(sticky_xs), last(spread), last(baa), last(orders), last(hy)
     body = top("물가·금리·반도체 지표 그래프", "물가·금리·반도체를 한 줄로 잇는 지표 6개, 10년 그래프로 보기",
-               "KB증권 이은택 연구원 리포트에 자주 나오는 지표를 FRED 숫자로 다시 그렸어요", "desk", 7, "2026-12-15") + f"""
+               "전문가들이 즐겨 보는 지표를 미국 연준 숫자(FRED)로 10년치 그렸어요", "desk", 7, "2026-12-15") + f"""
 <div class="sum">
 <h2>핵심 요약</h2>
 <ul>
-<li>KB증권 이은택 연구원은 "자금조달 ← 자본공급자 ← 금리 ← 인플레이션" 순서로 시장을 읽어요. 물가가 금리를 움직이고, 금리가 돈 빌려주는 쪽의 태도를 바꾸고, 그게 AI·반도체 투자 자금에 닿는다는 거예요.</li>
+<li>시장을 읽는 사람들은 "인플레이션 → 금리 → 돈 빌려주는 쪽(자본공급자) → 자금조달" 순서로 많이 봐요. 물가가 금리를 움직이고, 금리가 돈 빌려주는 쪽의 태도를 바꾸고, 그게 AI·반도체 투자 자금에 닿는다는 거예요.</li>
 <li>그 순서에 나오는 지표 6개를 미국 연준 데이터(FRED)로 10년치 다시 그렸어요.</li>
 <li>최근 숫자: CPI 전월비 {lc[1]:.2f}%({lc[0]}), 끈적한 물가(주거비 제외) {lsx[1]:.1f}%, 장단기 금리차 {lsp[1]:+.2f}%p, 하이일드 스프레드 {lhy[1]:.2f}%p.</li>
 <li>반도체지수 전년비가 꺾일 때 하이일드 스프레드가 같이 벌어지는지가 핵심 확인 포인트예요.</li>
@@ -664,7 +664,7 @@ def macro():
 </div>
 
 <h2>자주 묻는 질문</h2>
-<details><summary>이은택 연구원 리포트 원문은 어디서 보나요?</summary><p>KB증권 리서치(KB Think)에서 볼 수 있어요. 이 글은 리포트를 옮긴 게 아니라, 리포트에 자주 나오는 공개 지표를 다시 그린 거예요.</p></details>
+<details><summary>왜 이 6개인가요?</summary><p>물가가 금리를 움직이고, 금리가 돈 빌려주는 쪽의 태도를 바꾸고, 그게 반도체 같은 투자 자금에 닿는 순서를 한 줄로 볼 수 있는 공개 지표들이에요. 증권사 리서치와 운용역들이 자주 보는 것들이에요.</p></details>
 <details><summary>숫자는 언제 새로 넣나요?</summary><p>미국 물가 발표(매달 중순) 뒤에 새로 넣어요.</p></details>
 """ + tail([
         '<a href="https://fred.stlouisfed.org/series/CPIAUCSL">FRED, CPIAUCSL·CPILFESL (미국 노동통계국)</a>',
@@ -672,7 +672,7 @@ def macro():
         '<a href="https://fred.stlouisfed.org/series/DGS10">FRED, DGS10·DGS2</a> · <a href="https://fred.stlouisfed.org/series/BAA10Y">BAA10Y</a> · <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">ICE BofA 하이일드 스프레드</a>',
         '<a href="https://fred.stlouisfed.org/series/AMTMNO">FRED, 제조업 신규주문 AMTMNO (미국 인구조사국)</a>',
         "필라델피아 반도체지수(SOX) 일별 종가",
-        '<a href="https://kbthink.com/">KB증권 리서치</a>',
+
     ])
     (OUT / "macro-chain.html").write_text(body)
 
