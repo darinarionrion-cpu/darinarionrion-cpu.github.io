@@ -88,7 +88,7 @@ def mlabel(k, q=False):
 def mcard(name, d, unit="%", dec=1, src="", q=False, up_bad=True, fmtv=None, note=""):
     """월·분기 지표 카드: 값 + 직전 대비 화살표 + 두 점 선."""
     if len(d) < 2:
-        return f'<div class="mc mm"><div class="nm">{e(name)}</div><div class="v muted">자동 갱신 뒤 채워져요</div><div class="ft">{e(src)}</div></div>'
+        return ""
     ks = sorted(d)
     last, prev = d[ks[-1]], d[ks[-2]]
     ch = last - prev
@@ -154,7 +154,8 @@ def build():
     def chg(d, n):
         ks = sorted(d)
         return d[ks[-1]] - d[ks[-1 - n]] if len(ks) > n else 0
-    g = (1 if chg(gdp, 1) > 0 else -1) + (1 if chg(unrate, 3) < 0 else -1 if chg(unrate, 3) > 0 else 0)
+    nfp3 = sum(nfp[k] for k in sorted(nfp)[-3:]) / 3 if len(nfp) >= 3 else 0
+    g = (1 if chg(gdp, 1) > 0 else -1 if gdp else (1 if nfp3 > 100 else -1)) + (1 if chg(unrate, 3) < 0 else -1 if chg(unrate, 3) > 0 else 0)
     p = 1 if chg(cpi_y, 3) > 0 else -1
     quad = {(1, 1): "과열", (1, -1): "좋은 성장", (-1, 1): "스태그플레이션", (-1, -1): "디플레 둔화"}
     gq = 1 if g >= 0 else -1
@@ -163,10 +164,10 @@ def build():
     four = (f'<div class="pn"><h3>지금 4칸 중 <b>{now}</b> 쪽</h3><p class="s">성장 × 물가 4계절 판</p>'
             f'<div class="qa">↑ 물가 오름</div><div class="qg">{cell("스태그플레이션")}{cell("과열")}{cell("디플레 둔화")}{cell("좋은 성장")}</div>'
             f'<div class="qa">← 성장 식음 · 성장 붙음 →</div>'
-            f'<p class="s">성장 신호: GDP {"+" if chg(gdp, 1) > 0 else "−"} · 실업률 {"−" if chg(unrate, 3) < 0 else "+"} (3개월) / '
+            f'<p class="s">성장 신호: {("GDP " + ("+" if chg(gdp, 1) > 0 else "−")) if gdp else ("고용 3개월 평균 " + ("+" if nfp3 > 100 else "−"))} · 실업률 {"−" if chg(unrate, 3) < 0 else "+"} (3개월) / '
             f'물가 신호: CPI 전년비 {"+" if p > 0 else "−"} (3개월). 실업률은 오르면 성장 −로 셉니다.</p></div>')
 
-    if len(gdp) < 2 or len(unrate) < 4:
+    if len(unrate) < 4:
         four = '<div class="pn"><h3>4계절 판</h3><p class="s">GDP·실업률이 자동 갱신으로 들어오면 채워져요</p></div>'
 
     # (2) 돈줄
@@ -213,7 +214,7 @@ def build():
               f'<div class="bar"><span>명목 성장 (실질 GDP + CPI)</span><div><i style="width:{nom / mx * 100:.0f}%;background:#5cc9a7"></i><b>{nom:.1f}%</b></div></div>'
               f'<p class="s">금리가 명목 성장보다 높으면 빚 부담이 커져요. 여기선 명목 성장을 실질 GDP(분기)와 CPI(월)로 어림했어요.</p></div>')
     else:
-        rg = '<div class="pn"><h3>금리 vs 성장</h3><p class="s">자동 갱신 뒤 채워져요</p></div>'
+        rg = ""
 
     stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
     css = """<style>

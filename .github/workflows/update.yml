@@ -27,4 +27,4 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git commit -m "예상판 숫자 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-          git push
+          git pull --rebase -q origin main && git push

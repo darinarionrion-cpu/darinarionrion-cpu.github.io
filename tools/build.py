@@ -72,6 +72,10 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "travel", "id": "deal-sources", "art": "beans", "date": "2026-12-15", "img": "/travel/kumamoto/img/takachiho.jpg",
+     "title": "여행 할인, 어디서 찾을까: 혜택 레터·호텔 뉴스·여행 노트 세 곳 뜯어보기",
+     "sub": "체리픽 리마인더 · LoyaltyLobby · enjoytip",
+     "ex": "주간 혜택 레터, 호텔 회원 뉴스, 도시별 여행 노트는 읽는 법이 달라요. 세 곳을 뜯어보고 일본 소도시 여행에 실제로 쓴 할인을 정리했어요."},
     {"sec": "invest", "id": "markets", "art": "desk", "date": "2026-12-15", "raw": "markets-board.html", "crumb": "오늘의 지표판", "nofont": True,
      "title": "오늘의 지표판: 코스피·환율·미국 증시·금리·물가를 한 장에",
      "sub": "평일 아침·오후 자동 갱신 · 4계절 판 · 돈줄 · 금리 vs 성장",
