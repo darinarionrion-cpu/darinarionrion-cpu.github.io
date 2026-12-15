@@ -155,6 +155,27 @@ def stooq(sym):
     return out
 
 
+CNBC = {"SOX": ".SOX", "MU": "MU", "DEXKOUS": "KRW=", "SP500": ".SPX", "NASDAQCOM": ".IXIC", "DJI": ".DJI",
+        "VIXCLS": ".VIX", "GOLD": "@GC.1", "DCOILWTICO": "@CL.1", "DXY": ".DXY", "EWY": "EWY"}
+_cnbc = None
+
+
+def cnbc(sid):
+    """CNBC 시세(마지막 값 하나). 예전 값은 이미 쌓여 있어서 하루씩 덧붙여요."""
+    global _cnbc
+    if _cnbc is None:
+        syms = "|".join(CNBC.values())
+        j = json.loads(get("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
+                           + urllib.request.quote(syms) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"))
+        _cnbc = {q["symbol"]: q for q in j["FormattedQuoteResult"]["FormattedQuote"]}
+    q = _cnbc.get(CNBC[sid])
+    if not q:
+        return {}
+    v = float(str(q["last"]).replace(",", "").replace("%", ""))
+    d = str(q.get("last_time", ""))[:10]
+    return {d: v} if len(d) == 10 else {}
+
+
 NAVER = {"HYNIX": "000660", "SEC": "005930", "KOSPI": "KOSPI", "KOSDAQ": "KOSDAQ"}
 STOOQ = {"SOX": "^sox", "MU": "mu.us", "DEXKOUS": "usdkrw", "SP500": "^spx", "NASDAQCOM": "^ndq", "DJI": "^dji",
          "EWY": "ewy.us", "GOLD": "gc.f", "DCOILWTICO": "cl.f", "DXY": "dx.f", "VIXCLS": "^vix"}
@@ -164,6 +185,8 @@ def fetch(sid, sym):
     tries = []
     if sid in NAVER:
         tries.append(("네이버", lambda: naver(NAVER[sid])))
+    if sid in CNBC:
+        tries.append(("CNBC", lambda: cnbc(sid)))
     tries.append(("야후", lambda: yahoo(sym)))
     if sid in STOOQ:
         tries.append(("stooq", lambda: stooq(STOOQ[sid])))
