@@ -162,4 +162,6 @@ background-image:radial-gradient(color-mix(in srgb,var(--brand) 18%,transparent)
 .pagehead p{color:var(--sub);margin:8px 0 0}
 .prose h2{font-size:20px;margin:32px 0 10px}
 .prose p,.prose li{color:var(--sub)}
+.logo b{white-space:nowrap}
+@media(max-width:640px){nav{flex-wrap:wrap;height:auto;padding:10px 0 4px;row-gap:4px}.navs{width:100%;margin:0 -12px}.navs a.t{font-size:14.5px;padding:8px 12px}}
 footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}

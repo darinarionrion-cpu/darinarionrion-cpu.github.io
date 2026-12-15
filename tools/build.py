@@ -40,6 +40,24 @@ EXTRA = [
 ]
 
 
+# 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
+POSTS = [
+    {"sec": "realestate", "id": "us-housing-macro", "art": "house", "date": "2026-12-15",
+     "title": "미국 집값은 금리로 읽는다: 거시경제로 보는 부동산 사이트 15곳",
+     "sub": "모기지 7.23%, 거래 349만 건, 16년 만의 최저 (2026-12)",
+     "ex": "매물 가격 말고 금리, 모기지, 거래량, 가격, 금융기관 순서로 미국 부동산을 읽는 법. FRED, 하버드 JCHS, 뉴욕 연준까지 사이트 15곳을 정리했어요."},
+]
+
+HOUSE = ('<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e7ebf4"/>'
+         '<circle cx="262" cy="44" r="78" fill="#d6ddee"/><path d="M70 110l60-48 60 48v62H70z" fill="#fff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/>'
+         '<path d="M58 116l72-60 72 60" fill="none" stroke="#1d2b4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<rect x="114" y="128" width="32" height="44" rx="3" fill="#c49a3c"/><rect x="88" y="112" width="18" height="18" rx="2" fill="#9fb4e6"/>'
+         '<rect x="154" y="112" width="18" height="18" rx="2" fill="#9fb4e6"/><rect x="214" y="96" width="70" height="76" rx="10" fill="#1d2b4f"/>'
+         '<path d="M226 152l14-14 12 8 20-26" stroke="#c49a3c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<text x="226" y="122" font-family="Pretendard,sans-serif" font-weight="800" font-size="17" fill="#fff">%</text>'
+         '<path d="M40 172h250" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round"/></svg>')
+
+
 def node_extract():
     out = ROOT / "tools" / ".ko.json"
     subprocess.run(["node", str(ROOT / "tools" / "extract.js"), str(SRC / "crema-ko.html"), str(out)], check=True)
@@ -95,6 +113,8 @@ background-image:radial-gradient(color-mix(in srgb,var(--brand) 18%,transparent)
 .pagehead p{color:var(--sub);margin:8px 0 0}
 .prose h2{font-size:20px;margin:32px 0 10px}
 .prose p,.prose li{color:var(--sub)}
+.logo b{white-space:nowrap}
+@media(max-width:640px){nav{flex-wrap:wrap;height:auto;padding:10px 0 4px;row-gap:4px}.navs{width:100%;margin:0 -12px}.navs a.t{font-size:14.5px;padding:8px 12px}}
 footer .mark{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
 """
 
@@ -156,6 +176,7 @@ def write(path, text):
 def build():
     d = node_extract()
     CATS, NOTES, ART = d["CATS"], d["NOTES"], d["ART"]
+    ART["house"] = HOUSE
     src = (SRC / "crema-ko.html").read_text()
     css = src[src.find("<style>") + 7:src.find("</style>")]
     (ROOT / "assets").mkdir(exist_ok=True)
@@ -171,6 +192,8 @@ def build():
     items = []
     for x in EXTRA:
         items.append(dict(x, cat=SECTIONS[x["sec"]][0]))
+    for n in POSTS:
+        items.append(dict(n, url=f"/{n['sec']}/{n['id']}/", cat=SECTIONS[n["sec"]][0], own=True))
     for n in NOTES:
         items.append({"sec": "notes", "url": f"/notes/{n['id']}/", "title": n["title"], "sub": n.get("sub", ""),
                       "ex": n.get("ex", ""), "art": n["art"], "date": n.get("date", ""), "cat": CATS[n["cat"]], "note": n})
@@ -256,6 +279,21 @@ def build():
         write(x["url"], head(x["url"], f"{n['title']} · 크레마노트", n.get("ex", n["title"]), extra=ldtag) + header("notes") +
               f'<main class="wrap narrow" id="post">{t}</main>\n' + copy_js + footer())
         pages.append((x["url"], n.get("date") or TODAY))
+
+    for x in [i for i in items if i.get("own")]:
+        t = (SRC / "posts" / f"{x['id']}.html").read_text()
+        t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + art(m.group(2)) + "</div>", t)
+        rel = [i for i in items if i is not x and (i["sec"] == x["sec"] or i["sec"] == "notes" and i["note"]["cat"] == "mkt")][:3]
+        t = t.replace('<div class="rel" id="rel"></div>', '<div class="rel" id="rel">' + "".join(
+            f'<a href="{r["url"]}"><div class="img">{thumb(r)}</div><span class="meta"><span class="c">{e(r["cat"])}</span></span><b>{e(r["title"])}</b></a>' for r in rel) + "</div>")
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": x["title"], "description": x["ex"],
+              "datePublished": x["date"], "dateModified": x["date"], "inLanguage": "ko",
+              "author": {"@type": "Person", "name": "Plus Ultra 에디터"}, "publisher": {"@type": "Organization", "name": SITE["name"]},
+              "mainEntityOfPage": SITE["url"] + x["url"]}
+        ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
+        write(x["url"], head(x["url"], f"{x['title']} · {SITE['name']}", x["ex"], extra=ldtag) + header(x["sec"]) +
+              f'<main class="wrap narrow" id="post">{t}</main>\n' + copy_js + footer())
+        pages.append((x["url"], x["date"]))
 
     # 소개·개인정보
     write("/about/", head("/about/", f"소개 · {SITE['name']}", SITE["line"]) + header() + f"""<main class="wrap narrow prose about">
