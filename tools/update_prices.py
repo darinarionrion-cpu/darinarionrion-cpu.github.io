@@ -43,13 +43,41 @@ TICKERS = {  # 우리 id: (야후 기호, 파일)
 }
 # FRED(미국 연준 경제자료) 월·분기 지표 → tools/data/macro/<id>.csv 통째로 새로 받기
 FRED_IDS = ["CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "UNRATE", "PAYEMS", "A191RL1Q225SBEA",
-            "DGS2", "DGS10", "BAMLH0A0HYM2", "DFEDTARU"]
+            "DGS2", "DGS10", "BAMLH0A0HYM2", "DFEDTARU",
+            # 부동산 대시보드용
+            "MORTGAGE30US", "CSUSHPINSA", "HOUST", "PERMIT", "EXHOSLUSM495S", "ACTLISCOUUS", "MSPUS", "HDTGPDUSQ163N"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 
 
+def fred_api(fid, key):
+    """FRED 공식 API(키 필요, 저장소 Secrets 의 FRED_API_KEY)."""
+    url = (f"https://api.stlouisfed.org/fred/series/observations?series_id={fid}&api_key={key}"
+           f"&file_type=json&observation_start=2014-01-01")
+    obs = json.loads(get(url, timeout=40))["observations"]
+    return ["observation_date," + fid] + [f"{o['date']},{o['value']}" for o in obs if o["value"] not in (".", "")]
+
+
 def fetch_fred():
+    import os
+    key = os.environ.get("FRED_API_KEY", "").strip()
     n = 0
     for fid in FRED_IDS:
+        if key:
+            try:
+                lines = fred_api(fid, key)
+                path = DATA / "macro" / f"{fid}.csv"
+                old = path.read_text() if path.exists() else ""
+                if fid in ("CPIAUCSL", "CPILFESL"):
+                    keep = [l for l in old.splitlines()[1:] if l[:10] < "2014-01-01"]
+                    lines = lines[:1] + keep + lines[1:]
+                new = "\n".join(lines) + "\n"
+                if new != old and len(lines) > 5:
+                    path.write_text(new)
+                    n += 1
+                print(f"  FRED API {fid}: {lines[-1]}")
+            except Exception as e:
+                print(f"  FRED API {fid}: 실패 {e}", file=sys.stderr)
+            continue
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fid}&cosd=2014-01-01"
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:

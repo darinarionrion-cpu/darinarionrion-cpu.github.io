@@ -19,6 +19,8 @@ jobs:
           node-version: "20"
       - run: pip install numpy
       - run: python3 tools/update_prices.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python3 tools/gen_invest.py && python3 tools/gen_markets.py && python3 tools/build.py
       - name: 바뀐 게 있으면 올리기
         run: |
