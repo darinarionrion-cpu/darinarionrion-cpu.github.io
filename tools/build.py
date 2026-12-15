@@ -484,7 +484,7 @@ def build():
     f = next(x for x in items if x.get("feat"))
     body = [header(), f"""<section class="hero"><div class="wrap">
 <span class="eyebrow">Plus Ultra · 더 멀리</span>
-<h1>더 멀리 가고, <em>더 잘 사는</em> 노마드의 기록</h1>
+<h1>더 멀리 가고, <em>더 잘 사는</em> 투자자의 기록</h1>
 <p>'플루스 울트라(더 멀리)'처럼, 여행지의 풍경과 그 뒤의 경제·투자·부동산을 숫자로 따라가요.</p>
 {chips()}
 </div></section>
