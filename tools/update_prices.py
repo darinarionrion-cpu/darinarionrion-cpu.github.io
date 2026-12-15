@@ -17,14 +17,54 @@ TICKERS = {  # 우리 id: (야후 기호, 파일)
     "HYNIX": ("000660.KS", "chips_series.json"),
     "SEC": ("005930.KS", "chips_series.json"),
     "DEXKOUS": ("KRW=X", "kimjin_series.json"),
+    "SP500": ("%5EGSPC", "kimjin_series.json"),
+    "NASDAQCOM": ("%5EIXIC", "kimjin_series.json"),
+    "VIXCLS": ("%5EVIX", "kimjin_series.json"),
+    "GOLD": ("GC%3DF", "kimjin_series.json"),
+    "DCOILWTICO": ("CL%3DF", "kimjin_series.json"),
+    "DXY": ("DX-Y.NYB", "kimjin_series.json"),
+    "KOSPI": ("%5EKS11", "markets_series.json"),
+    "KOSDAQ": ("%5EKQ11", "markets_series.json"),
+    "DJI": ("%5EDJI", "markets_series.json"),
+    "EWY": ("EWY", "markets_series.json"),
+    "US10Y_Y": ("%5ETNX", "markets_series.json"),
 }
+# FRED(미국 연준 경제자료) 월·분기 지표 → tools/data/macro/<id>.csv 통째로 새로 받기
+FRED_IDS = ["CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "UNRATE", "PAYEMS", "A191RL1Q225SBEA",
+            "DGS2", "DGS10", "BAMLH0A0HYM2", "DFEDTARU"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
+
+
+def fetch_fred():
+    n = 0
+    for fid in FRED_IDS:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={fid}&cosd=2014-01-01"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                txt = r.read().decode()
+            lines = [l for l in txt.strip().splitlines() if l]
+            if len(lines) < 10 or "," not in lines[0]:
+                raise ValueError("빈 자료")
+            lines[0] = f"observation_date,{fid}"
+            path = DATA / "macro" / f"{fid}.csv"
+            old = path.read_text() if path.exists() else ""
+            if fid == "CPIAUCSL" or fid == "CPILFESL":  # 오래된 줄은 남겨 둬요(10년 그래프용)
+                keep = [l for l in old.splitlines()[1:] if l[:10] < "2014-01-01"]
+                lines = lines[:1] + keep + lines[1:]
+            new = "\n".join(lines) + "\n"
+            if new != old:
+                path.write_text(new)
+                n += 1
+            print(f"  FRED {fid}: {lines[-1]}")
+        except Exception as e:
+            print(f"  FRED {fid}: 실패 {e}", file=sys.stderr)
+    return n
 
 
 def fetch(sym):
     last = None
     for host in ("query1", "query2"):
-        url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?range=10d&interval=1d"
+        url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d"
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
                 res = json.load(r)["chart"]["result"][0]
@@ -46,17 +86,18 @@ def fetch(sym):
 
 def main():
     files = {}
-    changed = 0
+    changed = fetch_fred()
     for sid, (sym, fn) in TICKERS.items():
         if fn not in files:
-            files[fn] = json.loads((DATA / fn).read_text())
+            f = DATA / fn
+            files[fn] = json.loads(f.read_text()) if f.exists() else {"rows": []}
         rows = files[fn]["rows"]
         got = fetch(sym)
         if not got:
             continue
         # 장중 값이 섞이지 않도록 오늘 날짜(해당 시장 기준)는 장 마감 뒤에만 반영:
         # 야후는 마감 전엔 오늘 칸을 현재가로 채우므로, 한국 종목은 15:40 KST 전이면 오늘 칸을 뺌.
-        if sym.endswith(".KS"):
+        if sym.endswith(".KS") or sym in ("%5EKS11", "%5EKQ11"):
             now_kst = datetime.now(timezone(timedelta(hours=9)))
             if now_kst.hour * 60 + now_kst.minute < 15 * 60 + 40:
                 got.pop(now_kst.date().isoformat(), None)
