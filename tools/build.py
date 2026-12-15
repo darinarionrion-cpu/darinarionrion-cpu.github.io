@@ -26,6 +26,7 @@ e = html.escape
 SECTIONS = {
     "travel": ("여행", "직접 다녀온 곳을 잡지처럼 엮어요. 숙소·교통은 확인한 날짜와 함께."),
     "notes": ("경제 노트", "커피 한 잔에서 시작하는 경제 이야기, 크레마노트 연재."),
+    "econ": ("경제 이슈", "수출·환율·금리와 2027년 전망을 숫자로 깊게 읽어요."),
     "invest": ("투자", "책과 지표로 정리하는 투자 서재. 투자 권유가 아니에요."),
     "realestate": ("부동산", "집값·금리·공급을 숫자로 따라가요."),
     "en": ("English", "Tasting Notes from Seoul, the English edition."),
@@ -42,6 +43,14 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "invest", "id": "macro-chain", "art": "desk", "date": "2026-12-15",
+     "title": "물가·금리·반도체를 한 줄로 잇는 지표 6개, 10년 그래프로 보기",
+     "sub": "CPI 전월비 · 끈적한 물가 · 장단기 금리차 · 스프레드 · 신규주문",
+     "ex": "KB증권 이은택 연구원 리포트에 자주 나오는 지표를 FRED 숫자로 다시 그렸어요. 물가에서 금리, 자본공급자, 반도체까지 한 줄로 읽어요."},
+    {"sec": "econ", "id": "taiwan-kiep", "art": "desk", "date": "2026-12-15",
+     "title": "대만 경제 8.68% 성장, 한국에 주는 숙제: 국책연구원 보고서 쉽게 읽기",
+     "sub": "KIEP · KDI 경제정보센터",
+     "ex": "AI·반도체로 15년 만의 고성장을 한 대만. 쏠림, 미국 의존, 에너지 취약성과 한국에 주는 숙제를 쉽게 정리했어요."},
     {"sec": "invest", "id": "hynix-forecast", "art": "desk", "date": "2026-12-15",
      "title": "SK하이닉스·삼성전자 내일 주가 예상판: 밤사이 미국 반도체로 미리 계산",
      "sub": "SOX·마이크론·환율 계산기 · 채점표 · 야간선물",
@@ -67,6 +76,8 @@ POSTS = [
      "sub": "모기지 7.23%, 거래 349만 건, 16년 만의 최저 (2026-12)",
      "ex": "매물 가격 말고 금리, 모기지, 거래량, 가격, 금융기관 순서로 미국 부동산을 읽는 법. FRED, 하버드 JCHS, 뉴욕 연준까지 사이트 15곳을 정리했어요."},
 ]
+
+POSTS += json.loads((SRC / "essays" / "index.json").read_text())
 
 HOUSE = ('<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e7ebf4"/>'
          '<circle cx="262" cy="44" r="78" fill="#d6ddee"/><path d="M70 110l60-48 60 48v62H70z" fill="#fff" stroke="#1d2b4f" stroke-width="5" stroke-linejoin="round"/>'

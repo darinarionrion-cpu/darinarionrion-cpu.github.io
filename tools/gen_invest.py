@@ -501,9 +501,213 @@ def oxford():
     (OUT / "oxford-2027.html").write_text(body)
 
 
+
+
+# ───────────────────────── 5. 이은택식 지표 그래프 ─────────────────────────
+def fred(name):
+    d = {}
+    for line in (DATA / "macro" / f"{name}.csv").read_text().splitlines()[1:]:
+        try:
+            k, v = line.split(",")
+            d[k] = float(v)
+        except ValueError:
+            pass
+    return d
+
+
+def monthly(d):
+    m = collections.defaultdict(list)
+    for k, v in d.items():
+        m[k[:7]].append(v)
+    return {k: sum(v) / len(v) for k, v in sorted(m.items())}
+
+
+def chart(left, right=None, start="2016-10", end="2026-12", label="", ldec=1, rdec=1, w=640, h=240, zero=False):
+    """left/right: [(이름, 색, {YYYY-MM: 값})]  왼쪽·오른쪽 축이 따로예요."""
+    import datetime
+    t0 = datetime.date.fromisoformat(start + "-01"); t1 = datetime.date.fromisoformat(end + "-01")
+    fx = lambda k: (datetime.date.fromisoformat(k[:7] + "-01") - t0).days / (t1 - t0).days
+    X = lambda x: 48 + x * (w - 100)
+
+    def scale(series):
+        vals = [v for _, _, s in series for k, v in s.items() if start <= k[:7] <= end]
+        lo, hi = min(vals), max(vals)
+        if zero:
+            lo = min(lo, 0)
+        p = (hi - lo) * 0.08 or 1
+        lo, hi = lo - p, hi + p
+        return lo, hi, (lambda v: 14 + (hi - v) / (hi - lo) * (h - 44))
+    g, lines = "", ""
+    lo, hi, Y = scale(left)
+    for i in range(5):
+        v = lo + (hi - lo) * i / 4
+        g += f'<line x1="48" x2="{w - 52}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e5e7eb"/><text x="42" y="{Y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="#6b7280">{v:,.{ldec}f}</text>'
+    if lo < 0 < hi:
+        g += f'<line x1="48" x2="{w - 52}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="#9ca3af" stroke-dasharray="3 3"/>'
+    for n, c, s in left:
+        pts = " ".join(f"{X(fx(k)):.1f},{Y(v):.1f}" for k, v in s.items() if start <= k[:7] <= end)
+        lines += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"/>'
+    if right:
+        lo2, hi2, Y2 = scale(right)
+        for i in range(5):
+            v = lo2 + (hi2 - lo2) * i / 4
+            g += f'<text x="{w - 46}" y="{Y2(v) + 4:.1f}" font-size="11" fill="#6b7280">{v:,.{rdec}f}</text>'
+        for n, c, s in right:
+            pts = " ".join(f"{X(fx(k)):.1f},{Y2(v):.1f}" for k, v in s.items() if start <= k[:7] <= end)
+            lines += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>'
+    y0, y1 = int(start[:4]), int(end[:4])
+    step = 2 if y1 - y0 > 6 else 1
+    xl = "".join(f'<text x="{X(fx(f"{y}-01")):.1f}" y="{h - 8}" text-anchor="middle" font-size="11" fill="#6b7280">{y}</text>'
+                 for y in range(y0 + 1, y1 + 1, step) if f"{y}-01" >= start)
+    lg = "".join(f'<span><i style="background:{c}"></i>{n} (왼쪽)</span>' if right else f'<span><i style="background:{c}"></i>{n}</span>' for n, c, _ in left)
+    lg += "".join(f'<span><i style="background:{c}"></i>{n} (오른쪽, 점선)</span>' for n, c, _ in (right or []))
+    return (f'<figure class="chart"><svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}">{g}{lines}{xl}</svg>'
+            f'<figcaption class="lg">{lg}</figcaption></figure>')
+
+
+def yoy(m):
+    ks = sorted(m)
+    return {k: (m[k] / m[p] - 1) * 100 for k in ks for p in [f"{int(k[:4]) - 1}{k[4:]}"] if p in m}
+
+
+def mom(m):
+    ks = sorted(m)
+    return {ks[i]: (m[ks[i]] / m[ks[i - 1]] - 1) * 100 for i in range(1, len(ks))}
+
+
+def macro():
+    cpi, core = monthly(fred("CPIAUCSL")), monthly(fred("CPILFESL"))
+    sticky, sticky_xs = monthly(fred("CORESTICKM159SFRBATL")), monthly(fred("CRESTKCPIXSLTRM159SFRBATL"))
+    d10, d2 = fred("DGS10"), fred("DGS2")
+    spread = monthly({k: d10[k] - d2[k] for k in d10 if k in d2})
+    baa = monthly(fred("BAA10Y"))
+    orders = yoy(monthly(fred("AMTMNO")))
+    sox = monthly({k: v for k, v in S["SOX"].items()})
+    soxy = yoy(sox)
+    hy = monthly({k: v for k, v in S["BAMLH0A0HYM2"].items()})
+    last = lambda m: (sorted(m)[-1], m[sorted(m)[-1]])
+    cm, ck = mom(cpi), mom(core)
+    c1 = chart([("CPI 전월비", "#1d2b4f", cm), ("근원 CPI 전월비", "#c49a3c", ck)], start="2016-10", end="2026-11", label="미국 CPI 전월비 10년", ldec=1, zero=True)
+    c2 = chart([("끈적한 근원물가", "#1d2b4f", sticky), ("끈적한 물가(주거비 제외)", "#0f766e", sticky_xs)], start="2016-10", end="2026-11", label="애틀랜타 연준 끈적한 물가 10년", ldec=1)
+    c3 = chart([("10년물 − 2년물", "#7c3aed", spread)], start="2016-10", end="2026-12", label="미국 장단기 금리차 10년", ldec=1, zero=True)
+    c4 = chart([("필라델피아 반도체(SOX) 전년비 %", "#0f766e", soxy)], [("하이일드 스프레드 %p", "#b91c1c", hy)], start="2023-01", end="2026-12", label="반도체와 하이일드 스프레드", ldec=0, rdec=1)
+    c5 = chart([("제조업 신규주문 전년비 %", "#1d2b4f", orders)], [("SOX 전년비 %", "#0f766e", soxy)], start="2022-12", end="2026-12", label="신규주문과 반도체", ldec=0, rdec=0)
+    c6 = chart([("Baa 회사채 − 10년물 %p", "#b91c1c", baa)], start="2016-10", end="2026-12", label="회사채 스프레드 10년", ldec=1)
+    lc, lk, ls, lsx, lsp, lb, lo, lhy = last(cm), last(ck), last(sticky), last(sticky_xs), last(spread), last(baa), last(orders), last(hy)
+    body = top("물가·금리·반도체 지표 그래프", "물가·금리·반도체를 한 줄로 잇는 지표 6개, 10년 그래프로 보기",
+               "KB증권 이은택 연구원 리포트에 자주 나오는 지표를 FRED 숫자로 다시 그렸어요", "desk", 7, "2026-12-15") + f"""
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>KB증권 이은택 연구원은 "자금조달 ← 자본공급자 ← 금리 ← 인플레이션" 순서로 시장을 읽어요. 물가가 금리를 움직이고, 금리가 돈 빌려주는 쪽의 태도를 바꾸고, 그게 AI·반도체 투자 자금에 닿는다는 거예요.</li>
+<li>그 순서에 나오는 지표 6개를 미국 연준 데이터(FRED)로 10년치 다시 그렸어요.</li>
+<li>최근 숫자: CPI 전월비 {lc[1]:.2f}%({lc[0]}), 끈적한 물가(주거비 제외) {lsx[1]:.1f}%, 장단기 금리차 {lsp[1]:+.2f}%p, 하이일드 스프레드 {lhy[1]:.2f}%p.</li>
+<li>반도체지수 전년비가 꺾일 때 하이일드 스프레드가 같이 벌어지는지가 핵심 확인 포인트예요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자 4개</h2>
+<div class="cards">
+<div class="kc"><b>{lc[1]:.2f}%</b><span>미국 CPI 전월비 ({lc[0]})</span></div>
+<div class="kc"><b>{lsx[1]:.1f}%</b><span>끈적한 물가, 주거비 제외 ({lsx[0]})</span></div>
+<div class="kc"><b>{lsp[1]:+.2f}%p</b><span>미국 10년물 − 2년물 ({lsp[0]})</span></div>
+<div class="kc"><b>{lhy[1]:.2f}%p</b><span>하이일드 스프레드 ({lhy[0]})</span></div>
+</div>
+
+<h2>1. 물가: CPI 전월비</h2>
+{c1}
+<p>전년비보다 빨리 방향을 보여주는 게 전월비예요. 2022년 여름 이후 내려왔다가 2026년 에너지 충격 때 다시 높아졌어요. 0.2% 근처면 1년에 2%대, 0.3%를 넘으면 3%대 물가 속도예요.</p>
+
+<h2>2. 물가가 넓게 퍼졌나: 끈적한 물가</h2>
+{c2}
+<p>애틀랜타 연준의 '끈적한 물가'는 가격을 자주 안 바꾸는 품목만 모은 물가예요. 한 번 오르면 잘 안 내려와서, 물가가 넓게 퍼졌는지 볼 때 써요. 주거비를 뺀 선(초록)이 오르면 집값 말고 다른 곳까지 물가가 번졌다는 뜻이에요.</p>
+
+<h2>3. 금리: 장단기 금리차</h2>
+{c3}
+<p>10년물에서 2년물을 뺀 값이에요. 2022~2024년 마이너스(역전)였다가 지금은 플러스로 돌아왔어요. 단기금리가 크게 오르면서 차이가 줄어드는지(평탄화), 장기금리가 같이 오르는지를 함께 봐요.</p>
+
+<h2>4. 자본공급자의 태도: 회사채 스프레드</h2>
+{c6}
+<p>신용이 낮은 회사가 국채보다 이자를 얼마나 더 내야 하는지예요. 벌어지면 돈 빌려주는 쪽이 겁을 먹었다는 신호예요. 2020년 코로나 때 크게 튀었어요.</p>
+
+<h2>5. 반도체와 하이일드 스프레드</h2>
+{c4}
+<p>하이일드 스프레드가 벌어질 때 반도체지수도 같이 꺾이는 경우가 많았어요. AI 데이터센터는 빚으로 짓는 몫이 커서, 돈을 빌리기 어려워지면 반도체 주문이 먼저 흔들려요.</p>
+
+<h2>6. 주문은 버티나: 제조업 신규주문과 반도체</h2>
+{c5}
+<p>반도체 사이클을 먼저 알려 주는 건 주문이에요. 주가의 속도(반도체지수 전년비)는 크게 줄었는데 주문이 버티면 두 선이 엇갈려요. 다음 달 주문이 다시 오르는지가 엇갈림을 푸는 열쇠예요.</p>
+
+<h2>흔한 실패 3가지</h2>
+<div class="fail">
+<div><h3>한 지표만 본다</h3><p>물가 → 금리 → 스프레드 → 반도체 순서로 이어서 봐야 신호가 겹치는지 보여요.</p></div>
+<div><h3>전년비만 본다</h3><p>방향은 전월비가 먼저 보여줘요. 특히 기저효과가 클 땐 전월비를 같이 보세요.</p></div>
+<div><h3>그래프 날짜를 안 본다</h3><p>물가와 주문은 한 달 늦게 나와요. 이 글의 숫자는 2026년 10~11월까지예요.</p></div>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>이은택 연구원 리포트 원문은 어디서 보나요?</summary><p>KB증권 리서치(KB Think)에서 볼 수 있어요. 이 글은 리포트를 옮긴 게 아니라, 리포트에 자주 나오는 공개 지표를 다시 그린 거예요.</p></details>
+<details><summary>숫자는 언제 새로 넣나요?</summary><p>미국 물가 발표(매달 중순) 뒤에 새로 넣어요.</p></details>
+""" + tail([
+        '<a href="https://fred.stlouisfed.org/series/CPIAUCSL">FRED, CPIAUCSL·CPILFESL (미국 노동통계국)</a>',
+        '<a href="https://www.atlantafed.org/research/inflationproject/stickyprice">애틀랜타 연준, Sticky Price CPI</a>',
+        '<a href="https://fred.stlouisfed.org/series/DGS10">FRED, DGS10·DGS2</a> · <a href="https://fred.stlouisfed.org/series/BAA10Y">BAA10Y</a> · <a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">ICE BofA 하이일드 스프레드</a>',
+        '<a href="https://fred.stlouisfed.org/series/AMTMNO">FRED, 제조업 신규주문 AMTMNO (미국 인구조사국)</a>',
+        "필라델피아 반도체지수(SOX) 일별 종가",
+        '<a href="https://kbthink.com/">KB증권 리서치</a>',
+    ])
+    (OUT / "macro-chain.html").write_text(body)
+
+
+# ───────────────────────── 6. 국책연구원 보고서: 대만 ─────────────────────────
+def taiwan():
+    body = top("국책연구원 보고서", "대만 경제 8.68% 성장, 한국에 주는 숙제: 국책연구원 보고서 쉽게 읽기",
+               "대외경제정책연구원(KIEP) · KDI 경제정보센터 게재 · 2026-07-02", "desk", 4, "2026-12-15").replace("숫자로 읽는 투자", "보고서 쉽게 읽기") + """
+<div class="sum">
+<h2>핵심 요약</h2>
+<ul>
+<li>대만은 2025년 <b>8.68%</b> 성장했어요. 2010년 이후 15년 만에 가장 높아요.</li>
+<li>TSMC를 중심으로 파운드리, 첨단 패키징, 장비·소재, 전자부품이 AI 투자 흐름에 올라탄 덕분이에요.</li>
+<li>대신 AI·반도체 한쪽으로 몰린 성장, 미국 의존, 에너지 취약성이 같이 커졌어요.</li>
+<li>보고서는 한국에 HBM-파운드리 연계, 첨단 패키징, 재생에너지 협력을 숙제로 줬어요.</li>
+</ul>
+</div>
+
+<h2>핵심 숫자</h2>
+<div class="cards">
+<div class="kc"><b>8.68%</b><span>대만 2025년 경제성장률</span></div>
+<div class="kc"><b>15년</b><span>2010년 이후 최고</span></div>
+</div>
+
+<h2>1. 왜 이렇게 컸나</h2>
+<p>보고서는 대만이 AI 투자 사이클에 '편입'됐다고 봐요. 칩을 만드는 파운드리만이 아니라 칩을 쌓는 첨단 패키징, 장비와 소재, 서버에 들어가는 전자부품까지 한 줄로 엮여 있어서, 미국 빅테크가 데이터센터에 돈을 쓰면 대만 전체가 같이 커지는 구조예요.</p>
+
+<h2>2. 커지는 그림자 세 가지</h2>
+<table class="stack"><thead><tr><th>위험</th><th>뜻</th></tr></thead><tbody>
+<tr><td class="n">한쪽 쏠림</td><td>ICT 제조업 비중이 매우 크고, 기술 밖 제조업은 정체하거나 매출이 줄어 양극화가 심해져요.</td></tr>
+<tr><td class="n">미국 의존</td><td>성장률과 수출 증가율이 거의 같이 움직이고, 미국 빅테크 설비투자에 따라 흔들려요.</td></tr>
+<tr><td class="n">에너지</td><td>미국-이란 전쟁으로 생긴 에너지 위기가 대만의 약점을 드러냈어요. 재생에너지 확보가 핵심 과제가 됐어요.</td></tr>
+</tbody></table>
+
+<h2>3. 한국에 주는 숙제</h2>
+<ul>
+<li>메모리(한국)와 파운드리·패키징(대만)을 묶는 공급망에서 HBM-파운드리 연계, 첨단 패키징, 장비·소재, AI 서버 부품 협력 넓히기</li>
+<li>에너지 구조가 비슷한 만큼 재생에너지 분야에서 양자 협력 키우기</li>
+<li>대만을 AI 시대 제조업 재편의 사례로 보고, 경쟁력은 배우되 쏠림의 위험은 미리 대비하기</li>
+</ul>
+<p>한국도 11월 수출의 51.8%가 반도체였어요. 대만이 겪는 '한쪽 쏠림'은 남의 이야기가 아니에요.</p>
+""" + tail([
+        '<a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000206027">KDI 경제정보센터, 최근 대만경제 고성장 특징과 한국에 대한 시사점 (KIEP, 2026-07-02)</a>',
+        '<a href="https://eiec.kdi.re.kr/">KDI 경제교육·정보센터</a>',
+    ])
+    (OUT / "taiwan-kiep.html").write_text(body)
+
+
 if __name__ == "__main__":
     o = forecast()
     calendar()
     rates()
     oxford()
+    macro()
+    taiwan()
     print("hynix", o["HYNIX"]["hit60"], o["HYNIX"]["mae60"], "sec", o["SEC"]["hit60"])
