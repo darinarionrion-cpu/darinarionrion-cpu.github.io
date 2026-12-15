@@ -91,7 +91,7 @@ def main():
             (f'<a class="nx" href="/travel/kumamoto-{next_["no"]:02d}/">다음 글 →<b>{e(next_["title"])}</b></a>' if next_ else "<span></span>") + "</div>"
         first = (p.get("paras") or [p.get("deck", "")])[0]
         ex = first[:130].rstrip() + ("…" if len(first) > 130 else "")
-        body = (f'<p class="crumb"><a href="/">홈</a> / <a href="/travel/">여행</a> / <a href="/travel/kumamoto/">구마모토 매거진</a> / {i + 1}편</p>\n'
+        body = (f'<p class="crumb"><a href="/">홈</a> / <a href="/travel/">여행</a> / <a href="/travel/asia/">아시아</a> / <a href="/travel/asia/japan/">일본</a> / <a href="/travel/asia/japan/kumamoto/">구마모토</a> / {i + 1}편</p>\n'
                 f'<article class="post">\n<h1>{e(p["title"])}<span class="sub">{e(p.get("deck", ""))}</span></h1>\n'
                 f'<div class="by"><span><b>Plus Ultra 에디터</b> · 구마모토 닷새 {i + 1}/{len(posts)}편</span><span>2026년 12월 4~8일 여행</span><span>업데이트 {DATE}</span></div>\n'
                 + (img(hero, "hero") if hero else "") + "\n<div class=\"prose\">\n" + render(p) + "\n</div>\n" + nav +
@@ -103,6 +103,11 @@ def main():
         idx.append({"sec": "travel", "id": pid, "art": "beans", "date": DATE, "title": f"{p['title']}",
                     "sub": f"구마모토 닷새 {i + 1}편", "ex": ex,
                     "img": f"/travel/kumamoto/img/{IMG[hero]}" if hero and hero in IMG else None})
+    # 대표 사진이 없는 편은 앞 편 사진을 써요
+    last = "/travel/kumamoto/img/daikanbo_wide.jpg"
+    for x in idx:
+        x["img"] = x["img"] or last
+        last = x["img"]
     (ROOT / "src" / "kumamoto-index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1))
     print(len(idx), "posts")
 
