@@ -167,6 +167,9 @@ nav{gap:2px}
 nav a.t{white-space:nowrap;flex:none}
 
 .chart{position:relative}.chart::after{content:'Plus Ultra';position:absolute;right:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d2b4f;opacity:.35;pointer-events:none}
+.aff-d{font-size:13px;color:var(--sub);background:#f6f4ee;border-radius:10px;padding:10px 14px;margin:10px 0 18px}
+.aff{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:36px 0}.aff h3{margin:0 0 10px!important}
+.aff-i{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--line);text-decoration:none;color:var(--ink)}.aff-i span{color:#c49a3c;font-weight:700;white-space:nowrap}
 .chips.subc{margin-top:10px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
 nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}

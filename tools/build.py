@@ -54,8 +54,31 @@ REGIONS = {
     "asia": ("아시아", "가까운 아시아 여행.", []),
     "asia/japan": ("일본", "렌터카로 다닌 일본 소도시.", []),
     "asia/japan/kumamoto": ("구마모토", "아소 칼데라, 다카치호, 구마모토성까지 닷새.", ["/travel/kumamoto"]),
+    "asia/japan/ryokan": ("료칸·온천", "일본 료칸과 온천 숙소, 직접 묵은 곳부터.", ["/travel/ryokan-", "/travel/kumamoto-11/", "/travel/kumamoto-12/", "/travel/kumamoto-18/"]),
     "asia/japan/kyoto": ("교토", "교토 여행기는 준비 중이에요.", []),
 }
+
+# 제휴 링크 (맥 제휴링크_목록.md 에서). 글 id → 상자에 넣을 링크. 상자가 붙은 글엔 공정위 문구가 자동으로 맨 위에 붙어요.
+AFF_LINKS = {
+    "matsuya": ("마쓰야 벳칸 (구마모토 스이젠지) · 직접 묵음", "https://yeogi.onelink.me/SECZ/z0xpqbrw", "여기어때"),
+    "dormy": ("도미 인 구마모토 내추럴 핫 스프링 · 직접 묵음", "https://yeogi.onelink.me/SECZ/4vujp8rk", "여기어때"),
+    "coupon": ("여기어때 이번 달 쿠폰팩 (매월 1일 새로)", "https://yeogi.onelink.me/SECZ/tsultx3h", "여기어때"),
+    "esim": ("일본 eSIM (유심사)", "https://3ha.in/r/811850", "세시간전"),
+}
+AFF = {"kumamoto-11": ["matsuya", "coupon"], "kumamoto-18": ["dormy", "coupon"], "ryokan-kumamoto-sauna": ["matsuya", "coupon"],
+       "kumamoto-04": ["esim", "coupon"], "kumamoto-29": ["esim", "coupon"], "kumamoto-30": ["esim"], "deal-sources": ["coupon", "esim"]}
+COUPANG = []  # 쿠팡 파트너스 링크가 생기면 (이름, 주소) 로 넣어요
+DISCLOSE = '<p class="aff-d">이 포스팅은 여기어때·세시간전 제휴 활동의 일환으로, 링크를 통해 예약·구매 시 일정액의 수수료를 받을 수 있습니다.</p>'
+DISCLOSE_CP = '<p class="aff-d">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
+
+
+def aff_box(pid):
+    keys = AFF.get(pid)
+    if not keys:
+        return ""
+    rows = "".join(f'<a class="aff-i" href="{AFF_LINKS[k][1]}" rel="sponsored noopener" target="_blank"><b>{e(AFF_LINKS[k][0])}</b><span>{AFF_LINKS[k][2]}에서 값 보기 →</span></a>' for k in keys)
+    return f'<div class="aff"><h3>예약·준비물 바로가기</h3>{rows}</div>'
+
 
 # 크레마노트 밖의 글·페이지. 홈 카드와 목록에 쓰여요.
 EXTRA = [
@@ -72,6 +95,10 @@ EXTRA = [
 
 # 직접 쓴 글. 본문은 tools/src/posts/<id>.html (크레마노트 글과 같은 틀)
 POSTS = [
+    {"sec": "travel", "id": "ryokan-kumamoto-sauna", "art": "beans", "date": "2026-12-15", "img": "/travel/kumamoto/img/n0675.jpg",
+     "title": "구마모토 사우나 도장 깨기, 「御サ印帳」 18곳 지도",
+     "sub": "료칸 로비에서 발견한 무료 도장책",
+     "ex": "마쓰야 벳칸 로비에서 발견한 구마모토 사우나 도장책. 18곳 목록과 묵을 수 있는 호텔 세 곳, 도장 모으는 법을 정리했어요."},
     {"sec": "travel", "id": "deal-sources", "art": "beans", "date": "2026-12-15", "img": "/travel/kumamoto/img/takachiho.jpg",
      "title": "여행 할인, 어디서 찾을까: 혜택 레터·호텔 뉴스·여행 노트 세 곳 뜯어보기",
      "sub": "체리픽 리마인더 · LoyaltyLobby · enjoytip",
@@ -195,6 +222,9 @@ nav{gap:2px}
 nav a.t{white-space:nowrap;flex:none}
 
 .chart{position:relative}.chart::after{content:'Plus Ultra';position:absolute;right:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d2b4f;opacity:.35;pointer-events:none}
+.aff-d{font-size:13px;color:var(--sub);background:#f6f4ee;border-radius:10px;padding:10px 14px;margin:10px 0 18px}
+.aff{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:36px 0}.aff h3{margin:0 0 10px!important}
+.aff-i{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px dashed var(--line);text-decoration:none;color:var(--ink)}.aff-i span{color:#c49a3c;font-weight:700;white-space:nowrap}
 .chips.subc{margin-top:10px}.chips.subc a[aria-current]{background:#1d2b4f;color:#fff}
 nav a.t.cp{color:#c49a3c;font-weight:700}
 .navs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -520,6 +550,10 @@ def build():
 
     for x in [i for i in items if i.get("own") and not i.get("raw")]:
         t = (SRC / "posts" / f"{x['id']}.html").read_text()
+        box = aff_box(x["id"])
+        if box:
+            t = t.replace('<h2>함께 읽으면 좋은 글</h2>', box + '\n<h2>함께 읽으면 좋은 글</h2>', 1)
+            t = re.sub(r'(<div class="by">.*?</div>)', lambda m: m.group(1) + DISCLOSE, t, count=1, flags=re.S)
         t = re.sub(r'(<div [^>]*data-art="([a-z]+)"[^>]*>)</div>', lambda m: m.group(1) + art(m.group(2)) + "</div>", t)
         rel = [i for i in items if i is not x and (i["sec"] == x["sec"] or i["sec"] == "notes" and i["note"]["cat"] == "mkt")][:3]
         t = t.replace('<div class="rel" id="rel"></div>', '<div class="rel" id="rel">' + "".join(
