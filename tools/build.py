@@ -20,6 +20,12 @@ SITE = {
     "line": "더 멀리 가는 노마드의 여행·경제·투자 노트",
 }
 TODAY = datetime.date.today().isoformat()
+
+# 회원가입·유료 구독(메일리). 대리나가 메일리 가입 후 받은 주소를 url에 넣으면 버튼이 켜져요.
+#   url   : 메일리 구독 페이지 (예 https://maily.so/plusultra)
+#   trial : 무료 체험 일수 (메일리 구독 설정의 '무료 체험 기간'과 같게)
+#   price : 화면에 보일 값 (예 "월 4,900원"). 비우면 안 보여요.
+SUB = {"url": "", "trial": 7, "price": ""}
 e = html.escape
 
 # 칸(카테고리). key → (이름, 한 줄 설명)
@@ -117,6 +123,22 @@ LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="3
         '<path d="M11 17.5c3-3.2 7-3.2 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>')
 
 EXTRA_CSS = """
+.navs a.subbtn{background:var(--gold);color:#fff;border-radius:999px;font-weight:700;margin-left:6px}
+.navs a.subbtn:hover{filter:brightness(1.05)}
+@media(max-width:640px){nav{position:relative}.navs a.t.subbtn{position:absolute;right:0;top:12px;font-size:13px;padding:7px 12px;margin:0}}
+.subband{background:linear-gradient(135deg,#1d2b4f,#2c3e6b);color:#fff;border-radius:18px;padding:26px 28px;margin:40px auto;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.subband h3{margin:0 0 6px;font-size:21px;color:#fff}.subband p{margin:0;color:#d6ddee;font-size:15px;line-height:1.6}
+.subband .go,.subhero .go{background:#c49a3c;color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px;white-space:nowrap;display:inline-block}
+.subband .go.off,.subhero .go.off{background:#8a8f99;pointer-events:none}
+.subhero{text-align:center;padding:48px 0 18px}.subhero h1{font-size:clamp(28px,5vw,40px);margin:10px 0}.subhero p{color:var(--sub);font-size:17px}
+.subhero .note{font-size:13px;color:var(--faint);margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.plans>div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--soft)}
+.plans>div.pick{border:2px solid var(--gold)}.plans h3{margin:0 0 4px}.plans .pr{font-size:22px;font-weight:800;margin:6px 0 10px}
+.plans ul{margin:0;padding-left:18px;color:var(--sub);line-height:1.8}
+.steps3{counter-reset:s;display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.steps3 li{counter-increment:s;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:14px;position:relative}
+.steps3 li:before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:#1d2b4f;color:#fff;font-weight:800;text-align:center;line-height:26px}
 .ph{margin:18px 0}.ph img{width:100%;border-radius:14px;display:block}.ph figcaption{font-size:13px;color:var(--faint);margin-top:6px}
 .ph.hero img{aspect-ratio:16/10;object-fit:cover}
 .phgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phgrid .ph{margin:0}
@@ -214,19 +236,32 @@ def header(cur=""):
     links = links.replace('>여행</a>', '>여행</a><a class="t cp" href="/travel/coupons/">🎟 여행쿠폰함</a>', 1)
     return f"""<header><div class="wrap"><nav>
 <a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
-<div class="navs">{links}</div>
+<div class="navs">{links}<a class="t subbtn" href="/subscribe/"{" aria-current=page" if cur == "subscribe" else ""}>{SUB['trial']}일 무료 체험</a></div>
 </nav></div></header>
 """
 
 
-def footer():
+def sub_go(label=None):
+    label = label or f"{SUB['trial']}일 무료로 시작하기"
+    if SUB["url"]:
+        return f'<a class="go" href="{e(SUB["url"])}" target="_blank" rel="noopener">{e(label)}</a>'
+    return '<a class="go off" aria-disabled="true">곧 열려요</a>'
+
+
+def sub_band():
+    return (f'<div class="wrap"><aside class="subband"><div><h3>매일 아침, 예상판과 경제일정을 메일로</h3>'
+            f'<p>하이닉스·삼성전자 시초가 예상, 오늘의 경제일정과 공모주를 출근 전에 받아 보세요. 처음 {SUB["trial"]}일은 무료예요.</p></div>'
+            f'<a class="go" href="/subscribe/">구독 알아보기</a></aside></div>\n')
+
+
+def footer(band=True):
     cats = "".join(f'<a href="/{k}/">{v[0]}</a>' for k, v in SECTIONS.items())
     cats = cats.replace('>여행</a>', '>여행</a><a href="/travel/coupons/">여행쿠폰함</a>', 1)
-    return f"""<footer><div class="wrap">
+    return (sub_band() if band else "") + f"""<footer><div class="wrap">
 <div class="g">
 <div><h4>{LOGO.replace('class="mark"', 'class="mark"')}{SITE['name']}</h4>{e(SITE['line'])}.<br>리서치와 초안에 AI를 활용했고, 사람이 직접 확인·편집했습니다.</div>
 <div><h4>카테고리</h4>{cats}</div>
-<div><h4>정보</h4><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sitemap.xml">사이트맵</a></div>
+<div><h4>정보</h4><a href="/subscribe/">회원가입·구독</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sitemap.xml">사이트맵</a></div>
 </div>
 <div class="cp">© 2026 {SITE['name']} · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
 </div></footer>
@@ -387,7 +422,9 @@ def build():
 </main>""" + footer())
     write("/privacy/", head("/privacy/", f"개인정보처리방침 · {SITE['name']}", "개인정보처리방침") + header() + f"""<main class="wrap narrow prose about">
 <h1>개인정보처리방침</h1>
-<p>{SITE['name']}는 회원가입이나 댓글 기능이 없어, 방문자의 이름·연락처 같은 개인정보를 직접 받지 않아요. (시행일 {TODAY})</p>
+<p>{SITE['name']} 사이트는 방문자의 이름·연락처 같은 개인정보를 직접 받거나 저장하지 않아요. (시행일 {TODAY})</p>
+<h2>회원가입·메일 구독</h2>
+<p>회원가입과 유료 메일 구독은 뉴스레터 서비스 <a href="https://maily.so">메일리(maily.so)</a>에서 처리해요. 가입할 때 적는 이메일·이름과 결제 정보는 메일리와 결제대행사가 받아 보관하며, {SITE['name']}는 구독자 이메일과 구독 상태만 메일을 보내는 데 써요. 결제 카드 번호는 볼 수 없어요. 구독 해지와 정보 삭제는 메일 아래 '구독 해지' 링크나 메일리 계정에서 언제든 할 수 있어요. 자세한 내용은 메일리 개인정보처리방침을 따라요.</p>
 <h2>쿠키와 광고</h2>
 <p>앞으로 Google 애널리틱스와 Google 애드센스 같은 제3자 서비스를 쓸 수 있어요. 이 서비스들은 쿠키를 사용해 방문 통계를 내거나, 이전 방문 기록을 바탕으로 광고를 보여줄 수 있어요. Google의 광고 쿠키 사용은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>에서 볼 수 있고, <a href="https://www.google.com/settings/ads">광고 설정</a>에서 맞춤 광고를 끌 수 있어요.</p>
 <h2>제휴 링크</h2>
@@ -427,6 +464,30 @@ def build():
                 r'<a href="/" style="color:#fff;text-decoration:none">← Plus Ultra</a> · <a href="/travel/" style="color:#c49a3c;text-decoration:none">여행</a></div>', cp, count=1)
     write("/travel/coupons/", cp)
     pages.append(("/travel/coupons/", "2026-12-13"))
+
+    # 회원가입·구독
+    price = f"<div class=pr>{e(SUB['price'])}</div>" if SUB["price"] else "<div class=pr>곧 공개</div>"
+    write("/subscribe/", head("/subscribe/", f"회원가입·메일 구독 · {SITE['name']}",
+                              f"매일 아침 하이닉스·삼성전자 예상판과 경제일정을 메일로. 처음 {SUB['trial']}일은 무료예요.") + header("subscribe") + f"""<main class="wrap narrow">
+<section class="subhero"><span class="eyebrow">Plus Ultra 메일</span>
+<h1>출근 전 5분, <em>오늘 시장</em>을 먼저</h1>
+<p>밤사이 미국 반도체로 계산한 하이닉스·삼성전자 예상판과 오늘의 경제일정·공모주를 매일 아침 메일로 보내 드려요.</p>
+{sub_go()}
+<div class="note">처음 {SUB['trial']}일 무료 · 체험 중 해지하면 결제되지 않아요 · 가입과 결제는 메일리(maily.so)에서 안전하게</div></section>
+<div class="plans">
+<div><h3>무료 회원</h3><div class="pr">0원</div><ul><li>사이트 글 전부 읽기</li><li>새 글 알림 메일</li></ul></div>
+<div class="pick"><h3>프리미엄 메일</h3>{price}<ul><li>매일 아침 하이닉스·삼성전자 예상판</li><li>오늘·이번 주 경제일정, 공모주 청약</li><li>예상 채점표와 회원 전용 글</li><li>처음 {SUB['trial']}일 무료 체험</li></ul></div>
+</div>
+<div class="prose"><h2>이렇게 시작해요</h2></div>
+<ol class="steps3"><li><b>이메일로 회원가입</b><br>위 버튼을 누르면 구독 페이지가 열려요. 이메일만 적으면 무료 회원이 돼요.</li>
+<li><b>{SUB['trial']}일 무료 체험</b><br>프리미엄을 고르고 카드를 등록하면 {SUB['trial']}일 동안 무료로 받아 봐요.</li>
+<li><b>그다음부터 자동 유료 전환</b><br>체험이 끝나는 날 결제돼요. 그 전에 해지하면 돈이 나가지 않아요.</li></ol>
+<div class="prose"><h2>자주 묻는 질문</h2>
+<p><b>언제 오나요?</b> 한국 장 열리는 날 아침, 출근 전에 보내요.</p>
+<p><b>해지는 어떻게 하나요?</b> 메일 맨 아래 '구독 관리'에서 언제든 할 수 있어요.</p>
+<p><b>투자 추천인가요?</b> 아니에요. 정보 제공 목적이며 매수·매도 권유가 아니에요. 판단과 책임은 본인에게 있어요.</p></div>
+</main>""" + footer(band=False))
+    pages.append(("/subscribe/", TODAY))
 
     # 404, robots, sitemap
     write("/404.html", head("/404.html", f"페이지를 찾을 수 없어요 · {SITE['name']}", "없는 페이지") + header() +
