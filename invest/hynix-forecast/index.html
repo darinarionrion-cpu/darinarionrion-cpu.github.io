@@ -109,7 +109,7 @@
 <p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
 </article>
 <script>
-(()=>{const C={"HYNIX": {"b": [-0.009233175626181254, 0.035984253695507805, 0.3572227691580583, -2.2712488359994656], "last": 1155000.0, "name": "SK\ud558\uc774\ub2c9\uc2a4"}, "SEC": {"b": [-0.007537250372697511, 0.035343863234564364, 0.2510484689758116, -2.016678330273528], "last": 171700.0, "name": "\uc0bc\uc131\uc804\uc790"}};const $=i=>document.getElementById(i);
+(()=>{const C={"HYNIX": {"b": [-0.009233175626181254, 0.03598425369550812, 0.35722276915805745, -2.2712488359994643], "last": 1155000.0, "name": "SK\ud558\uc774\ub2c9\uc2a4"}, "SEC": {"b": [-0.00753725037269751, 0.035343863234564454, 0.251048468975811, -2.0166783302735274], "last": 171700.0, "name": "\uc0bc\uc131\uc804\uc790"}};const $=i=>document.getElementById(i);
 function calc(){const s=+$('in-sox').value/100,m=+$('in-mu').value/100,f=+$('in-fx').value/100;let h='';
 for(const k of ['HYNIX','SEC']){const b=C[k].b,r=Math.exp(b[0]+b[1]*Math.log(1+s)+b[2]*Math.log(1+m)+b[3]*Math.log(1+f))-1;
 h+=`<div class="kc"><b>${(r*100>=0?'+':'')+(r*100).toFixed(2)}%</b><span>${C[k].name} 예상 ${Math.round(C[k].last*(1+r)).toLocaleString('ko-KR')}원 (기준 ${C[k].last.toLocaleString('ko-KR')}원)</span></div>`}
@@ -128,5 +128,8 @@ document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',(
 </div>
 <div class="cp">© 2026 Plus Ultra · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
 </div></footer>
+<script>document.addEventListener('copy',function(ev){var t=String(window.getSelection());if(t.length<40||!ev.clipboardData)return;
+var u=location.href.split('#')[0];ev.clipboardData.setData('text/plain',t+'\n\n출처: Plus Ultra '+u);
+ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<br><br>출처: <a href="'+u+'">Plus Ultra</a> '+u);ev.preventDefault();});</script>
 </body>
 </html>

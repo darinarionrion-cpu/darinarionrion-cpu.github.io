@@ -71,5 +71,8 @@
 </div>
 <div class="cp">© 2026 Plus Ultra · 정보 제공 목적이며 투자 권유가 아닙니다. 일부 링크는 제휴 링크로, 구매·예약 시 수수료를 받을 수 있어요.</div>
 </div></footer>
+<script>document.addEventListener('copy',function(ev){var t=String(window.getSelection());if(t.length<40||!ev.clipboardData)return;
+var u=location.href.split('#')[0];ev.clipboardData.setData('text/plain',t+'\n\n출처: Plus Ultra '+u);
+ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<br><br>출처: <a href="'+u+'">Plus Ultra</a> '+u);ev.preventDefault();});</script>
 </body>
 </html>
