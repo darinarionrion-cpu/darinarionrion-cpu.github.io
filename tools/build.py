@@ -275,8 +275,8 @@ def sub_go(label=None):
 
 
 def sub_band():
-    return (f'<div class="wrap"><aside class="subband"><div><h3>한 주 시장을 월요일 아침 메일 한 통으로</h3>'
-            f'<p>주간 하이닉스·삼성전자 예상판, 이번 주 경제일정과 공모주를 정리해 보내요. 매일 예상판은 사이트에서 무료로 볼 수 있어요. 처음 {SUB["trial"]}일은 무료예요.</p></div>'
+    return (f'<div class="wrap"><aside class="subband"><div><h3>다음 주 시장을 일요일 저녁 메일 한 통으로</h3>'
+            f'<p>주간 하이닉스·삼성전자 예상판, 다음 주 경제일정과 공모주를 정리해 보내요. 매일 예상판은 사이트에서 무료로 볼 수 있어요. 처음 {SUB["trial"]}일은 무료예요.</p></div>'
             f'<a class="go" href="/subscribe/">구독 알아보기</a></aside></div>\n')
 
 
@@ -550,18 +550,18 @@ def build():
     # 회원가입·구독
     price = f"<div class=pr>{e(SUB['price'])}</div>" if SUB["price"] else "<div class=pr>곧 공개</div>"
     write("/subscribe/", head("/subscribe/", f"회원가입·메일 구독 · {SITE['name']}",
-                              f"매주 월요일 아침, 주간 예상판과 경제일정을 메일로. 처음 {SUB['trial']}일은 무료예요.") + header("subscribe") + f"""<main class="wrap narrow">
+                              f"매주 일요일 저녁, 주간 리포트와 다음 주 경제일정을 메일로. 처음 {SUB['trial']}일은 무료예요.") + header("subscribe") + f"""<main class="wrap narrow">
 <section class="subhero"><span class="eyebrow">Plus Ultra 메일</span>
-<h1>월요일 아침 5분, <em>이번 주 시장</em>을 먼저</h1>
-<p>지난주 예상판 채점, 이번 주 하이닉스·삼성전자 흐름과 경제일정·공모주를 주간 메일로 보내 드려요. 매일 예상판은 사이트에서 누구나 무료로 볼 수 있어요.</p>
+<h1>일요일 저녁 5분, <em>다음 주 시장</em>을 먼저</h1>
+<p>지난주 예상판 채점, 다음 주 하이닉스·삼성전자 흐름과 경제일정·공모주를 일요일 저녁 메일로 보내 드려요. 매일 예상판은 사이트에서 누구나 무료로 볼 수 있어요.</p>
 {sub_go()}
 <div class="note">처음 {SUB['trial']}일 무료 · 체험 중 해지하면 결제되지 않아요 · 가입과 결제는 메일리(maily.so)에서 안전하게</div></section>
 <div class="plans">
 <div><h3>무료 회원</h3><div class="pr">0원</div><ul><li>사이트 글 전부 읽기</li><li>매일 예상판·경제일정 (사이트)</li></ul></div>
-<div class="pick"><h3>{e(SUB["name"])}</h3>{price}<ul><li>매주 월요일 아침, 결론부터 읽는 리포트</li><li>테마·종목 한눈에 보기 표 (관심 가격대·점검 기준)</li><li>차트 4장으로 보는 근거, 이번 주 경제일정·공모주</li><li>지난주 예상 채점표와 회원 전용 글</li><li>처음 {SUB['trial']}일 무료 체험</li></ul></div>
+<div class="pick"><h3>{e(SUB["name"])}</h3>{price}<ul><li>매주 일요일 저녁, 결론부터 읽는 리포트</li><li>테마·종목 한눈에 보기 표 (관심 가격대·점검 기준)</li><li>차트 4장으로 보는 근거, 다음 주 경제일정·공모주</li><li>지난주 예상 채점표와 회원 전용 글</li><li>처음 {SUB['trial']}일 무료 체험</li></ul></div>
 </div>
 <div class="prose"><h2>리포트는 이렇게 생겼어요</h2></div>
-<ol class="steps3"><li><b>먼저 볼 결론</b><br>이번 주 가장 중요한 뉴스 하나와 "그래서 무엇을 볼까"를 다섯 줄로 먼저 적어요.</li>
+<ol class="steps3"><li><b>먼저 볼 결론</b><br>한 주 동안 가장 중요했던 뉴스 하나와 "그래서 무엇을 볼까"를 다섯 줄로 먼저 적어요.</li>
 <li><b>한눈에 보기 표</b><br>관련 종목마다 종가, 관심 가격대, 증권사 평균 목표가와 남은 여유, 생각을 다시 점검할 기준을 한 표에 담아요.</li>
 <li><b>차트로 보는 근거</b><br>남은 여유, 올해 주가 성과, PER·PBR, 기관·외국인 수급을 차트 4장으로 보여 줘요.</li>
 <li><b>뉴스 속 사실과 아직 아닌 것</b><br>발표문에 실제로 적힌 것과 시장 기대만 있는 것을 나눠 표로 정리해요.</li></ol>
@@ -570,7 +570,7 @@ def build():
 <li><b>{SUB['trial']}일 무료 체험</b><br>프리미엄을 고르고 카드를 등록하면 {SUB['trial']}일 동안 무료로 받아 봐요.</li>
 <li><b>그다음부터 자동 유료 전환</b><br>체험이 끝나는 날 결제돼요. 그 전에 해지하면 돈이 나가지 않아요.</li></ol>
 <div class="prose"><h2>자주 묻는 질문</h2>
-<p><b>언제 오나요?</b> 매주 월요일 아침, 장 열리기 전에 보내요.</p>
+<p><b>언제 오나요?</b> 매주 일요일 저녁에 보내요. 바쁜 월요일 전에 한 주를 미리 준비할 수 있어요.</p>
 <p><b>해지는 어떻게 하나요?</b> 메일 맨 아래 '구독 관리'에서 언제든 할 수 있어요.</p>
 <p><b>투자 추천인가요?</b> 아니에요. 정보 제공 목적이며 매수·매도 권유가 아니에요. 판단과 책임은 본인에게 있어요.</p></div>
 </main>""" + footer(band=False))
