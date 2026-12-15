@@ -204,7 +204,7 @@ a{color:inherit}.post a,.prose a{color:var(--acc)}
 table th{background:#141417;color:#ddd}table td{border-color:var(--line)}
 footer{background:#08080a!important;border-top:1px solid var(--line)}
 .chart svg text{fill:#a9a9b0}.chart::after{color:#fff}
-.thm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:4px 10px;cursor:pointer;font-size:14px}
+.thm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font:700 13px Pretendard,sans-serif;white-space:nowrap}.thm .tb{display:none}html.white .thm .tw{display:none}html.white .thm .tb{display:inline}
 /* 화이트 판: 같은 글꼴·주제색, 바탕만 흰색 (◐ 버튼이나 ?theme=white) */
 html.white{color-scheme:light;--bg:#ffffff;--ink:#0d0d10;--sub:#55555e;--faint:#86868f;--line:#e6e6ea;--soft:#f4f4f6;--leafbg:#f4f4f6;--brand:#0d0d10}
 html.white body[data-sec=travel]{--acc:#0f9a78}html.white body[data-sec=econ]{--acc:#c2185b}html.white body[data-sec=invest]{--acc:#e8590c}html.white body[data-sec=re]{--acc:#5c7f00}html.white body[data-sec=home]{--acc:#b08525}
@@ -346,7 +346,7 @@ def header(cur=""):
     links = f'<a class="t cp" href="/invest/markets/"{" aria-current=page" if cur == "dash" else ""}>📊 대시보드</a>' + links
     return f"""<header><div class="wrap"><nav>
 <a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
-<div class="navs">{links}<button class="t thm" type="button" onclick="var w=document.documentElement.classList.toggle('white');localStorage.setItem('pu-theme',w?'white':'black')" aria-label="흰 화면·검은 화면 바꾸기">◐</button><a class="t subbtn" href="/subscribe/"{" aria-current=page" if cur == "subscribe" else ""}>{SUB['trial']}일 무료 체험</a></div>
+<div class="navs">{links}<button class="t thm" type="button" onclick="var w=document.documentElement.classList.toggle('white');localStorage.setItem('pu-theme',w?'white':'black')" aria-label="흰 화면·검은 화면 바꾸기"><span class="tw">☀ 흰 화면</span><span class="tb">● 검은 화면</span></button><a class="t subbtn" href="/subscribe/"{" aria-current=page" if cur == "subscribe" else ""}>{SUB['trial']}일 무료 체험</a></div>
 </nav></div></header>
 """
 
@@ -494,9 +494,9 @@ def build():
         lst = [x for x in items if x["sec"] == k and x is not f]
         if k == "en" or (not lst and f["sec"] == k):
             continue
-        body.append(f'<div class="secT"><h2>{name}</h2><a href="/{k}/">전체 보기 →</a></div>')
+        body.append(f'<div class="secT"><h2>{name}</h2><a href="/{k}/">{len(lst)}편 전체 보기 →</a></div>')
         if lst:
-            body.append('<div class="grid">' + "".join(card(x) for x in lst[:6]) + "</div>")
+            body.append('<div class="grid">' + "".join(card(x) for x in lst[:9]) + "</div>")
         else:
             body.append(f'<div class="empty"><b>{name} 칸을 채우는 중이에요</b>{e(line)}</div>')
     body.append('<div class="secT"><h2>English</h2><a href="/en/">Read in English →</a></div>'
