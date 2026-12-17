@@ -14,7 +14,7 @@
 </ul>
 </div>
 
-<h2>다음 장 예상 (12/16(수) 밤 미국 장 반영)</h2><div class="cards"><div class="kc"><b>-0.62%</b><span>SK하이닉스 예상 1,171,701원 (전날 1,179,000원)</span></div><div class="kc"><b>-0.82%</b><span>삼성전자 예상 173,368원 (전날 174,800원)</span></div><div class="kc"><b>+3.48%</b><span>SOX 반도체지수</span></div><div class="kc"><b>+5.55%</b><span>마이크론</span></div></div><p class="cap">한국 장이 끝나면(오후 4시쯤) 실제 값과 맞춰 아래 채점표에 들어가요.</p>
+<h2>다음 장 예상 (12/16(수) 밤 미국 장 반영)</h2><div class="cards"><div class="kc"><b>+0.93%</b><span>SK하이닉스 예상 1,189,913원 (전날 1,179,000원)</span></div><div class="kc"><b>+0.43%</b><span>삼성전자 예상 175,546원 (전날 174,800원)</span></div><div class="kc"><b>+5.44%</b><span>SOX 반도체지수</span></div><div class="kc"><b>+7.87%</b><span>마이크론</span></div></div><p class="cap">한국 장이 끝나면(오후 4시쯤) 실제 값과 맞춰 아래 채점표에 들어가요.</p>
 <h2>지난 장 채점</h2>
 <div class="cards">
 <div class="kc"><b>1,179,000원</b><span>하이닉스 12/16(수) 종가 (+2.52%), 예상 -4.89%</span></div>
@@ -89,7 +89,7 @@
 <p class="disc">이 글은 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
 </article>
 <script>
-(()=>{const C={"HYNIX": {"b": [-0.007186293124156265, -0.1046129892240929, 0.4554211012477435, -1.7957155099874509], "last": 1179000.0, "name": "SK\ud558\uc774\ub2c9\uc2a4"}, "SEC": {"b": [-0.005652715793042216, -0.08224646908131936, 0.3368668757849919, -1.6083655634184693], "last": 174800.0, "name": "\uc0bc\uc131\uc804\uc790"}};const $=i=>document.getElementById(i);
+(()=>{const C={"HYNIX": {"b": [-0.007186293124156262, -0.10461298922409223, 0.4554211012477431, -1.7957155099874509], "last": 1179000.0, "name": "SK\ud558\uc774\ub2c9\uc2a4"}, "SEC": {"b": [-0.0056527157930422135, -0.08224646908131927, 0.3368668757849919, -1.6083655634184686], "last": 174800.0, "name": "\uc0bc\uc131\uc804\uc790"}};const $=i=>document.getElementById(i);
 function calc(){const s=+$('in-sox').value/100,m=+$('in-mu').value/100,f=+$('in-fx').value/100;let h='';
 for(const k of ['HYNIX','SEC']){const b=C[k].b,r=Math.exp(b[0]+b[1]*Math.log(1+s)+b[2]*Math.log(1+m)+b[3]*Math.log(1+f))-1;
 h+=`<div class="kc"><b>${(r*100>=0?'+':'')+(r*100).toFixed(2)}%</b><span>${C[k].name} 예상 ${Math.round(C[k].last*(1+r)).toLocaleString('ko-KR')}원 (기준 ${C[k].last.toLocaleString('ko-KR')}원)</span></div>`}
