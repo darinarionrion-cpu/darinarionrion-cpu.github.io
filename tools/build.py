@@ -25,7 +25,7 @@ TODAY = datetime.date.today().isoformat()
 #   url   : 메일리 구독 페이지 (예 https://maily.so/plusultra)
 #   trial : 무료 체험 일수 (메일리 구독 설정의 '무료 체험 기간'과 같게)
 #   price : 화면에 보일 값 (예 "월 4,900원"). 비우면 안 보여요.
-SUB = {"url": "", "trial": 7, "price": "", "name": "주간 인텔리전스 리포트"}
+SUB = {"url": "https://maily.so/plusultra", "trial": 7, "price": "", "name": "주간 인텔리전스 리포트"}
 e = html.escape
 
 # 칸(카테고리). key → (이름, 한 줄 설명)
