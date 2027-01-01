@@ -38,6 +38,9 @@ SECTIONS = {
     "en": ("English", "Tasting Notes from Seoul, the English edition."),
 }
 
+# 글 목록이 아닌 한 장짜리 탭. 본문은 tools/src/books.html
+BOOKS = ("교과서", "AI 직원과 일하는 1인 PD가 직접 해 본 것만 묶는 책. 다 쓴 책부터 한 권씩 열어요.")
+
 # 투자 하위 칸. key → (이름, 설명, 글 id 목록 — 경제 이슈 글도 같이 묶어요)
 INVEST_SUBS = {
     "board": ("오늘의 지표판", "시장 숫자와 경제 지표를 카드 한 장씩.", ["markets"]),
@@ -86,10 +89,10 @@ EXTRA = [
      "sub": "렌터카 한 대로 닷새, 웹 매거진 33장",
      "ex": "아소 칼데라 아래 마을에서 성곽 도시까지. 다이칸보 전망대, 다카치호 협곡, 스이젠지 단풍, 숙소와 길까지 한 권으로 엮었어요.",
      "img": "/travel/kumamoto/img/daikanbo_wide.jpg", "date": "2026-12-15", "feat": True},
-    {"sec": "travel", "url": "/travel/coupons/", "title": "여행쿠폰함: 여기어때·클룩·Trip.com 할인코드, 직접 써 본 곳만",
-     "sub": "12월 쿠폰팩 · 교통권 · 호텔 · 구마모토 4박 5일 후기",
-     "ex": "여기어때 매월 1일 쿠폰팩, 클룩·Trip.com·마이리얼트립에서 직접 묵고 타 본 곳만 골라 할인코드와 후기를 한 장에 모았어요.",
-     "img": "/travel/kumamoto/img/takachiho.jpg", "date": "2026-12-13"},
+    {"sec": "travel", "url": "/travel/coupons/", "title": "여행쿠폰함: 직접 묵고 타 본 숙소·교통권 쿠폰 모음",  # 제목에 '여기어때'를 쓰면 파트너 약관상 커미션이 빠져요
+     "sub": "매월 1일 쿠폰팩 · 카드 혜택 · 교통권 · 구마모토 4박 5일 후기",
+     "ex": "매월 1일 새로 나오는 숙소 쿠폰팩과 카드·포인트 혜택, 직접 묵고 타 본 숙소·교통권·투어를 후기와 함께 한 장에 모았어요.",
+     "img": "/travel/kumamoto/img/takachiho.jpg", "date": "2027-01-02"},
 ]
 
 
@@ -179,7 +182,7 @@ LOGO = ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="3
 EXTRA_CSS = """
 /* ── 블랙 에디션 (12/15): 검정 바탕 + 주제별 색 ── */
 :root{color-scheme:dark;--bg:#0b0b0c;--ink:#f1f1f3;--sub:#a9a9b0;--faint:#7c7c84;--line:#26262b;--soft:#141417;--leafbg:#141417;--acc:#c49a3c;--gold:var(--acc);--brand:#f1f1f3;--red:#ff4d3d}
-body[data-sec=travel]{--acc:#19c39a}body[data-sec=econ]{--acc:#e0457b}body[data-sec=invest]{--acc:#ff7a1a}body[data-sec=re]{--acc:#c6f432}
+body[data-sec=travel]{--acc:#19c39a}body[data-sec=econ]{--acc:#e0457b}body[data-sec=invest]{--acc:#ff7a1a}body[data-sec=re]{--acc:#c6f432}body[data-sec=shop]{--acc:#ff7a1a;--on:#0b0b0c;--panel:#121215;--tint:#24190f}
 body{background:var(--bg);color:var(--ink)}
 h1,h2,h3,h4,.logo b,.feat h2,.card h3,.secT h2,.pagehead h1,.post h1,.mb h1,.mb h2,.pn h3{font-family:Paperlogy,Pretendard,sans-serif;font-weight:800;letter-spacing:-.02em}
 .kc b,.mb .mc .v,.mb .mc .ch,.nums b,.n,td.r,.calc input{font-family:"IBM Plex Mono",Pretendard,monospace;letter-spacing:-.02em}
@@ -207,7 +210,7 @@ footer{background:#08080a!important;border-top:1px solid var(--line)}
 .thm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font:700 13px Pretendard,sans-serif;white-space:nowrap}.thm .tb{display:none}html.white .thm .tw{display:none}html.white .thm .tb{display:inline}
 /* 화이트 판: 같은 글꼴·주제색, 바탕만 흰색 (◐ 버튼이나 ?theme=white) */
 html.white{color-scheme:light;--bg:#ffffff;--ink:#0d0d10;--sub:#55555e;--faint:#86868f;--line:#e6e6ea;--soft:#f4f4f6;--leafbg:#f4f4f6;--brand:#0d0d10}
-html.white body[data-sec=travel]{--acc:#0f9a78}html.white body[data-sec=econ]{--acc:#c2185b}html.white body[data-sec=invest]{--acc:#e8590c}html.white body[data-sec=re]{--acc:#5c7f00}html.white body[data-sec=home]{--acc:#b08525}
+html.white body[data-sec=travel]{--acc:#0f9a78}html.white body[data-sec=econ]{--acc:#c2185b}html.white body[data-sec=invest]{--acc:#e8590c}html.white body[data-sec=re]{--acc:#5c7f00}html.white body[data-sec=shop]{--acc:#c9531d;--on:#fff;--panel:#fff;--tint:#fbf3ec}html.white body[data-sec=home]{--acc:#b08525}
 html.white header{background:#fff;border-bottom:2px solid #0d0d10}html.white .logo b{color:#0d0d10}html.white .navs a.t{color:#44444c}html.white .navs a.t[aria-current]{color:#0d0d10}
 html.white .hero{background:#fff!important;border-bottom:1px solid var(--line)}
 html.white .sum,html.white .disc,html.white .empty,html.white .bars,html.white .aff-d{background:#f4f4f6!important}
@@ -342,12 +345,14 @@ def header(cur=""):
     links = "".join(
         f'<a class="t" href="/{k}/"{" aria-current=page" if k == cur else ""}>{v[0]}</a>' for k, v in SECTIONS.items())
     # 여행 바로 뒤에 '여행쿠폰함' 메뉴
-    links = links.replace('>여행</a>', '>여행</a><a class="t cp" href="/travel/coupons/">🎟 여행쿠폰함</a>', 1)
+    links = links.replace('>여행</a>', '>여행</a><a class="t cp" href="/travel/coupons/"' + (" aria-current=page" if cur == "coupons" else "") + '>🎟 여행쿠폰함</a>', 1)
+    links = links.replace('<a class="t" href="/en/"', f'<a class="t" href="/books/"{" aria-current=page" if cur == "books" else ""}>{BOOKS[0]}</a><a class="t" href="/en/"', 1)
     links = f'<a class="t cp" href="/invest/markets/"{" aria-current=page" if cur == "dash" else ""}>📊 대시보드</a>' + links
     return f"""<header><div class="wrap"><nav>
 <a class="logo" href="/">{LOGO}<b>{SITE['name']}</b><small>{SITE['ko']}</small></a>
 <div class="navs">{links}<button class="t thm" type="button" onclick="var w=document.documentElement.classList.toggle('white');localStorage.setItem('pu-theme',w?'white':'black')" aria-label="흰 화면·검은 화면 바꾸기"><span class="tw">☀ 흰 화면</span><span class="tb">● 검은 화면</span></button><a class="t subbtn" href="/subscribe/"{" aria-current=page" if cur == "subscribe" else ""}>{SUB['trial']}일 무료 체험</a></div>
 </nav></div></header>
+<script>(function(){{var n=document.querySelector('.navs'),c=n.querySelector('a.t[aria-current]:not(.subbtn)');if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-40}})()</script>
 """
 
 
@@ -367,6 +372,7 @@ def sub_band():
 def footer(band=True):
     cats = "".join(f'<a href="/{k}/">{v[0]}</a>' for k, v in SECTIONS.items())
     cats = cats.replace('>여행</a>', '>여행</a><a href="/travel/coupons/">여행쿠폰함</a>', 1)
+    cats = cats.replace('<a href="/en/">', f'<a href="/books/">{BOOKS[0]}</a><a href="/en/">', 1)
     return (sub_band() if band else "") + f"""<footer><div class="wrap">
 <div class="g">
 <div><h4>{LOGO.replace('class="mark"', 'class="mark"')}{SITE['name']}</h4>{e(SITE['line'])}.<br>리서치와 초안에 AI를 활용했고, 사람이 직접 확인·편집했습니다.</div>
@@ -383,7 +389,7 @@ ev.clipboardData.setData('text/html',t.replace(/&/g,'&amp;').replace(/</g,'&lt;'
 """
 
 
-SEC_OF = [("/travel/", "travel"), ("/notes/", "econ"), ("/econ/", "econ"), ("/invest/", "invest"), ("/realestate/", "re")]
+SEC_OF = [("/travel/coupons/", "shop"), ("/books/", "shop"), ("/travel/", "travel"), ("/notes/", "econ"), ("/econ/", "econ"), ("/invest/", "invest"), ("/realestate/", "re")]
 
 
 def write(path, text):
@@ -664,17 +670,14 @@ def build():
     write("/travel/kumamoto/", km)
     pages.append(("/travel/kumamoto/", "2026-12-15"))
 
-    # 여행쿠폰함: 원본 페이지 + 사이트로 돌아가는 띠
-    cp = (SRC / "coupons.html").read_text()
-    cp = cp.replace('src="img/kuma_d2.jpg"', 'src="/travel/kumamoto/img/takachiho.jpg"').replace("라니아 사진", "직접 찍은 사진")
+    # 여행쿠폰함·교과서: 본문 조각에 사이트 머리말과 바닥글을 붙여요
     x = next(i for i in EXTRA if i["url"] == "/travel/coupons/")
-    cp = re.sub(r"<title>[^<]*</title>", f'<title>{e(x["title"])} · {SITE["name"]}</title>\n<meta name="description" content="{e(x["ex"])}">'
-                f'\n<link rel="canonical" href="{SITE["url"]}/travel/coupons/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
-                f'<meta property="og:image" content="{SITE["url"]}{x["img"]}">', cp, count=1)
-    cp = re.sub(r"(<body[^>]*>)", r'\1<div style="background:#1d2b4f;color:#fff;font:600 14px/1.2 Pretendard,system-ui,sans-serif;padding:10px 16px">'
-                r'<a href="/" style="color:#fff;text-decoration:none">← Plus Ultra</a> · <a href="/travel/" style="color:#c49a3c;text-decoration:none">여행</a></div>', cp, count=1)
-    write("/travel/coupons/", cp)
-    pages.append(("/travel/coupons/", "2026-12-13"))
+    write(x["url"], head(x["url"], f"{x['title']} · {SITE['name']}", x["ex"], x["img"]) + header("coupons") +
+          (SRC / "coupons.html").read_text() + footer(band=False))
+    pages.append((x["url"], x["date"]))
+    write("/books/", head("/books/", f"{BOOKS[0]} · {SITE['name']}", BOOKS[1]) + header("books") +
+          (SRC / "books.html").read_text() + footer(band=False))
+    pages.append(("/books/", "2027-01-02"))
 
     # 회원가입·구독
     price = f"<div class=pr>{e(SUB['price'])}</div>" if SUB["price"] else "<div class=pr>곧 공개</div>"

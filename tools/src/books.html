@@ -1,0 +1,87 @@
+<!-- 교과서 탭 본문. 책은 아래 BOOKS 목록에 넣고 빼요. 팔기 시작하면 url에 판매 주소를 넣으면 버튼이 켜져요. -->
+<style>
+.bk{
+.chips button{font:600 15px Pretendard,sans-serif;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:0 16px;border-radius:999px;min-height:44px;cursor:pointer}
+.chips button small{margin-left:5px;opacity:.75}.chips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.bk-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:28px 0 0}
+.bk-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(156px,1fr);gap:8px;padding:8px}
+.bk-mosaic a,.bk-cover{display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;padding:14px 16px}
+.bk-mosaic b{font:800 clamp(18px,2.2vw,26px)/1.25 Paperlogy,Pretendard,sans-serif}
+.bk-mosaic small,.bk-cover small{font-size:13px;font-weight:600}
+.bk-panel{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bk-panel>p{margin:0;color:var(--sub);font-size:16px}
+.bk-clock{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:6px}
+.bk-clock b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--acc)}.bk-clock span{font-size:13px;color:var(--sub)}
+.bk-panel h2{font-size:clamp(21px,2.4vw,27px)}
+.bk-row{margin-top:clamp(36px,4.5vw,56px)}.bk-row>h2{font-size:24px;margin:0 0 16px}
+.bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bk-card{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);scroll-margin-top:90px}
+.bk-card:last-child:nth-child(odd){grid-column:1/-1}
+.bk-cover{min-height:150px;align-self:start}.bk-cover b{font:800 19px/1.3 Paperlogy,Pretendard,sans-serif}
+.bk-card h3{font-size:19px;margin:0 0 4px}.bk-card p{margin:0 0 8px;color:var(--sub);font-size:15.5px;line-height:1.6}
+.bk-price{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bk-price b{font-size:16px}.bk-price span{font-size:13px;color:var(--sub);background:var(--soft);border-radius:999px;padding:3px 10px}
+.bk-card details{border:0;margin-top:4px}.bk-card summary{display:inline-block;padding:10px 24px 10px 0;font-size:14px}.bk-card summary::after{top:6px;right:0;font-size:18px;color:var(--acc)}
+.bk-card ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--sub);line-height:1.7}
+.bk-go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:700;font-size:15px}
+.bk-toc ol{list-style:none;counter-reset:t;margin:0;padding:0;border-top:2px solid var(--ink)}
+.bk-toc li{counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.8fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.bk-toc li::before{content:counter(t);font-weight:800;font-size:20px;color:var(--acc)}.bk-toc li span{font-size:14.5px;color:var(--sub)}
+.bk-end{margin:28px 0 60px;padding:20px 22px;border-radius:16px;background:var(--tint)}.bk-end p{margin:4px 0 0;color:var(--sub);font-size:15px}
+}
+@media(max-width:900px){.bk{.bk-hero,.bk-grid{grid-template-columns:minmax(0,1fr)}}}
+@media(max-width:520px){.bk{.bk-mosaic{grid-auto-rows:minmax(112px,1fr)}.bk-card{grid-template-columns:112px minmax(0,1fr);gap:14px}.bk-cover{min-height:132px;padding:10px 12px}.bk-cover b{font-size:15px}.bk-card h3{font-size:17px}.bk-toc li{grid-template-columns:32px minmax(0,1fr)}.bk-toc li span{grid-column:2}}}
+</style>
+<main class="wrap bk">
+<div class="pagehead"><h1>교과서</h1><p>AI 직원과 일하는 1인 PD가 직접 해 본 것만 묶는 책이에요. 지금 쓰고 있고, 다 쓴 책부터 한 권씩 열어요.</p></div>
+<div class="chips" id="bkf" role="group" aria-label="교과서 묶음"></div>
+<section class="bk-hero" data-all>
+<div class="bk-mosaic" id="bkm"></div>
+<div class="bk-panel">
+<div class="bk-clock"><div><b>4개</b><span>굴리는 블로그</span></div><div><b>11편</b><span>하루 발행 목표</span></div><div><b>새벽 3시</b><span>자동 초안과 예약</span></div></div>
+<h2>AI 직원과 일하는 1인 PD,<br>직접 해 본 것만 담아요</h2>
+<p>잘된 날만 고르지 않아요. 실제로 돌아간 화면과 숫자, 막혔던 날까지 그대로 보여 줘요.</p>
+</div>
+</section>
+<div id="bkl"></div>
+<section class="bk-row bk-toc" data-all>
+<h2>「AI 직원 교과서」 목차 미리 보기</h2>
+<ol>
+<li><b>왜 1인 PD에게 AI 직원이 필요한가</b><span>블로그 4개, 하루 11편 발행표</span></li>
+<li><b>준비물: 맥 한 대, Claude Code, 폴더 하나</b><span>실제로 쓰는 폴더 구조</span></li>
+<li><b>첫 직원 뽑기: 할 일을 한 장으로 넘기는 법</b><span>그대로 쓰는 메모 양식</span></li>
+<li><b>직원 조직도: 작가·편집·제휴 담당</b><span>누가 무엇을 맡는지</span></li>
+<li><b>글 공장: 키워드 조사부터 초안까지</b><span>초안 뒤에 꼭 빼는 것들</span></li>
+<li><b>새벽 3시 자동 발행</b><span>설정과 실패했던 날</span></li>
+<li><b>돈 붙이기: 광고와 제휴</b><span>블로그별 수익표, 0원인 달 포함</span></li>
+<li><b>AI가 틀릴 때: 지어내지 않게 하는 규칙</b><span>확인 못 한 것을 표시하는 법</span></li>
+<li><b>입구 만들기: 스레드·브런치·쿠폰함</b><span>이 사이트를 만든 과정</span></li>
+<li><b>업데이트 약속</b><span>고칠 때마다 판 번호 올리기</span></li>
+</ol>
+</section>
+<aside class="bk-end"><b>아직 판매 전이에요</b><p>값은 예정가라 바뀔 수 있어요. 기다리는 동안 <a href="/travel/kumamoto/"><u>구마모토 매거진</u></a>과 <a href="/travel/coupons/"><u>여행쿠폰함</u></a>은 무료로 볼 수 있어요.</p></aside>
+</main>
+<script>
+{
+const GROUPS=["먼저 여는 세 권","AI 직원 시리즈","SNS·짠테크"];
+const BOOKS=[
+ {id:"muse",g:0,tag:"입구 글",cover:"Muse 한국판",bg:"#9fe3d0",ink:"#141414",title:"Muse 한국판, 직접 해 본 6가지",line:"맥에서 실제로 시켜 본 화면 6가지",price:"무료",in:["시킨 말과 나온 화면을 나란히","되는 일과 안 되는 일 구분"],url:""},
+ {id:"first-month",g:0,tag:"기록",cover:"AI 직원과 블로그 4개",bg:"#2a2a31",ink:"#ffffff",title:"AI 직원과 블로그 4개, 첫 달 기록",line:"0원까지 숨기지 않은 수익표와 작업 기록",price:"3,900원",in:["블로그별 첫 달 수익표","하루가 돌아가는 순서","막혔던 날과 고친 방법"],url:""},
+ {id:"kumamoto",g:0,tag:"여행",cover:"구마모토 4박 5일",bg:"#2f5d50",ink:"#ffffff",title:"구마모토 4박 5일, 영수증으로 다시 쓴 여행",line:"여행 안내서에 영수증과 쿠폰, 실제 예약 링크를 더한 한 권",price:"9,900원",in:["렌터카 3일과 시내 2일 동선","영수증에서 읽은 값","매진과 비, 막혔던 것들"],url:""},
+ {id:"blog-team",g:1,tag:"세트",cover:"블로그 AI 팀 세트",bg:"#e9b949",ink:"#141414",title:"블로그 AI 팀 세트",line:"새벽 3시에 돌아가는 초안·점검·예약 도구 묶음",price:"39,000원",in:["초안 뽑기, 점검표, 예약 도구","설명서와 빈칸 양식"],url:""},
+ {id:"ai-staff",g:1,tag:"본편",cover:"AI 직원 교과서",bg:"#ff7a1a",ink:"#141414",title:"AI 직원 교과서: Claude Code로 1인 회사",line:"블로그 4개를 굴리는 1인 PD의 실제 작업방과 예약 글, 수익표",price:"29,000원",in:["전체 10장, 목차는 아래에","고칠 때마다 새 판"],url:""},
+ {id:"claude-code",g:1,tag:"첫 판",cover:"Claude Code 교과서",bg:"#1d2a4a",ink:"#ffffff",title:"비개발자를 위한 Claude Code 교과서",line:"코드를 못 쓰는 PD가 쓰는 법만",price:"9,900원",in:["설치부터 첫 일 시키기까지","고칠 때마다 판 번호를 올려요"],url:""},
+ {id:"code-muse",g:1,tag:"다음 단계",cover:"Claude Code × Muse",bg:"#2f66c4",ink:"#ffffff",title:"Claude Code × Muse 같이 쓰기",line:"두 AI에게 블로그 일을 나눠 맡기는 분업표",price:"9,900원",in:["어떤 일을 누구에게 맡길지","무료 글 「Muse 한국판」 다음에 읽어요"],url:""},
+ {id:"threads",g:2,tag:"SNS",cover:"스레드 × 블로그 × AI",bg:"#5b3a6b",ink:"#ffffff",title:"스레드 × 블로그 × AI 완전공략",line:"스레드 수익 글 115개를 뜯어본 표와 우리 흐름",price:"19,000원",in:["돈이 들어온 방법별 정리","우리가 해 본 숫자"],url:""},
+ {id:"points",g:2,tag:"짠테크",cover:"카드·포인트 지도",bg:"#efe7da",ink:"#141414",title:"카드·포인트로 여행비 줄이는 지도",line:"구마모토에서 쓴 카드 혜택 기록에서 시작해요",price:"19,000원",in:["실제로 쓴 카드와 받은 혜택","출발 전에 신청할 것"],url:""}
+];
+const $=i=>document.getElementById(i),sty=b=>`style="background:${b.bg};color:${b.ink}"`;
+$("bkf").innerHTML=["전체",...GROUPS].map((g,i)=>`<button type="button" data-g="${i-1}" aria-pressed="${!i}">${g}<small>${i?BOOKS.filter(b=>b.g===i-1).length:BOOKS.length}</small></button>`).join("");
+$("bkm").innerHTML=["ai-staff","claude-code","muse","kumamoto"].map(k=>BOOKS.find(b=>b.id===k)).map(b=>`<a href="#${b.id}" ${sty(b)}><small>${b.tag}</small><b>${b.cover}</b></a>`).join("");
+$("bkl").innerHTML=GROUPS.map((g,i)=>`<section class="bk-row" data-g="${i}"><h2>${g}</h2><div class="bk-grid">${BOOKS.filter(b=>b.g===i).map(b=>`<article class="bk-card" id="${b.id}"><div class="bk-cover" ${sty(b)} aria-hidden="true"><small>${b.tag}</small><b>${b.cover}</b></div><div><h3>${b.title}</h3><p>${b.line}</p><div class="bk-price"><b>${b.price}</b><span>${b.url?"지금 볼 수 있어요":b.price==="무료"?"준비 중":"예정가 · 준비 중"}</span></div><details><summary>담을 내용</summary><ul>${b.in.map(x=>`<li>${x}</li>`).join("")}</ul></details>${b.url?`<a class="bk-go" href="${b.url}" target="_blank" rel="noopener">보러 가기</a>`:""}</div></article>`).join("")}</div></section>`).join("");
+$("bkf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;
+ $("bkf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ document.querySelectorAll(".bk-row[data-g]").forEach(r=>r.hidden=g!=="-1"&&r.dataset.g!==g);
+ document.querySelectorAll("[data-all]").forEach(r=>r.hidden=g!=="-1")});
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
